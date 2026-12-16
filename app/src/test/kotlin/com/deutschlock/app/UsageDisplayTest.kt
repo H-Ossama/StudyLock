@@ -34,11 +34,11 @@ class UsageDisplayTest {
     @Test
     fun `app status explains the state and the next action`() {
         assertEquals(
-            "Over by 59 min - pass a quiz for 15 more min",
+            "Over by 59 min - pass a quiz for 15 min more",
             UsageDisplay.appStatus(119, 60, unlocked = false, unlockMinutesLeft = 0, unlockGrantMinutes = 15),
         )
         assertEquals(
-            "Limit reached - pass a quiz for 15 more min",
+            "Limit reached - pass a quiz for 15 min more",
             UsageDisplay.appStatus(60, 60, unlocked = false, unlockMinutesLeft = 0, unlockGrantMinutes = 15),
         )
         assertEquals(
