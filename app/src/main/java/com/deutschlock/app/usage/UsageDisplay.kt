@@ -17,6 +17,11 @@ object UsageDisplay {
         return if (remainder == 0) "${hours}h" else "${hours}h ${remainder}min"
     }
 
+    private fun formatGrantDuration(minutes: Int): String {
+        val safeMinutes = minutes.coerceAtLeast(0)
+        return if (safeMinutes < 60) "$safeMinutes more min" else "${formatDuration(safeMinutes)} more"
+    }
+
     fun isOver(usedMinutes: Int, limitMinutes: Int): Boolean =
         limitMinutes > 0 && usedMinutes > limitMinutes
 
@@ -49,9 +54,9 @@ object UsageDisplay {
     ): String = when {
         unlocked -> "Unlocked - ${formatDuration(unlockMinutesLeft)} left, then it locks again"
         usedMinutes > limitMinutes ->
-            "Over by ${formatDuration(usedMinutes - limitMinutes)} - pass a quiz for ${formatDuration(unlockGrantMinutes)} more"
+            "Over by ${formatDuration(usedMinutes - limitMinutes)} - pass a quiz for ${formatGrantDuration(unlockGrantMinutes)}"
         usedMinutes == limitMinutes ->
-            "Limit reached - pass a quiz for ${formatDuration(unlockGrantMinutes)} more"
+            "Limit reached - pass a quiz for ${formatGrantDuration(unlockGrantMinutes)}"
         else -> "${formatDuration(limitMinutes - usedMinutes)} left today"
     }
 }
