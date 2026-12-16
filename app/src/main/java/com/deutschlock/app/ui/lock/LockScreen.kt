@@ -3,6 +3,7 @@ package com.deutschlock.app.ui.lock
 import android.content.pm.PackageManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -22,6 +23,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import com.deutschlock.app.ui.locale.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -48,6 +50,7 @@ import com.deutschlock.app.ui.theme.VerticalRail
 import com.deutschlock.app.ui.theme.LocalLiquidGlass
 import com.deutschlock.app.ui.theme.LocalLiquidGlassAmoled
 import com.deutschlock.app.data.QuickPeekLogic
+import com.deutschlock.app.data.ProfileSession
 import com.deutschlock.app.data.FrictionLogic
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
@@ -61,6 +64,7 @@ import java.util.Locale
  * simply go home is always visible and labeled as an override.
  */
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 fun LockScreen(
     lockedPackage: String,
     cooldownSeconds: Long,
@@ -70,16 +74,22 @@ fun LockScreen(
     splitPause: Boolean = false,
     splitResumeAtMillis: Long = 0L,
     dailyLimitReached: Boolean = false,
+    phaseNumber: Int = 1,
+    nextPhaseNumber: Int = 2,
+    phaseCount: Int = 1,
     previewMode: Boolean = false,
     quickPeekUsesLeft: Int = QuickPeekLogic.MAX_USES_PER_DAY,
     quickPeekCooldownSeconds: Long = 0L,
-    onTakeQuiz: () -> Unit,
+    subjects: List<String> = emptyList(),
+    initialSubject: String = subjects.firstOrNull().orEmpty(),
+    onTakeQuiz: (String) -> Unit,
     onQuickPeek: () -> Unit = {},
     onRefreshQuickPeek: () -> Unit = {},
     onResumeApp: () -> Unit = {},
     onGoHome: () -> Unit,
 ) {
     val appLabel = rememberAppLabel(lockedPackage)
+    var selectedSubject by remember(subjects, initialSubject) { mutableStateOf(initialSubject) }
     var remaining by remember { mutableLongStateOf(cooldownSeconds) }
     LaunchedEffect(cooldownSeconds) {
         var r = cooldownSeconds
@@ -126,13 +136,18 @@ fun LockScreen(
     val buttonText = when {
         coolingDown -> "Try again in ${formatCountdown(remaining)}"
         outOfTries -> "No quiz tries left this hour"
-        else -> "Take the German quiz"
+        else -> if (selectedSubject == "German") "Take the German quiz" else "Take the $selectedSubject quiz"
     }
 
     val glass = LocalLiquidGlass.current
     val amoled = LocalLiquidGlassAmoled.current
     BoxWithConstraints(
-        modifier = Modifier.fillMaxSize().background(if (glass && amoled) Color.Black else if (glass) Color(0xFFF2F2F7) else SurfaceDark),
+        modifier = Modifier.fillMaxSize().background(
+            when {
+                glass -> Color.Transparent
+                else -> SurfaceDark
+            },
+        ),
         contentAlignment = Alignment.Center,
     ) {
         val compact = maxHeight < 760.dp
@@ -152,7 +167,10 @@ fun LockScreen(
                 Spacer(Modifier.height(6.dp))
                 Text("Preview only · no app limit changed", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)
             } else {
-                RulingLabel("01", when { sleepMode -> "Quiet hours"; splitPause -> "Access window"; else -> "Daily limit" })
+                RulingLabel(
+                    if (splitPause) "%02d / %02d".format(phaseNumber, phaseCount) else "01",
+                    when { sleepMode -> "Quiet hours"; splitPause -> "Break between phases"; else -> "Daily limit" },
+                )
             }
             if (!glass) Spacer(Modifier.height(18.dp))
             Box(Modifier.size(if (compact && glass) 48.dp else 56.dp).clip(RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
@@ -178,12 +196,13 @@ fun LockScreen(
                 } else if (splitPause && !dailyLimitReached) {
                     if (splitWait > 0L) {
                         val nextTime = SimpleDateFormat("h:mm a", Locale.getDefault()).format(Date(splitResumeAtMillis))
-                        "This access window is complete. Your next one opens at $nextTime (${formatSplitWait(splitWait)})."
+                        "Phase $phaseNumber is complete. Phase $nextPhaseNumber opens at $nextTime (${formatSplitWait(splitWait)})."
                     } else {
-                        "Your next access window is ready. Continue when you’re ready."
+                        "Phase $nextPhaseNumber is ready. Continue when you’re ready."
                     }
                 } else {
-                    "$appLabel hit its daily limit.\nPass a short German quiz for 15 more minutes."
+                    if (selectedSubject == "German") "$appLabel hit its daily limit.\nPass a German quiz for 15 more minutes."
+                    else "$appLabel hit its daily limit.\nPass a short $selectedSubject challenge for 15 more minutes."
                 },
                 style = MaterialTheme.typography.bodyLarge,
                 color = OnSurfaceDim,
@@ -192,8 +211,19 @@ fun LockScreen(
             )
             if (!glass) Spacer(Modifier.height(32.dp))
             if (!sleepMode) {
-                Button(
-                    onClick = onTakeQuiz,
+                if (!splitPause) {
+                    if (subjects.size > 1) {
+                        androidx.compose.foundation.layout.FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
+                            subjects.forEach { subject ->
+                                FilterChip(selected = selectedSubject == subject, onClick = { selectedSubject = subject }, label = { androidx.compose.material3.Text(subject) })
+                            }
+                        }
+                    }
+                    Button(
+                    onClick = { onTakeQuiz(selectedSubject) },
                     enabled = !coolingDown && !outOfTries,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.primary,
@@ -203,14 +233,15 @@ fun LockScreen(
                     ),
                     shape = MaterialTheme.shapes.medium,
                     modifier = if (glass) Modifier.fillMaxWidth() else Modifier,
-                ) {
-                    Text(
-                        text = buttonText,
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
+                    ) {
+                        Text(
+                            text = buttonText,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                    }
+                    if (!glass) Spacer(Modifier.height(8.dp))
                 }
-                if (!glass) Spacer(Modifier.height(8.dp))
                 if (splitPause && !dailyLimitReached && splitWait == 0L) {
                     Button(
                         onClick = onResumeApp,
@@ -221,14 +252,16 @@ fun LockScreen(
                     }
                     if (!glass) Spacer(Modifier.height(8.dp))
                 }
-                Text(
-                    text = "$triesLeft of ${FrictionLogic.MAX_TRIES_PER_HOUR} quiz tries left this hour",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = OnSurfaceDim,
-                )
-                if (!glass) Spacer(Modifier.height(12.dp))
+                if (!splitPause) {
+                    Text(
+                        text = "$triesLeft of ${FrictionLogic.MAX_TRIES_PER_HOUR} quiz tries left this hour",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = OnSurfaceDim,
+                    )
+                    if (!glass) Spacer(Modifier.height(12.dp))
+                }
             }
-            if (!sleepMode) {
+            if (!sleepMode && !splitPause) {
                 androidx.compose.material3.OutlinedButton(
                     onClick = {
                         if (previewMode) quickPeekPreviewed = true else onQuickPeek()

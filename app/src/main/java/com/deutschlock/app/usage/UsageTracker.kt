@@ -90,7 +90,7 @@ object UsageTracker {
         }
     }
 
-    /** Foreground minutes inside the current split window, counted from local midnight. */
+    /** Foreground minutes inside an interval, counted from local midnight. */
     fun minutesUsedBetween(context: Context, packageName: String, startMillis: Long, endMillis: Long): Int {
         if (!hasUsageAccess(context) || endMillis <= startMillis) return 0
         val startOfDay = Calendar.getInstance().apply {
@@ -118,7 +118,7 @@ object UsageTracker {
         return (UsageMath.foregroundMillisBetween(points, intervalStart, now) / 60_000L).toInt()
     }
 
-    /** Reads today's events once when enforcement needs both daily and split-window totals. */
+    /** Reads today's events once when enforcement needs both daily and phase totals. */
     fun usageTodayAndBetween(
         context: Context,
         packageName: String,

@@ -13,7 +13,7 @@ import java.time.LocalDate
  */
 class QuizStatsStore(context: Context) {
 
-    private val prefs = context.getSharedPreferences("quiz_stats", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences(ProfileSession.preferencesName(context, "quiz_stats"), Context.MODE_PRIVATE)
 
     val quizzesTaken: Int get() = prefs.getInt(KEY_TAKEN, 0)
     val quizzesPassed: Int get() = prefs.getInt(KEY_PASSED, 0)

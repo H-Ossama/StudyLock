@@ -8,7 +8,7 @@ import android.content.Context
  */
 class RecentQuestionsStore(context: Context) {
 
-    private val prefs = context.getSharedPreferences("recent_questions", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences(ProfileSession.preferencesName(context, "recent_questions"), Context.MODE_PRIVATE)
 
     fun recentIds(): List<Int> =
         (prefs.getString(KEY, "") ?: "")

@@ -60,10 +60,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
 import com.deutschlock.app.data.BlockedAppsStore
 import com.deutschlock.app.data.QuestionBank
+import com.deutschlock.app.data.SchoolQuestionBank
+import com.deutschlock.app.data.ProfileSession
 import com.deutschlock.app.data.QuizStatsStore
 import com.deutschlock.app.stats.StatsLogic
 import com.deutschlock.app.ui.theme.BackgroundDark
 import com.deutschlock.app.ui.theme.BrandViolet
+import com.deutschlock.app.ui.theme.LocalLiquidGlass
+import com.deutschlock.app.ui.theme.liquidGlassMaterial
 import com.deutschlock.app.ui.theme.BrandVioletSoft
 import com.deutschlock.app.ui.theme.Hairline
 import com.deutschlock.app.ui.theme.LiquidGlassGroup
@@ -120,7 +124,9 @@ fun StatsScreen(store: BlockedAppsStore, bottomOverlayPadding: Dp = 0.dp) {
     val apps = appsState.orEmpty()
     val quizStats = remember { QuizStatsStore(context) }
     val answers = remember { quizStats.answerHistory() }
-    val questionById = remember { QuestionBank(context).all().associateBy { it.id } }
+    val germanLearner = "German" in BlockedAppsStore(context).enabledSubjects
+    val practiceLabel = if (germanLearner) "Quiz practice" else "Study practice"
+    val questionById = remember { (QuestionBank(context).all() + SchoolQuestionBank(context).all()).associateBy { it.id } }
     val answersByDay = remember(answers, dayKeys) { answers.filter { it.date in dayKeys }.groupBy { it.date } }
     val weekAnswers = answers.filter { it.date in dayKeys }
     val weekCorrect = weekAnswers.count { it.correct }
@@ -136,7 +142,7 @@ fun StatsScreen(store: BlockedAppsStore, bottomOverlayPadding: Dp = 0.dp) {
     var selectedDay by remember { mutableStateOf(dayKeys.first()) }
     var showAllAnswers by remember { mutableStateOf(false) }
 
-    Scaffold(containerColor = BackgroundDark) { insets ->
+    Scaffold(containerColor = if (LocalLiquidGlass.current) androidx.compose.ui.graphics.Color.Transparent else BackgroundDark) { insets ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(insets).padding(horizontal = 22.dp),
             contentPadding = PaddingValues(bottom = bottomOverlayPadding),
@@ -150,7 +156,7 @@ fun StatsScreen(store: BlockedAppsStore, bottomOverlayPadding: Dp = 0.dp) {
                 }
                 Column(Modifier.padding(top = 18.dp, bottom = 14.dp)) {
                     Text("Stats", style = MaterialTheme.typography.headlineMedium, color = OnSurfaceLight)
-                    Text("App use and German progress", style = MaterialTheme.typography.bodyLarge, color = OnSurfaceDim)
+                    Text(if (germanLearner) "App use and German progress" else "App use and study progress", style = MaterialTheme.typography.bodyLarge, color = OnSurfaceDim)
                     Text(range, style = MaterialTheme.typography.labelLarge, color = BrandViolet, modifier = Modifier.padding(top = 6.dp))
                 }
                 Hairline()
@@ -191,7 +197,7 @@ fun StatsScreen(store: BlockedAppsStore, bottomOverlayPadding: Dp = 0.dp) {
                         reached > 0 -> TimerAmber
                         else -> TimerGreen
                     }
-                    Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(SurfaceDark).padding(14.dp)) {
+                    Column(Modifier.fillMaxWidth().liquidGlassMaterial(MaterialTheme.shapes.medium).padding(14.dp)) {
                         Text(selectedDate, style = MaterialTheme.typography.titleMedium, color = OnSurfaceLight)
                         Spacer(Modifier.height(3.dp))
                         Text(
@@ -217,7 +223,7 @@ fun StatsScreen(store: BlockedAppsStore, bottomOverlayPadding: Dp = 0.dp) {
                 val selectedAnswers = answersByDay[selectedDay].orEmpty()
                 if (selectedAnswers.isNotEmpty()) {
                     Text(
-                        "German practice · ${selectedAnswers.count { it.correct }} right, ${selectedAnswers.count { !it.correct }} to review",
+                        "$practiceLabel · ${selectedAnswers.count { it.correct }} right, ${selectedAnswers.count { !it.correct }} to review",
                         style = MaterialTheme.typography.bodySmall,
                         color = OnSurfaceDim,
                         modifier = Modifier.padding(top = 8.dp),
@@ -238,7 +244,7 @@ fun StatsScreen(store: BlockedAppsStore, bottomOverlayPadding: Dp = 0.dp) {
                 Spacer(Modifier.height(22.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Language practice", style = MaterialTheme.typography.headlineSmall, color = OnSurfaceLight)
+                        Text(practiceLabel, style = MaterialTheme.typography.headlineSmall, color = OnSurfaceLight)
                         Text("Your quiz accuracy this week", style = MaterialTheme.typography.bodyMedium, color = OnSurfaceDim, modifier = Modifier.padding(top = 4.dp))
                     }
                     Column(horizontalAlignment = Alignment.End) {
@@ -249,9 +255,7 @@ fun StatsScreen(store: BlockedAppsStore, bottomOverlayPadding: Dp = 0.dp) {
                 Spacer(Modifier.height(14.dp))
                 Column(
                     Modifier.fillMaxWidth()
-                        .clip(MaterialTheme.shapes.large)
-                        .background(SurfaceDark)
-                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
+                        .liquidGlassMaterial(MaterialTheme.shapes.large)
                         .padding(16.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -296,13 +300,13 @@ fun StatsScreen(store: BlockedAppsStore, bottomOverlayPadding: Dp = 0.dp) {
                     Text("${recentAnswers.size}", style = MaterialTheme.typography.labelLarge, color = BrandViolet)
                 }
                 if (recentAnswers.isEmpty()) {
-                    Text("Your quiz words and sentences will appear here after your first practice.", style = MaterialTheme.typography.bodyMedium, color = OnSurfaceDim, modifier = Modifier.padding(vertical = 16.dp))
+                    Text("Your questions and answers will appear here after your first practice.", style = MaterialTheme.typography.bodyMedium, color = OnSurfaceDim, modifier = Modifier.padding(vertical = 16.dp))
                 }
             }
 
             itemsIndexed(recentAnswers.take(3), key = { index, record -> "${record.date}-${record.questionId}-${record.correct}-$index" }) { _, record ->
                 val question = questionById[record.questionId]
-                AnswerHistoryRow(record.date, record.correct, question?.prompt ?: "German practice", question?.correctAnswer().orEmpty())
+                AnswerHistoryRow(record.date, record.correct, question?.prompt ?: practiceLabel, question?.correctAnswer().orEmpty())
             }
             if (recentAnswers.size > 3) {
                 item {
@@ -314,7 +318,7 @@ fun StatsScreen(store: BlockedAppsStore, bottomOverlayPadding: Dp = 0.dp) {
                         Column {
                             recentAnswers.drop(3).forEach { record ->
                                 val question = questionById[record.questionId]
-                                AnswerHistoryRow(record.date, record.correct, question?.prompt ?: "German practice", question?.correctAnswer().orEmpty())
+                                AnswerHistoryRow(record.date, record.correct, question?.prompt ?: practiceLabel, question?.correctAnswer().orEmpty())
                             }
                         }
                     }

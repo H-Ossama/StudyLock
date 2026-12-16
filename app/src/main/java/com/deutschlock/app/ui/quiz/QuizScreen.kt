@@ -59,6 +59,7 @@ import com.deutschlock.app.ui.theme.LocalLiquidGlass
 import com.deutschlock.app.ui.theme.SurfaceDark
 import com.deutschlock.app.ui.theme.RulingLabel
 import com.deutschlock.app.ui.theme.VerticalRail
+import com.deutschlock.app.ui.theme.liquidGlassMaterial
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -71,6 +72,10 @@ import kotlinx.coroutines.launch
 fun QuizScreen(
     questions: List<Question>,
     direction: String = com.deutschlock.app.data.BlockedAppsStore.DIRECTION_ENG_TO_DEU,
+    subject: String = "German",
+    arabic: Boolean = false,
+    french: Boolean = false,
+    language: String = "en",
     onPassed: () -> Unit,
     onFailed: () -> Unit,
     onQuestionResult: (Question, Boolean) -> Unit = { _, _ -> },
@@ -78,38 +83,38 @@ fun QuizScreen(
     var index by remember { mutableIntStateOf(0) }
     var score by remember { mutableIntStateOf(0) }
     var finished by remember { mutableStateOf(false) }
+    var waitingForNext by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+
+    fun advanceQuestion() {
+        waitingForNext = false
+        if (index + 1 >= questions.size) finished = true else index++
+    }
 
     fun answered(q: Question, correct: Boolean) {
         if (correct) score++
         onQuestionResult(q, correct)
-        scope.launch {
-            // Give the learner time to read the result and the correction.
-            delay(3000)
-            if (index + 1 >= questions.size) {
-                finished = true
-            } else {
-                index++
-            }
-        }
+        if (!correct) waitingForNext = true
+        else scope.launch { delay(1200); advanceQuestion() }
     }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(BackgroundDark),
+            .background(if (LocalLiquidGlass.current) Color.Transparent else BackgroundDark),
         contentAlignment = Alignment.TopCenter,
     ) {
         if (finished) {
-            val passed = QuizLogic.passed(score)
+            val passed = QuizLogic.passed(score, questions.size)
             QuizResult(
                 passed = passed,
                 score = score,
                 total = questions.size,
+                arabic = arabic,
                 onDone = { if (passed) onPassed() else onFailed() },
             )
         } else {
-            val q = questions[index]
+            val q = questions[index].localized(language)
             // Scrollable: long prompts, wrapped word chips and large font
             // sizes must never push the answer or the Check button off screen.
             Column(
@@ -125,29 +130,35 @@ fun QuizScreen(
                     com.deutschlock.app.data.BlockedAppsStore.DIRECTION_DEU_TO_ENG -> "DE → EN"
                     else -> "EN → DE"
                 }
-                RulingLabel(directionLabel, "Language practice")
+                RulingLabel(if (arabic) subjectArabic(subject) else if (subject == "German") directionLabel else subject, when { arabic -> "تدريب · ${subjectArabic(subject)}"; french -> "Entraînement · ${subjectFrench(subject)}"; subject == "German" -> "German practice · B1 included"; else -> "$subject practice" })
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Question ${index + 1} of ${questions.size}", style = MaterialTheme.typography.titleLarge, color = OnSurfaceLight, modifier = Modifier.weight(1f))
+                    Text(if (arabic) "السؤال ${index + 1} من ${questions.size}" else if (french) "Question ${index + 1} sur ${questions.size}" else "Question ${index + 1} of ${questions.size}", style = MaterialTheme.typography.titleLarge, color = OnSurfaceLight, modifier = Modifier.weight(1f))
                     if (!LocalLiquidGlass.current) VerticalRail(Modifier.height(28.dp))
-                    Text("Correct: $score / ${questions.size}", style = MaterialTheme.typography.labelLarge, color = BrandViolet, modifier = Modifier.padding(start = 10.dp))
+                    Text(if (arabic) "الصحيح: $score / ${questions.size}" else if (french) "Justes : $score / ${questions.size}" else "Correct: $score / ${questions.size}", style = MaterialTheme.typography.labelLarge, color = BrandViolet, modifier = Modifier.padding(start = 10.dp))
                 }
                 Spacer(Modifier.height(10.dp))
                 QuizProgress(index = index, total = questions.size)
                 Spacer(Modifier.height(20.dp))
                 androidx.compose.runtime.key(index) {
                     if (q.type == Question.TYPE_ORDER) {
-                        OrderQuestion(q, onDone = { correct -> answered(q, correct) })
+                        OrderQuestion(q, arabic, onDone = { correct -> answered(q, correct) })
                     } else {
-                        ChoiceQuestion(q, onDone = { correct -> answered(q, correct) })
+                        ChoiceQuestion(q, arabic, onDone = { correct -> answered(q, correct) })
                     }
                 }
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    text = "Pass with ${QuestionBank.PASSING_SCORE} of ${questions.size} correct",
+                    text = when { arabic -> "للنجاح: ${kotlin.math.ceil(questions.size * 0.8).toInt()} من ${questions.size}"; french -> "Réussite : ${kotlin.math.ceil(questions.size * 0.8).toInt()} bonnes réponses sur ${questions.size}"; else -> "Pass with ${kotlin.math.ceil(questions.size * 0.8).toInt()} of ${questions.size} correct" },
                     style = MaterialTheme.typography.bodyMedium,
                     color = OnSurfaceDim,
                 )
+                if (waitingForNext) {
+                    Spacer(Modifier.height(12.dp))
+                    Button(onClick = { advanceQuestion() }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                        Text(if (arabic) "السؤال التالي" else if (french) "Question suivante" else "Next question")
+                    }
+                }
             }
         }
     }
@@ -161,7 +172,7 @@ private fun QuestionCard(prompt: String) {
             .padding(vertical = 8.dp)
             .then(
                 if (LocalLiquidGlass.current) {
-                    Modifier.clip(MaterialTheme.shapes.large).background(SurfaceDark).padding(20.dp)
+                    Modifier.liquidGlassMaterial(MaterialTheme.shapes.large).padding(20.dp)
                 } else Modifier
             ),
     ) {
@@ -178,7 +189,7 @@ private fun QuestionCard(prompt: String) {
 }
 
 @Composable
-private fun ChoiceQuestion(q: Question, onDone: (Boolean) -> Unit) {
+private fun ChoiceQuestion(q: Question, arabic: Boolean, onDone: (Boolean) -> Unit) {
     var selected by remember { mutableIntStateOf(-1) }
     val answered = selected >= 0
 
@@ -189,8 +200,7 @@ private fun ChoiceQuestion(q: Question, onDone: (Boolean) -> Unit) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(MaterialTheme.shapes.large)
-                    .background(SurfaceDark),
+                    .liquidGlassMaterial(MaterialTheme.shapes.large),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 q.options.forEachIndexed { i, option ->
@@ -267,6 +277,8 @@ private fun ChoiceQuestion(q: Question, onDone: (Boolean) -> Unit) {
             AnswerFeedback(
                 correct = selected == q.answerIndex,
                 correctAnswer = q.options[q.answerIndex],
+                explanation = q.explanation,
+                arabic = arabic,
             )
             Spacer(Modifier.height(16.dp))
         }
@@ -275,7 +287,7 @@ private fun ChoiceQuestion(q: Question, onDone: (Boolean) -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun OrderQuestion(q: Question, onDone: (Boolean) -> Unit) {
+private fun OrderQuestion(q: Question, arabic: Boolean, onDone: (Boolean) -> Unit) {
     var chosen by remember { mutableStateOf(listOf<Int>()) }
     var submitted by remember { mutableStateOf(false) }
     val correctSentence = chosen.map { q.options[it] } == q.answerWords
@@ -290,8 +302,7 @@ private fun OrderQuestion(q: Question, onDone: (Boolean) -> Unit) {
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 96.dp)
-                .clip(MaterialTheme.shapes.large)
-                .background(if (LocalLiquidGlass.current) SurfaceDark else SurfaceElevated)
+                .liquidGlassMaterial(MaterialTheme.shapes.large)
                 .border(
                     if (LocalLiquidGlass.current) 1.dp else 2.dp,
                     when {
@@ -345,6 +356,8 @@ private fun OrderQuestion(q: Question, onDone: (Boolean) -> Unit) {
             AnswerFeedback(
                 correct = correctSentence,
                 correctAnswer = q.answerWords.joinToString(" "),
+                explanation = q.explanation,
+                arabic = arabic,
             )
             Spacer(Modifier.height(12.dp))
         }
@@ -386,7 +399,7 @@ private fun OrderQuestion(q: Question, onDone: (Boolean) -> Unit) {
 }
 
 @Composable
-private fun AnswerFeedback(correct: Boolean, correctAnswer: String) {
+private fun AnswerFeedback(correct: Boolean, correctAnswer: String, explanation: String = "", arabic: Boolean = false) {
     val accent = if (correct) TimerGreen else TimerRed
     Column(
         modifier = Modifier
@@ -398,7 +411,7 @@ private fun AnswerFeedback(correct: Boolean, correctAnswer: String) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = if (correct) "✓  Correct!" else "✕  Not quite",
+            text = if (arabic) { if (correct) "✓ إجابة صحيحة" else "✕ ليست الإجابة الصحيحة" } else if (correct) "✓  Correct!" else "✕  Not quite",
             style = MaterialTheme.typography.titleLarge,
             color = accent,
             fontWeight = FontWeight.Bold,
@@ -407,11 +420,15 @@ private fun AnswerFeedback(correct: Boolean, correctAnswer: String) {
         if (!correct) {
             Spacer(Modifier.height(6.dp))
             Text(
-                text = "Correct answer: $correctAnswer",
+                text = if (arabic) "الإجابة الصحيحة: $correctAnswer" else "Correct answer: $correctAnswer",
                 style = MaterialTheme.typography.titleMedium,
                 color = OnSurfaceLight,
                 textAlign = TextAlign.Center,
             )
+        }
+        if (explanation.isNotBlank()) {
+            Spacer(Modifier.height(6.dp))
+            Text(explanation, style = MaterialTheme.typography.bodyMedium, color = OnSurfaceDim, textAlign = TextAlign.Center)
         }
     }
 }
@@ -431,6 +448,26 @@ private fun WordChip(
     )
 }
 
+private fun subjectArabic(subject: String): String = when (subject.lowercase()) {
+    "german" -> "الألمانية"
+    "english" -> "الإنجليزية"
+    "math" -> "الرياضيات"
+    "french" -> "الفرنسية"
+    "physics" -> "الفيزياء"
+    "svt" -> "علوم الحياة والأرض"
+    else -> subject
+}
+
+private fun subjectFrench(subject: String): String = when (subject.lowercase()) {
+    "german" -> "allemand"
+    "english" -> "anglais"
+    "math" -> "mathématiques"
+    "french" -> "français"
+    "physics" -> "physique"
+    "svt" -> "sciences de la vie et de la terre"
+    else -> subject
+}
+
 @Composable
 private fun QuizProgress(index: Int, total: Int) {
     Row(Modifier.fillMaxWidth().height(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -447,6 +484,7 @@ private fun QuizResult(
     passed: Boolean,
     score: Int,
     total: Int,
+    arabic: Boolean,
     onDone: () -> Unit,
 ) {
     val accent = if (passed) TimerGreen else TimerRed
@@ -458,15 +496,14 @@ private fun QuizResult(
                 if (LocalLiquidGlass.current) {
                     Modifier
                         .fillMaxWidth()
-                        .clip(MaterialTheme.shapes.large)
-                        .background(SurfaceDark)
+                        .liquidGlassMaterial(MaterialTheme.shapes.large)
                         .padding(24.dp)
                 } else Modifier.padding(8.dp)
             ),
     ) {
-        RulingLabel("${score}/${total}", if (passed) "Passed" else "Try again")
+        RulingLabel("${score}/${total}", if (arabic) { if (passed) "ناجح" else "حاول مجددًا" } else if (passed) "Passed" else "Try again")
         Spacer(Modifier.height(24.dp))
-        Text(text = if (passed) "A little more time" else "Keep practicing", style = MaterialTheme.typography.headlineMedium, color = OnSurfaceLight, textAlign = TextAlign.Center)
+        Text(text = if (arabic) { if (passed) "وقت إضافي" else "واصل التدريب" } else if (passed) "A little more time" else "Keep practicing", style = MaterialTheme.typography.headlineMedium, color = OnSurfaceLight, textAlign = TextAlign.Center)
         Spacer(Modifier.height(8.dp))
         Text(
             text = if (passed) {

@@ -22,6 +22,9 @@ import com.deutschlock.app.data.QuizStatsStore
 import com.deutschlock.app.data.RecentQuestionsStore
 import com.deutschlock.app.data.UnlockManager
 import com.deutschlock.app.data.WrongAnswersStore
+import com.deutschlock.app.data.ProfileSession
+import com.deutschlock.app.data.AdaptivePracticeStore
+import com.deutschlock.app.data.SchoolQuestionBank
 import com.deutschlock.app.widget.DeutschLockWidgetProvider
 import com.deutschlock.app.ui.quiz.QuizScreen
 import com.deutschlock.app.ui.theme.DeutschLockTheme
@@ -56,18 +59,33 @@ class QuizActivity : ComponentActivity() {
         friction.recordQuizAttempt()
         val initialStore = BlockedAppsStore(this)
         com.deutschlock.app.ui.locale.AppLanguage.update(initialStore.appLanguage)
+        val profile = ProfileSession.active(this)
+        val enabledSubjects = initialStore.enabledSubjects.intersect(profile)
+        val subject = intent.getStringExtra(EXTRA_SUBJECT)?.takeIf { it in enabledSubjects } ?: initialStore.activeSubject
+        val germanSubject = subject == "German"
         val level = when (initialStore.quizLevel) {
             BlockedAppsStore.LEVEL_A1 -> BlockedAppsStore.LEVEL_A1
             BlockedAppsStore.LEVEL_A2 -> BlockedAppsStore.LEVEL_A2
-            else -> null
+            BlockedAppsStore.LEVEL_B1 -> BlockedAppsStore.LEVEL_B1
+            else -> BlockedAppsStore.LEVEL_MIX
         }
         val recent = RecentQuestionsStore(this)
         val wrong = WrongAnswersStore(this)
-        val questions = QuestionBank(this).draw(
+        val adaptive = AdaptivePracticeStore(this)
+        val target = adaptive.target(subject, default = if (germanSubject) 3 else 2)
+        val questions = if (germanSubject) QuestionBank(this).draw(
+            count = 10,
             level = level,
             recentIds = recent.recentIds().toSet(),
             dueWrongIds = wrong.dueIds(),
-            direction = initialStore.quizDirection,
+            direction = initialStore.quizDirection.takeIf { initialStore.quizLanguage == BlockedAppsStore.LANGUAGE_ENGLISH },
+            targetDifficulty = target,
+        ) else SchoolQuestionBank(this).draw(
+            subject = subject,
+            target = target,
+            recentIds = recent.recentIds().toSet(),
+            dueWrongIds = wrong.dueIds(),
+            count = 10,
         )
         recent.record(questions.map { it.id })
         val unlocks = UnlockManager(this)
@@ -82,7 +100,7 @@ class QuizActivity : ComponentActivity() {
         }
         setContent {
             val store = initialStore
-            CompositionLocalProvider(LocalLayoutDirection provides if (com.deutschlock.app.ui.locale.AppLanguage.isArabic) LayoutDirection.Rtl else LayoutDirection.Ltr) {
+            CompositionLocalProvider(LocalLayoutDirection provides if (store.quizLanguage == BlockedAppsStore.LANGUAGE_ARABIC || com.deutschlock.app.ui.locale.AppLanguage.isArabic) LayoutDirection.Rtl else LayoutDirection.Ltr) {
             DeutschLockTheme(
                 dark = store.darkTheme,
                 liquidGlass = store.liquidGlassTheme,
@@ -107,11 +125,19 @@ class QuizActivity : ComponentActivity() {
                             .statusBarsPadding(),
                     ) {
                         if (LocalLiquidGlass.current) {
-                            LiquidGlassBackdrop(dark = LocalLiquidGlassAmoled.current)
+                            LiquidGlassBackdrop(
+                                dark = LocalLiquidGlassAmoled.current,
+                                backgroundEnabled = store.liquidGlassBackgroundEnabled,
+                                backgroundId = store.liquidGlassBackgroundId,
+                            )
                         }
                         QuizScreen(
                         questions = questions,
                         direction = store.quizDirection,
+                        subject = subject,
+                        arabic = store.quizLanguage == BlockedAppsStore.LANGUAGE_ARABIC,
+                        french = store.quizLanguage == BlockedAppsStore.LANGUAGE_FRENCH,
+                        language = store.quizLanguage,
                         onPassed = {
                             recordFinished(passed = true)
                             unlocks.grantUnlock(lockedPackage)
@@ -131,6 +157,7 @@ class QuizActivity : ComponentActivity() {
                                 correctIds.add(question.id)
                             }
                             wrong.record(question.id, correct)
+                            adaptive.record(subject, question, correct)
                             DeutschLockWidgetProvider.refreshAll(this@QuizActivity)
                         },
                         )
@@ -140,6 +167,8 @@ class QuizActivity : ComponentActivity() {
             }
         }
     }
+
+    companion object { const val EXTRA_SUBJECT = "quiz_subject" }
 
     private fun openLockedApp(packageName: String) {
         val launch = packageManager.getLaunchIntentForPackage(packageName)

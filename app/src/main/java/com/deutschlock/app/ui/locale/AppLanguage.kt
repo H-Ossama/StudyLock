@@ -20,6 +20,15 @@ internal fun localized(value: String): String {
     if (!AppLanguage.isArabic) return value
     arabic[value]?.let { return it }
     Regex("Question (\\d+) of (\\d+)").matchEntire(value)?.let { return "السؤال ${it.groupValues[1]} من ${it.groupValues[2]}" }
+    Regex("Take the (.+) quiz").matchEntire(value)?.let { return "اختبار ${it.groupValues[1]}" }
+    Regex("Quick peek in (.+)").matchEntire(value)?.let { return "نظرة سريعة خلال ${it.groupValues[1]}" }
+    Regex("Continue to (.+)").matchEntire(value)?.let { return "المتابعة إلى ${it.groupValues[1]}" }
+    Regex("Preview (.+) challenge").matchEntire(value)?.let { return "معاينة تحدي ${it.groupValues[1]}" }
+    Regex("(.+) · challenge (\\d+/5)").matchEntire(value)?.let { return "${it.groupValues[1]} · مستوى التحدي ${it.groupValues[2]}" }
+    Regex("(\\d+) of (\\d+) quiz tries left this hour").matchEntire(value)?.let { return "تبقت ${it.groupValues[1]} من ${it.groupValues[2]} محاولات الاختبار لهذه الساعة" }
+    Regex("(.+) hit its daily limit\\.\\nPass a German quiz for 15 more minutes\\.").matchEntire(value)?.let { return "وصل ${it.groupValues[1]} إلى حده اليومي.\\nاجتز اختبارًا ألمانيًا لتحصل على ١٥ دقيقة إضافية." }
+    Regex("(.+) hit its daily limit\\.\\nPass a short (.+) challenge for 15 more minutes\\.").matchEntire(value)?.let { return "وصل ${it.groupValues[1]} إلى حده اليومي.\\nأكمل تحدي ${it.groupValues[2]} لتحصل على ١٥ دقيقة إضافية." }
+    Regex("(.+) stays locked until (.+)\\.\\nNo quizzes now - get some rest\\.").matchEntire(value)?.let { return "سيظل ${it.groupValues[1]} مقفلًا حتى ${it.groupValues[2]}.\\nلا توجد اختبارات الآن، خذ قسطًا من الراحة." }
     Regex("Correct: (\\d+) / (\\d+)").matchEntire(value)?.let { return "الإجابات الصحيحة: ${it.groupValues[1]} / ${it.groupValues[2]}" }
     Regex("Pass with (\\d+) of (\\d+) correct").matchEntire(value)?.let { return "اجتز الاختبار بالإجابة الصحيحة عن ${it.groupValues[1]} من ${it.groupValues[2]}" }
     Regex("(\\d+) selected").matchEntire(value)?.let { return "تم تحديد ${it.groupValues[1]}" }
@@ -52,6 +61,12 @@ private val arabic = mapOf(
     "Build healthier screen-time habits with thoughtful app limits and quick German practice." to "أنشئ عادات صحية لوقت الشاشة مع حدود للتطبيقات وتدريب سريع على الألمانية.",
     "Your choices, limits and progress stay on this device." to "تبقى اختياراتك وحدودك وتقدّمك على هذا الجهاز.",
     "Today" to "اليوم", "Preview lock" to "معاينة القفل", "Question level" to "مستوى الأسئلة", "CURRENT STREAK" to "سلسلة الأيام الحالية",
+    "Study practice" to "التدريب الدراسي", "Choose a subject for your next challenge" to "اختر مادة للتحدي التالي", "Your routine" to "روتينك", "Make room for focused time" to "خصص وقتًا للتركيز",
+    "Questions adjust gradually as you answer. Missed ideas return in later rounds." to "تتدرج الأسئلة حسب إجاباتك، وتعود الأسئلة التي أخطأت فيها لاحقًا.",
+    "Take a break" to "خذ استراحة", "Daily limit" to "الحد اليومي", "Break between phases" to "استراحة بين المراحل", "Sleep mode" to "وضع النوم", "Time's up" to "انتهى الوقت",
+    "Quick peek · 5 min" to "نظرة سريعة · ٥ دقائق", "No quick peeks left today" to "لا توجد نظرات سريعة متبقية اليوم", "No quiz tries left this hour" to "لا توجد محاولات اختبار متبقية لهذه الساعة",
+    "Override: go home without unlocking" to "تجاوز: العودة إلى الشاشة الرئيسية دون فتح التطبيق", "No quizzes now - get some rest." to "لا توجد اختبارات الآن، خذ قسطًا من الراحة.",
+    "Choose a subject" to "اختر مادة", "Preview only · no app limit changed" to "معاينة فقط · لم يتغير حد التطبيق", "TEST" to "اختبار",
     "Screen time" to "وقت الشاشة", " min used" to " دقيقة مستخدمة", "Words practiced" to "كلمات تدربت عليها", "Choose apps to see their daily use and set limits." to "اختر التطبيقات لعرض استخدامك اليومي وتعيين حدودها.",
     "Choose apps" to "اختر التطبيقات", "Sleep hours" to "ساعات النوم", "Daily limits" to "الحدود اليومية", "Choose a daily allowance for each app" to "اختر وقتًا يوميًا لكل تطبيق",
     "Done" to "تم", "No apps selected yet. Open Apps to choose what you want to limit." to "لم تختر أي تطبيق بعد. افتح التطبيقات لتحديد ما تريد تقييده.",

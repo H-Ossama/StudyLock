@@ -10,7 +10,7 @@ import android.content.Context
  */
 class FrictionManager(context: Context) {
 
-    private val prefs = context.getSharedPreferences("friction", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences(ProfileSession.preferencesName(context, "friction"), Context.MODE_PRIVATE)
 
     fun cooldownRemainingSeconds(): Long =
         FrictionLogic.cooldownRemainingSeconds(

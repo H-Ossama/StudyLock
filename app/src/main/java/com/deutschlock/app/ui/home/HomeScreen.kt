@@ -17,6 +17,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -57,6 +58,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
@@ -72,6 +74,8 @@ import com.deutschlock.app.data.BlockedAppsStore
 import com.deutschlock.app.data.UnlockManager
 import com.deutschlock.app.data.QuizStatsStore
 import com.deutschlock.app.data.QuestionBank
+import com.deutschlock.app.data.ProfileSession
+import com.deutschlock.app.data.AdaptivePracticeStore
 import com.deutschlock.app.stats.StatsLogic
 import com.deutschlock.app.sleep.SleepLogic
 import com.deutschlock.app.ui.theme.BackgroundDark
@@ -80,6 +84,7 @@ import com.deutschlock.app.ui.theme.BrandViolet
 import com.deutschlock.app.ui.theme.Hairline
 import com.deutschlock.app.ui.theme.LiquidGlassGroup
 import com.deutschlock.app.ui.theme.LocalLiquidGlass
+import com.deutschlock.app.ui.theme.liquidGlassMaterial
 import com.deutschlock.app.ui.theme.OnSurfaceDim
 import com.deutschlock.app.ui.theme.OnSurfaceLight
 import com.deutschlock.app.ui.theme.SurfaceElevated
@@ -114,6 +119,7 @@ private const val USAGE_REFRESH_MS = 30_000L
 private const val MOTION_MS = 220
 
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 fun HomeScreen(
     store: BlockedAppsStore,
     onPickApps: () -> Unit,
@@ -179,7 +185,7 @@ fun HomeScreen(
     val quizStats = remember { QuizStatsStore(context) }
     val questionCount = remember { QuestionBank(context).all().size }
 
-    Scaffold(containerColor = BackgroundDark) { innerPadding ->
+    Scaffold(containerColor = if (LocalLiquidGlass.current) androidx.compose.ui.graphics.Color.Transparent else BackgroundDark) { innerPadding ->
         LazyColumn(Modifier.fillMaxSize().padding(innerPadding).padding(horizontal = 20.dp), contentPadding = PaddingValues(top = 14.dp, bottom = bottomOverlayPadding + 16.dp)) {
             item {
                 Row(Modifier.fillMaxWidth().padding(bottom = 18.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -187,7 +193,6 @@ fun HomeScreen(
                         Text(SimpleDateFormat("EEEE, d MMMM", Locale.getDefault()).format(Date()), style = MaterialTheme.typography.labelLarge, color = OnSurfaceDim)
                         Text("Today", style = MaterialTheme.typography.headlineLarge, color = OnSurfaceLight, fontWeight = FontWeight.Bold)
                     }
-                    TextButton(onClick = onTestLock, modifier = Modifier.heightIn(min = 48.dp)) { Text("Preview lock", color = BrandViolet) }
                 }
                 StreakCard(streak, rows.isNotEmpty(), hasUsageAccess)
                 Spacer(Modifier.height(14.dp))
@@ -205,12 +210,29 @@ fun HomeScreen(
             }
             items(rows, key = { it.packageName }) { app -> HomeAppRow(app, onClick = { onEditApp(app.packageName) }) }
             item {
-                SectionHeader("German practice", "A little progress every day", "Stats", onOpenStats)
-                PracticeCard(quizStats.questionsPracticed, questionCount, quizStats.answersCorrect, quizStats.answersTotal)
-                Text("Question level", style = MaterialTheme.typography.titleSmall, color = OnSurfaceDim, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
-                QuizLevelRow(selected = quizLevel, onSelect = { store.quizLevel = it; refreshTick++ })
+                if (store.enabledSubjects.size == 1 && "German" in store.enabledSubjects) {
+                    SectionHeader("German practice", "A little progress every day", "Stats", onOpenStats)
+                    PracticeCard(quizStats.questionsPracticed, questionCount, quizStats.answersCorrect, quizStats.answersTotal)
+                    Text("Question level", style = MaterialTheme.typography.titleSmall, color = OnSurfaceDim, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
+                    QuizLevelRow(selected = quizLevel, onSelect = { store.quizLevel = it; refreshTick++ })
+                } else {
+                    SectionHeader("Study practice", "Choose a subject for your next challenge", "Stats", onOpenStats)
+                    androidx.compose.foundation.layout.FlowRow(
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        store.enabledSubjects.sorted().forEach { subject ->
+                            FilterChip(selected = store.activeSubject == subject, onClick = { store.activeSubject = subject; refreshTick++ }, label = { Text(subject) })
+                        }
+                    }
+                    val target = remember(refreshTick, store.activeSubject) { AdaptivePracticeStore(context).target(store.activeSubject) }
+                    Text("${store.activeSubject} · challenge ${target}/5", style = MaterialTheme.typography.titleSmall, color = OnSurfaceLight, modifier = Modifier.padding(top = 8.dp))
+                    Text("Questions adjust gradually as you answer. Missed ideas return in later rounds.", style = MaterialTheme.typography.bodySmall, color = OnSurfaceDim, modifier = Modifier.padding(top = 4.dp))
+                    Button(onClick = onTestLock, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) { Text("Preview ${store.activeSubject} challenge") }
+                }
                 SectionHeader("Your routine", "Make room for focused time")
-                Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large).background(SurfaceDark).padding(horizontal = 16.dp, vertical = 8.dp)) {
+                Column(Modifier.fillMaxWidth().liquidGlassMaterial(MaterialTheme.shapes.large).padding(horizontal = 16.dp, vertical = 8.dp)) {
                     SleepModeSection(store, refreshTick) { refreshTick++ }
                 }
                 Spacer(Modifier.height(16.dp))
@@ -232,7 +254,13 @@ private fun SectionHeader(title: String, subtitle: String, action: String? = nul
 
 @Composable
 private fun StreakCard(streak: Int, hasApps: Boolean, hasUsageAccess: Boolean) {
-    Row(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.extraLarge).background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(BrandViolet.copy(alpha = .18f), SurfaceDark))).padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+    val shape = MaterialTheme.shapes.extraLarge
+    Row(
+        Modifier.fillMaxWidth()
+            .then(if (LocalLiquidGlass.current) Modifier.liquidGlassMaterial(shape) else Modifier.clip(shape).background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(BrandViolet.copy(alpha = .18f), SurfaceDark))))
+            .padding(18.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Box(Modifier.size(58.dp).clip(CircleShape).background(BrandViolet.copy(alpha = .14f)), contentAlignment = Alignment.Center) {
             Icon(Icons.Rounded.LocalFireDepartment, contentDescription = null, tint = if (streak > 0) BrandViolet else OnSurfaceDim, modifier = Modifier.size(34.dp))
         }
@@ -249,7 +277,7 @@ private fun StreakCard(streak: Int, hasApps: Boolean, hasUsageAccess: Boolean) {
 
 @Composable
 private fun UsageCard(used: Int, limit: Int, fraction: Float, over: Boolean, atLimit: Boolean, appCount: Int, loading: Boolean, ready: Boolean, onSetup: () -> Unit) {
-    Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.extraLarge).background(SurfaceDark).padding(18.dp)) {
+    Column(Modifier.fillMaxWidth().liquidGlassMaterial(MaterialTheme.shapes.extraLarge).padding(18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(38.dp).clip(MaterialTheme.shapes.medium).background(BrandViolet.copy(alpha = .12f)), contentAlignment = Alignment.Center) {
                 Icon(Icons.Rounded.Timer, contentDescription = null, tint = BrandViolet, modifier = Modifier.size(21.dp))
@@ -258,11 +286,10 @@ private fun UsageCard(used: Int, limit: Int, fraction: Float, over: Boolean, atL
             Text(if (ready) "● Active" else "Setup", style = MaterialTheme.typography.labelMedium, color = if (ready) TimerGreen else TimerAmber)
         }
         Row(Modifier.padding(top = 16.dp), verticalAlignment = Alignment.Bottom) {
-            Text("$used", style = MaterialTheme.typography.displaySmall, color = when { over -> TimerRed; atLimit -> TimerAmber; else -> OnSurfaceLight }, fontWeight = FontWeight.Bold)
-            Text(" min used", style = MaterialTheme.typography.bodyMedium, color = OnSurfaceDim, modifier = Modifier.padding(bottom = 9.dp))
+            Text(UsageDisplay.formatDuration(used), style = MaterialTheme.typography.displaySmall, color = when { over -> TimerRed; atLimit -> TimerAmber; else -> OnSurfaceLight }, fontWeight = FontWeight.Bold)
             Spacer(Modifier.weight(1f))
             Column(horizontalAlignment = Alignment.End, modifier = Modifier.padding(bottom = 7.dp)) {
-                Text(if (limit > 0) "${(limit - used).coerceAtLeast(0)} min" else "—", style = MaterialTheme.typography.titleMedium, color = if (over) TimerRed else OnSurfaceLight, fontWeight = FontWeight.SemiBold)
+                Text(if (limit > 0) UsageDisplay.formatDuration((limit - used).coerceAtLeast(0)) else "—", style = MaterialTheme.typography.titleMedium, color = if (over) TimerRed else OnSurfaceLight, fontWeight = FontWeight.SemiBold)
                 Text(if (over) "OVER LIMIT" else "REMAINING", style = MaterialTheme.typography.labelSmall, color = OnSurfaceDim)
             }
         }
@@ -276,7 +303,7 @@ private fun UsageCard(used: Int, limit: Int, fraction: Float, over: Boolean, atL
 
 @Composable
 private fun PracticeCard(practiced: Int, total: Int, correct: Int, answers: Int) {
-    Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large).background(SurfaceDark).padding(16.dp)) {
+    Column(Modifier.fillMaxWidth().liquidGlassMaterial(MaterialTheme.shapes.large).padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(38.dp).clip(MaterialTheme.shapes.medium).background(TimerGreen.copy(alpha = .14f)), contentAlignment = Alignment.Center) {
                 Icon(Icons.Rounded.School, contentDescription = null, tint = TimerGreen, modifier = Modifier.size(21.dp))
@@ -370,7 +397,7 @@ private fun HomeAppRow(app: BlockedAppRow, onClick: () -> Unit) {
 
     Column(
         Modifier.fillMaxWidth()
-            .then(if (LocalLiquidGlass.current) Modifier.clip(MaterialTheme.shapes.large).background(SurfaceDark).padding(horizontal = 12.dp) else Modifier)
+            .then(if (LocalLiquidGlass.current) Modifier.liquidGlassMaterial(MaterialTheme.shapes.large).padding(horizontal = 12.dp) else Modifier)
             .clickable(role = Role.Button, onClickLabel = "Edit ${app.label} controls", onClick = onClick)
             .padding(vertical = 8.dp),
     ) {
@@ -392,8 +419,8 @@ private fun HomeAppRow(app: BlockedAppRow, onClick: () -> Unit) {
                 }
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text("${app.minutesUsed} / ${app.dailyLimitMinutes}", style = MaterialTheme.typography.titleSmall, color = if (over) TimerRed else OnSurfaceLight, fontWeight = FontWeight.SemiBold)
-                Text("MIN USED / LIMIT", style = MaterialTheme.typography.labelSmall, color = OnSurfaceDim, textAlign = TextAlign.End)
+                Text("${UsageDisplay.formatDuration(app.minutesUsed)} / ${UsageDisplay.formatDuration(app.dailyLimitMinutes)}", style = MaterialTheme.typography.titleSmall, color = if (over) TimerRed else OnSurfaceLight, fontWeight = FontWeight.SemiBold)
+                Text("USED / LIMIT", style = MaterialTheme.typography.labelSmall, color = OnSurfaceDim, textAlign = TextAlign.End)
             }
         }
         Spacer(Modifier.height(7.dp))
@@ -409,7 +436,7 @@ private fun HomeAppRow(app: BlockedAppRow, onClick: () -> Unit) {
 @Composable
 private fun QuizLevelRow(selected: String, onSelect: (String) -> Unit) {
     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        listOf(BlockedAppsStore.LEVEL_A1 to "A1", BlockedAppsStore.LEVEL_A2 to "A2", BlockedAppsStore.LEVEL_MIX to "Mixed").forEach { (level, label) ->
+        listOf(BlockedAppsStore.LEVEL_A1 to "A1", BlockedAppsStore.LEVEL_A2 to "A2", BlockedAppsStore.LEVEL_B1 to "B1", BlockedAppsStore.LEVEL_MIX to "Mixed").forEach { (level, label) ->
             FilterChip(selected = selected == level, onClick = { onSelect(level) }, label = { Text(label) })
         }
     }

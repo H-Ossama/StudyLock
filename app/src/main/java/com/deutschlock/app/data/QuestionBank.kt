@@ -12,7 +12,22 @@ data class Question(
     val options: List<String>,
     val answerIndex: Int,
     val answerWords: List<String>,
+    val subject: String = "German",
+    val explanation: String = "",
+    val promptArabic: String = "",
+    val promptFrench: String = "",
+    val optionsArabic: List<String> = emptyList(),
+    val optionsFrench: List<String> = emptyList(),
+    val explanationArabic: String = "",
+    val explanationFrench: String = "",
+    val answerWordsArabic: List<String> = emptyList(),
+    val answerWordsFrench: List<String> = emptyList(),
 ) {
+    fun localized(language: String): Question = when (language) {
+        "ar" -> copy(prompt = promptArabic.ifBlank { prompt }, options = optionsArabic.takeIf { it.size == options.size } ?: options, explanation = explanationArabic.ifBlank { explanation }, answerWords = answerWordsArabic.takeIf { it.size == answerWords.size } ?: answerWords)
+        "fr" -> copy(prompt = promptFrench.ifBlank { prompt }, options = optionsFrench.takeIf { it.size == options.size } ?: options, explanation = explanationFrench.ifBlank { explanation }, answerWords = answerWordsFrench.takeIf { it.size == answerWords.size } ?: answerWords)
+        else -> this
+    }
     companion object {
         const val TYPE_CHOICE = "choice"
         const val TYPE_BLANK = "blank"
@@ -21,7 +36,7 @@ data class Question(
 }
 
 /**
- * Loads the bundled A1/A2 question bank from assets. Round building
+ * Loads the bundled A1/A2/B1 question bank from assets. Round building
  * (level filter, recency exclusion, difficulty spread, shuffling, spaced
  * repetition) lives in [QuizLogic] so it stays unit-testable.
  */
@@ -46,6 +61,14 @@ class QuestionBank(private val context: Context) {
                     options = options?.let { o -> List(o.length()) { o.getString(it) } } ?: emptyList(),
                     answerIndex = q.optInt("answer", -1),
                     answerWords = words?.let { w -> List(w.length()) { w.getString(it) } } ?: emptyList(),
+                    subject = q.optString("subject", "German"),
+                    explanation = q.optString("explanation", ""),
+                    promptArabic = q.optString("prompt_ar", ""), promptFrench = q.optString("prompt_fr", ""),
+                    optionsArabic = q.optJSONArray("options_ar")?.let { a -> List(a.length()) { a.getString(it) } } ?: emptyList(),
+                    optionsFrench = q.optJSONArray("options_fr")?.let { a -> List(a.length()) { a.getString(it) } } ?: emptyList(),
+                    explanationArabic = q.optString("explanation_ar", ""), explanationFrench = q.optString("explanation_fr", ""),
+                    answerWordsArabic = q.optJSONArray("words_ar")?.let { a -> List(a.length()) { a.getString(it) } } ?: emptyList(),
+                    answerWordsFrench = q.optJSONArray("words_fr")?.let { a -> List(a.length()) { a.getString(it) } } ?: emptyList(),
                 ),
             )
         }
@@ -61,15 +84,23 @@ class QuestionBank(private val context: Context) {
         recentIds: Set<Int> = emptySet(),
         dueWrongIds: List<Int> = emptyList(),
         direction: String? = null,
+        targetDifficulty: Int? = null,
     ): List<Question> = if (
-        direction == BlockedAppsStore.DIRECTION_DEU_TO_ENG ||
-        direction == BlockedAppsStore.DIRECTION_ENG_TO_DEU ||
-        direction == BlockedAppsStore.DIRECTION_ARA_TO_DEU ||
-        direction == BlockedAppsStore.DIRECTION_ARA_TO_ENG
+        !level.equals(BlockedAppsStore.LEVEL_B1, ignoreCase = true) && (
+            direction == BlockedAppsStore.DIRECTION_DEU_TO_ENG ||
+                direction == BlockedAppsStore.DIRECTION_ENG_TO_DEU ||
+                direction == BlockedAppsStore.DIRECTION_ARA_TO_DEU ||
+                direction == BlockedAppsStore.DIRECTION_ARA_TO_ENG
+            )
     ) {
         drawBilingual(count, direction, recentIds, dueWrongIds)
     } else {
-        QuizLogic.drawRound(all(), count, level, recentIds, dueWrongIds)
+        QuizLogic.drawRound(
+            all().let { questions ->
+                if (targetDifficulty == null) questions else questions.filter { it.difficulty <= targetDifficulty + 1 }
+                    .ifEmpty { questions }
+            }, count, level, recentIds, dueWrongIds,
+        )
     }
 
     /** A vocabulary pool that can be asked in either English/German direction. */
@@ -119,6 +150,7 @@ class QuestionBank(private val context: Context) {
                 options = options,
                 answerIndex = options.indexOf(correct),
                 answerWords = emptyList(),
+                subject = "German",
             )
         }
     }

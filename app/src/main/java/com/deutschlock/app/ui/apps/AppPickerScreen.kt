@@ -58,6 +58,7 @@ import com.deutschlock.app.ui.theme.TimerAmber
 import com.deutschlock.app.ui.theme.Hairline
 import com.deutschlock.app.ui.theme.DoneIconButton
 import com.deutschlock.app.ui.theme.LocalLiquidGlass
+import com.deutschlock.app.ui.theme.liquidGlassMaterial
 import com.deutschlock.app.ui.theme.RulingLabel
 import com.deutschlock.app.util.rememberAppIcon
 import kotlinx.coroutines.Dispatchers
@@ -128,7 +129,7 @@ fun AppPickerScreen(store: BlockedAppsStore, onDone: () -> Unit, bottomOverlayPa
             }
         }
 
-    Scaffold(containerColor = com.deutschlock.app.ui.theme.BackgroundDark) { innerPadding ->
+    Scaffold(containerColor = if (LocalLiquidGlass.current) androidx.compose.ui.graphics.Color.Transparent else com.deutschlock.app.ui.theme.BackgroundDark) { innerPadding ->
         Column(Modifier.fillMaxSize().padding(innerPadding).padding(horizontal = 22.dp)) {
             Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
@@ -176,7 +177,7 @@ fun AppPickerScreen(store: BlockedAppsStore, onDone: () -> Unit, bottomOverlayPa
             LazyColumn(
                 Modifier.weight(1f).then(
                     if (LocalLiquidGlass.current && visible.isNotEmpty()) {
-                        Modifier.clip(MaterialTheme.shapes.large).background(SurfaceDark).padding(horizontal = 12.dp)
+                        Modifier.liquidGlassMaterial(MaterialTheme.shapes.large).padding(horizontal = 12.dp)
                     } else Modifier
                 ),
                 contentPadding = PaddingValues(bottom = bottomOverlayPadding + if (LocalLiquidGlass.current) 8.dp else 0.dp),

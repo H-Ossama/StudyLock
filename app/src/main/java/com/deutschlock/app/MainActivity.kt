@@ -1,6 +1,8 @@
 package com.deutschlock.app
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -90,6 +92,8 @@ import com.kyant.backdrop.effects.lens
 import com.kyant.backdrop.effects.vibrancy
 import com.kyant.backdrop.highlight.Highlight
 import com.deutschlock.app.data.BlockedAppsStore
+import com.deutschlock.app.data.ProfileSession
+import com.deutschlock.app.data.SchoolQuestionBank
 import com.deutschlock.app.widget.DeutschLockWidgetProvider
 import com.deutschlock.app.data.QuestionBank
 import com.deutschlock.app.ui.apps.AppPickerScreen
@@ -100,6 +104,8 @@ import com.deutschlock.app.ui.lock.LockScreen
 import com.deutschlock.app.ui.quiz.QuizScreen
 import com.deutschlock.app.ui.settings.SettingsScreen
 import com.deutschlock.app.ui.onboarding.WelcomeScreen
+import com.deutschlock.app.ui.onboarding.SchoolSetupScreen
+import com.deutschlock.app.ui.onboarding.PermissionsSetupScreen
 import com.deutschlock.app.ui.locale.AppLanguage
 import com.deutschlock.app.ui.stats.StatsScreen
 import com.deutschlock.app.ui.theme.BackgroundDark
@@ -116,7 +122,7 @@ import com.deutschlock.app.ui.theme.OnSurfaceDim
 import com.deutschlock.app.ui.theme.SurfaceDark
 
 private enum class Screen(val label: String) {
-    Welcome("Welcome"), Home("Today"), PickApps("Apps"), Limits("Limits"), Stats("Stats"), Settings("Settings"), LockPreview("Lock preview"), QuizPreview("Quiz preview"),
+    SchoolSetup("Study setup"), PermissionSetup("Permissions"), Welcome("Welcome"), Home("Today"), PickApps("Apps"), Limits("Limits"), Stats("Stats"), Settings("Settings"), LockPreview("Lock preview"), QuizPreview("Quiz preview"),
 }
 
 class MainActivity : ComponentActivity() {
@@ -136,6 +142,8 @@ class MainActivity : ComponentActivity() {
             var darkTheme by remember { mutableStateOf(store.darkTheme) }
             var liquidGlass by remember { mutableStateOf(store.liquidGlassTheme) }
             var glassAmoled by remember { mutableStateOf(store.liquidGlassAmoled) }
+            var glassBackgroundEnabled by remember { mutableStateOf(store.liquidGlassBackgroundEnabled) }
+            var glassBackgroundId by remember { mutableStateOf(store.liquidGlassBackgroundId) }
             var glassFrostPreference by remember { mutableStateOf(store.liquidGlassFrost) }
             var glassDistortionPreference by remember { mutableStateOf(store.liquidGlassDistortion) }
             var appLanguage by remember { mutableStateOf(store.appLanguage) }
@@ -158,16 +166,19 @@ class MainActivity : ComponentActivity() {
             ) {
                 var screen by remember {
                     mutableStateOf(
-                        when (intent.getStringExtra(EXTRA_WIDGET_SCREEN)) {
-                            "Quiz" -> Screen.QuizPreview
-                            "Stats" -> Screen.Stats
-                            else -> if (store.onboardingComplete) Screen.Home else Screen.Welcome
+                        when {
+                            !store.subjectsConfigured -> Screen.SchoolSetup
+                            !store.permissionsSetupComplete -> Screen.PermissionSetup
+                            intent.getStringExtra(EXTRA_WIDGET_SCREEN) == "Quiz" -> Screen.QuizPreview
+                            intent.getStringExtra(EXTRA_WIDGET_SCREEN) == "Stats" -> Screen.Stats
+                            store.onboardingComplete -> Screen.Home
+                            else -> Screen.Welcome
                         },
                     )
                 }
                 var editingAppPackage by remember { mutableStateOf<String?>(null) }
                 var appControlsRevision by remember { mutableIntStateOf(0) }
-                BackHandler(enabled = screen !in setOf(Screen.Home, Screen.Welcome) && editingAppPackage == null) { screen = Screen.Home }
+                BackHandler(enabled = screen !in setOf(Screen.Home, Screen.Welcome, Screen.SchoolSetup, Screen.PermissionSetup) && editingAppPackage == null) { screen = Screen.Home }
                 val expanded = LocalConfiguration.current.screenWidthDp >= 600
                 val glassEnabled = LocalLiquidGlass.current
                 val destinations = if (glassEnabled) {
@@ -192,12 +203,16 @@ class MainActivity : ComponentActivity() {
                 CompositionLocalProvider(LocalLiquidGlassBackdrop provides backdrop) {
                 Box(Modifier.fillMaxSize()) {
                     Box(Modifier.fillMaxSize().layerBackdrop(backdrop)) {
-                    if (glassEnabled) LiquidGlassBackdrop(dark = amoledEnabled)
+                    if (glassEnabled) LiquidGlassBackdrop(
+                        dark = amoledEnabled,
+                        backgroundEnabled = glassBackgroundEnabled,
+                        backgroundId = glassBackgroundId,
+                    )
                     Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     containerColor = if (glassEnabled) Color.Transparent else BackgroundDark,
                     bottomBar = {
-                        if (!glassEnabled && !expanded && screen !in setOf(Screen.Welcome, Screen.LockPreview, Screen.QuizPreview)) {
+                        if (!glassEnabled && !expanded && screen !in setOf(Screen.SchoolSetup, Screen.PermissionSetup, Screen.Welcome, Screen.LockPreview, Screen.QuizPreview)) {
                             Column {
                                 Hairline()
                                 NavigationBar(
@@ -241,14 +256,14 @@ class MainActivity : ComponentActivity() {
                     },
                 ) { innerPadding ->
                     val glassContentPadding = if (
-                        glassEnabled && !expanded && screen !in setOf(Screen.Welcome, Screen.LockPreview, Screen.QuizPreview)
+                        glassEnabled && !expanded && screen !in setOf(Screen.SchoolSetup, Screen.PermissionSetup, Screen.Welcome, Screen.LockPreview, Screen.QuizPreview)
                     ) {
                         96.dp
                     } else {
                         0.dp
                     }
                     Row(Modifier.fillMaxSize().padding(innerPadding)) {
-                        if (expanded && screen !in setOf(Screen.Welcome, Screen.LockPreview, Screen.QuizPreview)) {
+                        if (expanded && screen !in setOf(Screen.SchoolSetup, Screen.PermissionSetup, Screen.Welcome, Screen.LockPreview, Screen.QuizPreview)) {
                             NavigationRail(containerColor = if (glassEnabled) Color.Transparent else SurfaceDark, contentColor = OnSurfaceDim) {
                                 destinations.forEach { (destination, icon) ->
                                     val selected = screen == destination
@@ -272,6 +287,16 @@ class MainActivity : ComponentActivity() {
                         Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.TopCenter) {
                             Box(Modifier.fillMaxSize().widthIn(max = 840.dp)) {
                             when (screen) {
+                                Screen.SchoolSetup -> SchoolSetupScreen(
+                                    store = store,
+                                    onFinish = { screen = Screen.PermissionSetup },
+                                )
+                                Screen.PermissionSetup -> PermissionsSetupScreen(
+                                    onContinue = {
+                                        store.permissionsSetupComplete = true
+                                        screen = if (store.onboardingComplete) Screen.Home else Screen.Welcome
+                                    },
+                                )
                                 Screen.Welcome -> WelcomeScreen(
                                     step = onboardingStep,
                                     language = appLanguage,
@@ -294,7 +319,7 @@ class MainActivity : ComponentActivity() {
                                     onDirection = { selected -> quizDirection = selected; store.quizDirection = selected },
                                     onBack = { onboardingStep = (onboardingStep - 1).coerceAtLeast(0) },
                                     onContinue = {
-                                        if (onboardingStep < 2) onboardingStep++
+                                        if (onboardingStep < 1) onboardingStep++
                                         else { store.onboardingComplete = true; screen = Screen.Home }
                                     },
                                     onSkip = { store.onboardingComplete = true; screen = Screen.Home },
@@ -327,8 +352,23 @@ class MainActivity : ComponentActivity() {
                                     bottomOverlayPadding = glassContentPadding,
                                     onThemeChanged = { darkTheme = it },
                                     onLiquidGlassChanged = { liquidGlass = it },
-                            onLiquidGlassAmoledChanged = { glassAmoled = it },
-                            onLiquidGlassFrostChanged = { glassFrostPreference = it },
+                                    onLiquidGlassAmoledChanged = { glassAmoled = it },
+                                    onLiquidGlassBackgroundEnabledChanged = { glassBackgroundEnabled = it },
+                                    onLiquidGlassBackgroundIdChanged = { glassBackgroundId = it },
+                                    onTestPhaseRing = { targetPackage ->
+                                        val launchIntent = packageManager.getLaunchIntentForPackage(targetPackage)
+                                        if (launchIntent == null) {
+                                            Toast.makeText(this@MainActivity, "This app can't be launched for the test.", Toast.LENGTH_SHORT).show()
+                                        } else {
+                                            sendBroadcast(
+                                                Intent(com.deutschlock.app.lock.LockScreenAccessibilityService.ACTION_TEST_PHASE_RING)
+                                                    .setPackage(packageName)
+                                                    .putExtra(com.deutschlock.app.lock.LockScreenAccessibilityService.EXTRA_PHASE_TEST_PACKAGE, targetPackage),
+                                            )
+                                            window.decorView.postDelayed({ startActivity(launchIntent) }, 250L)
+                                        }
+                                    },
+                                    onLiquidGlassFrostChanged = { glassFrostPreference = it },
                                     onLiquidGlassDistortionChanged = { glassDistortionPreference = it },
                                     onLanguageChanged = { selected -> appLanguage = selected; store.appLanguage = selected; AppLanguage.update(selected) },
                                     onQuizDirectionChanged = { selected -> quizDirection = selected; store.quizDirection = selected },
@@ -338,22 +378,35 @@ class MainActivity : ComponentActivity() {
                                     cooldownSeconds = 0,
                                     triesLeft = 3,
                                     previewMode = true,
-                                    onTakeQuiz = { screen = Screen.QuizPreview },
+                                    subjects = store.enabledSubjects.toList().sorted(),
+                                    initialSubject = store.activeSubject,
+                                    onTakeQuiz = { selected -> store.activeSubject = selected; screen = Screen.QuizPreview },
                                     onGoHome = { screen = Screen.Home },
                                 )
-                                Screen.QuizPreview -> QuizScreen(
-                                    questions = remember(quizDirection) { QuestionBank(this@MainActivity).draw(level = store.quizLevel, direction = quizDirection) },
-                                    direction = quizDirection,
-                                    onPassed = { screen = Screen.Home },
-                                    onFailed = { screen = Screen.Home },
-                                )
+                                Screen.QuizPreview -> {
+                                    val selectedSubject = store.activeSubject
+                                    val german = selectedSubject == "German"
+                                    QuizScreen(
+                                        questions = remember(quizDirection, selectedSubject, store.quizLevel) {
+                                            if (german) QuestionBank(this@MainActivity).draw(count = 10, level = store.quizLevel.takeIf { it != BlockedAppsStore.LEVEL_MIX }, direction = quizDirection.takeIf { store.quizLanguage == BlockedAppsStore.LANGUAGE_ENGLISH })
+                                            else SchoolQuestionBank(this@MainActivity).draw(selectedSubject, 2, count = 10)
+                                        },
+                                        direction = quizDirection,
+                                        subject = selectedSubject,
+                                        arabic = store.quizLanguage == BlockedAppsStore.LANGUAGE_ARABIC,
+                                        french = store.quizLanguage == BlockedAppsStore.LANGUAGE_FRENCH,
+                                        language = store.quizLanguage,
+                                        onPassed = { screen = Screen.Home },
+                                        onFailed = { screen = Screen.Home },
+                                    )
+                                }
                             }
                             }
                         }
                     }
                 }
                     }
-                    if (glassEnabled && !expanded && screen !in setOf(Screen.Welcome, Screen.LockPreview, Screen.QuizPreview)) {
+                    if (glassEnabled && !expanded && screen !in setOf(Screen.SchoolSetup, Screen.PermissionSetup, Screen.Welcome, Screen.LockPreview, Screen.QuizPreview)) {
                         GlassBottomNavigationBar(
                             backdrop = backdrop,
                             items = listOf(
@@ -503,25 +556,17 @@ private fun GlassBottomNavigationBar(
                     }
                     .width(slotWidth)
                     .height(68.dp)
-                    .drawBackdrop(
-                        backdrop = backdrop,
-                        shape = { selectionShape },
-                        effects = {
-                            val frostAmount = frost.coerceIn(0, 100) / 100f
-                            val distortionAmount = distortion.coerceIn(0, 100) / 100f
-                            blur(1f + 8f * frostAmount)
-                            vibrancy()
-                            lens(
-                                refractionHeight = 30f + 18f * distortionAmount,
-                                refractionAmount = 28f + 24f * distortionAmount,
-                                depthEffect = true,
-                                chromaticAberration = distortionAmount >= 0.86f,
-                            )
-                        },
-                        highlight = { Highlight.Default.copy(alpha = 0.95f) },
-                        onDrawSurface = {
-                            drawRect(Color.White.copy(alpha = 0.035f + frost.coerceIn(0, 100) / 100f * 0.1f))
-                        },
+                    // This indicator moves on every spring frame. Sampling, blurring,
+                    // and refracting the full backdrop while it moves caused visible
+                    // jank on navigation; keep the motion transform-only instead.
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(
+                                Color.White.copy(alpha = if (dark) 0.18f else 0.48f),
+                                Color.White.copy(alpha = if (dark) 0.08f else 0.26f),
+                            ),
+                        ),
+                        selectionShape,
                     )
                     .border(
                         1.dp,

@@ -12,7 +12,7 @@ object QuizLogic {
     const val RECENT_WINDOW = 40
     const val MAX_SRS_PER_ROUND = 2
 
-    fun passed(score: Int): Boolean = score >= QuestionBank.PASSING_SCORE
+    fun passed(score: Int, total: Int = QuestionBank.QUESTIONS_PER_ROUND): Boolean = score >= kotlin.math.ceil(total * 0.8).toInt()
 
     fun filterLevel(all: List<Question>, level: String?, count: Int): List<Question> {
         if (level.isNullOrBlank() || level.equals(BlockedAppsStore.LEVEL_MIX, ignoreCase = true)) return all
@@ -93,6 +93,8 @@ object QuizLogic {
                 q.copy(
                     options = order.map { q.options[it] },
                     answerIndex = order.indexOf(q.answerIndex),
+                    optionsArabic = q.optionsArabic.takeIf { it.size == q.options.size }?.let { values -> order.map { values[it] } } ?: q.optionsArabic,
+                    optionsFrench = q.optionsFrench.takeIf { it.size == q.options.size }?.let { values -> order.map { values[it] } } ?: q.optionsFrench,
                 )
             }
         }

@@ -20,6 +20,7 @@ import com.deutschlock.app.data.FrictionManager
 import com.deutschlock.app.data.QuickPeekManager
 import com.deutschlock.app.data.QuickPeekLogic
 import com.deutschlock.app.data.UnlockManager
+import com.deutschlock.app.data.ProfileSession
 import com.deutschlock.app.ui.lock.LockScreen
 import com.deutschlock.app.ui.theme.DeutschLockTheme
 import com.deutschlock.app.ui.theme.LiquidGlassBackdrop
@@ -47,6 +48,9 @@ class LockActivity : ComponentActivity() {
     private val splitPause = mutableStateOf(false)
     private val splitResumeAtMillis = mutableLongStateOf(0L)
     private val dailyLimitReached = mutableStateOf(false)
+    private val phaseNumber = mutableIntStateOf(1)
+    private val nextPhaseNumber = mutableIntStateOf(2)
+    private val phaseCount = mutableIntStateOf(1)
     private val quickPeekUsesLeft = mutableIntStateOf(QuickPeekLogic.MAX_USES_PER_DAY)
     private val quickPeekCooldownSeconds = mutableLongStateOf(0L)
 
@@ -80,7 +84,11 @@ class LockActivity : ComponentActivity() {
                 CompositionLocalProvider(LocalLiquidGlassBackdrop provides backdrop) {
                     Box(Modifier.fillMaxSize().layerBackdrop(backdrop)) {
                         if (LocalLiquidGlass.current) {
-                            LiquidGlassBackdrop(dark = LocalLiquidGlassAmoled.current)
+                            LiquidGlassBackdrop(
+                                dark = LocalLiquidGlassAmoled.current,
+                                backgroundEnabled = store.liquidGlassBackgroundEnabled,
+                                backgroundId = store.liquidGlassBackgroundId,
+                            )
                         } else {
                             Box(Modifier.fillMaxSize().background(BackgroundDark))
                         }
@@ -93,13 +101,19 @@ class LockActivity : ComponentActivity() {
                     splitPause = splitPause.value,
                     splitResumeAtMillis = splitResumeAtMillis.longValue,
                     dailyLimitReached = dailyLimitReached.value,
+                    phaseNumber = phaseNumber.intValue,
+                    nextPhaseNumber = nextPhaseNumber.intValue,
+                    phaseCount = phaseCount.intValue,
                     quickPeekUsesLeft = quickPeekUsesLeft.intValue,
                     quickPeekCooldownSeconds = quickPeekCooldownSeconds.longValue,
-                    onTakeQuiz = {
+                    subjects = initialStore.enabledSubjects.toList().sorted(),
+                    initialSubject = initialStore.activeSubject,
+                    onTakeQuiz = { subject ->
                         if (friction.canStartQuiz()) {
                             startActivity(
                                 Intent(this@LockActivity, QuizActivity::class.java)
                                     .putExtra(EXTRA_LOCKED_PACKAGE, lockedPackage.value)
+                                    .putExtra(QuizActivity.EXTRA_SUBJECT, subject)
                             )
                         }
                     },
@@ -142,6 +156,9 @@ class LockActivity : ComponentActivity() {
         splitPause.value = intent.getBooleanExtra(EXTRA_SPLIT_PAUSE, false)
         splitResumeAtMillis.longValue = intent.getLongExtra(EXTRA_SPLIT_RESUME_AT, 0L)
         dailyLimitReached.value = intent.getBooleanExtra(EXTRA_DAILY_LIMIT_REACHED, false)
+        phaseNumber.intValue = intent.getIntExtra(EXTRA_PHASE_NUMBER, 1)
+        nextPhaseNumber.intValue = intent.getIntExtra(EXTRA_NEXT_PHASE_NUMBER, phaseNumber.intValue + 1)
+        phaseCount.intValue = intent.getIntExtra(EXTRA_PHASE_COUNT, 1)
     }
 
     override fun onResume() {
@@ -192,5 +209,8 @@ class LockActivity : ComponentActivity() {
         const val EXTRA_SPLIT_PAUSE = "split_pause"
         const val EXTRA_SPLIT_RESUME_AT = "split_resume_at"
         const val EXTRA_DAILY_LIMIT_REACHED = "daily_limit_reached"
+        const val EXTRA_PHASE_NUMBER = "phase_number"
+        const val EXTRA_NEXT_PHASE_NUMBER = "next_phase_number"
+        const val EXTRA_PHASE_COUNT = "phase_count"
     }
 }

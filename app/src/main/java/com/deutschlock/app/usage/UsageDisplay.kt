@@ -8,6 +8,15 @@ package com.deutschlock.app.usage
  */
 object UsageDisplay {
 
+    /** Compact dashboard duration: minutes below an hour, then hours and remaining minutes. */
+    fun formatDuration(minutes: Int): String {
+        val safeMinutes = minutes.coerceAtLeast(0)
+        if (safeMinutes < 60) return "$safeMinutes min"
+        val hours = safeMinutes / 60
+        val remainder = safeMinutes % 60
+        return if (remainder == 0) "${hours}h" else "${hours}h ${remainder}min"
+    }
+
     fun isOver(usedMinutes: Int, limitMinutes: Int): Boolean =
         limitMinutes > 0 && usedMinutes > limitMinutes
 
@@ -21,9 +30,9 @@ object UsageDisplay {
     /** Big hero line under "Today". Never a negative "left". */
     fun heroPrimary(totalUsed: Int, totalLimit: Int): String = when {
         totalLimit <= 0 -> "No limits yet"
-        totalUsed > totalLimit -> "${totalUsed - totalLimit} min over the limit"
+        totalUsed > totalLimit -> "${formatDuration(totalUsed - totalLimit)} over the limit"
         totalUsed == totalLimit -> "Limit reached"
-        else -> "${totalLimit - totalUsed} min left"
+        else -> "${formatDuration(totalLimit - totalUsed)} left"
     }
 
     /**
@@ -38,11 +47,11 @@ object UsageDisplay {
         unlockMinutesLeft: Int,
         unlockGrantMinutes: Int,
     ): String = when {
-        unlocked -> "Unlocked - $unlockMinutesLeft min left, then it locks again"
+        unlocked -> "Unlocked - ${formatDuration(unlockMinutesLeft)} left, then it locks again"
         usedMinutes > limitMinutes ->
-            "Over by ${usedMinutes - limitMinutes} min - pass a quiz for $unlockGrantMinutes more min"
+            "Over by ${formatDuration(usedMinutes - limitMinutes)} - pass a quiz for ${formatDuration(unlockGrantMinutes)} more"
         usedMinutes == limitMinutes ->
-            "Limit reached - pass a quiz for $unlockGrantMinutes more min"
-        else -> "${limitMinutes - usedMinutes} min left today"
+            "Limit reached - pass a quiz for ${formatDuration(unlockGrantMinutes)} more"
+        else -> "${formatDuration(limitMinutes - usedMinutes)} left today"
     }
 }

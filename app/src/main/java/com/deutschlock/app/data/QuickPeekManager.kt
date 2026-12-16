@@ -11,7 +11,7 @@ data class QuickPeekAvailability(
 
 /** Device-wide daily allowance and cooldown for lock-screen quick peeks. */
 class QuickPeekManager(context: Context) {
-    private val prefs = context.getSharedPreferences("quick_peeks", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences(ProfileSession.preferencesName(context, "quick_peeks"), Context.MODE_PRIVATE)
 
     fun availability(nowMillis: Long = System.currentTimeMillis()): QuickPeekAvailability {
         val today = QuickPeekLogic.localDayKey(nowMillis)

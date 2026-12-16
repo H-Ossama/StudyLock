@@ -10,7 +10,7 @@
 
 - **Choose apps and set limits.** Search installed apps, filter by installed/system/selected, and set a separate daily allowance for each app. System apps require confirmation before they are added.
 - **See what is happening.** The home screen shows today's usage, selected-app limits, and whether the permissions needed for blocking are active. Stats include weekly usage and quiz practice.
-- **Practice English and German.** Choose English-to-German, Arabic-to-German, or Arabic-to-English vocabulary practice. German grammar practice also offers A1, A2, and mixed levels, with multiple-choice, fill-in-the-blank, and word-order questions.
+- **Choose what to practice.** Select quiz subjects and English, Arabic, or French quiz guidance during setup, then change them later in Settings. German practice offers A1, A2, and mixed levels, with multiple-choice, fill-in-the-blank, and word-order questions.
 - **Choose your language and look.** First-run setup and Settings offer English or Arabic, Dark or Light, and Liquid Glass appearance. Arabic uses a right-to-left layout. The glass appearance includes AMOLED black, frost, and distortion controls.
 - **Use optional guardrails.** Sleep hours can pause selected apps overnight. Quick peek offers five minutes of access, up to twice per local day, with a two-hour cooldown. Per-app reminders can warn before a limit.
 - **Keep the choice yours.** A passed German quiz grants 15 minutes. Missed answers can return in later rounds; a cooldown follows a failed quiz. A clearly labeled override and blocking controls remain available.
@@ -24,16 +24,15 @@ The Limits screenshot below was captured from DeutschLock running on a connected
 |---|---|---|
 | <img src="docs/screenshots/home.png" width="240" alt="Today dashboard with usage and selected app limits"> | <img src="docs/screenshots/limits.png" width="240" alt="Daily limits with app usage and the blue add and done icon actions"> | <img src="docs/screenshots/apps.png" width="240" alt="Searchable installed-app picker with filters"> |
 
-| Stats | Settings | Lock preview |
+| Stats | Settings | Lock screen |
 |---|---|---|
 | <img src="docs/screenshots/stats.png" width="240" alt="Weekly app usage and quiz statistics"> | <img src="docs/screenshots/settings.png" width="240" alt="Theme, quiz, sleep, and permission settings"> | <img src="docs/screenshots/lock.png" width="240" alt="App lock screen with quiz and Quick peek options"> |
 
 ## Getting started
 
-1. Open DeutschLock and choose your app language, appearance, and quiz direction.
-2. Select apps and set the daily time you want for each one.
-3. In Android Settings, grant **Usage access** and enable the **DeutschLock accessibility service**. These permissions are required to measure usage and show the lock screen.
-4. Return to DeutschLock to check that access is active. Blocking can be turned off whenever you choose.
+1. Open DeutschLock, choose at least one quiz subject, and set your app language and appearance.
+2. Grant **Usage access** and enable the **DeutschLock accessibility service** from the setup screen. Allow notifications for limit alerts.
+3. Select apps and set the daily time you want for each one. You can change subjects and permissions later in Settings or Android Settings.
 
 ## Quiz rules
 

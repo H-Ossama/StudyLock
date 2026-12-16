@@ -64,6 +64,7 @@ import com.deutschlock.app.ui.theme.RulingLabel
 import com.deutschlock.app.ui.theme.SurfaceDark
 import com.deutschlock.app.ui.theme.TimerRed
 import com.deutschlock.app.ui.theme.VerticalRail
+import com.deutschlock.app.ui.theme.liquidGlassMaterial
 import com.deutschlock.app.ui.theme.AddAppIconButton
 import com.deutschlock.app.ui.theme.DoneIconButton
 import com.deutschlock.app.usage.UsageDisplay
@@ -90,7 +91,7 @@ fun LimitsScreen(
         pm.getApplicationLabel(pm.getApplicationInfo(packageName, 0)).toString()
     } catch (e: PackageManager.NameNotFoundException) { packageName }
 
-    Scaffold(containerColor = BackgroundDark) { innerPadding ->
+    Scaffold(containerColor = if (LocalLiquidGlass.current) Color.Transparent else BackgroundDark) { innerPadding ->
         Column(Modifier.fillMaxSize().padding(innerPadding).padding(horizontal = 22.dp)) {
             Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
@@ -113,7 +114,7 @@ fun LimitsScreen(
             LazyColumn(
                 Modifier.weight(1f).then(
                     if (LocalLiquidGlass.current && blocked.isNotEmpty()) {
-                        Modifier.clip(MaterialTheme.shapes.large).background(SurfaceDark).padding(horizontal = 12.dp)
+                        Modifier.liquidGlassMaterial(MaterialTheme.shapes.large).padding(horizontal = 12.dp)
                     } else Modifier
                 ),
                 contentPadding = PaddingValues(bottom = bottomOverlayPadding + if (LocalLiquidGlass.current) 8.dp else 0.dp),
@@ -189,7 +190,7 @@ fun LimitsScreen(
                             Text(
                                 when {
                                     over -> "$usedToday min used · over allowance"
-                                    splitCount > 1 -> "$usedToday min used · $splitCount access windows"
+                                    splitCount > 1 -> "$usedToday min used · $splitCount phases"
                                     else -> "$usedToday min used today"
                                 },
                                 style = MaterialTheme.typography.bodySmall,

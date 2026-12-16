@@ -8,7 +8,7 @@ import android.content.Context
  */
 class UnlockManager(context: Context) {
 
-    private val prefs = context.getSharedPreferences("unlocks", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences(ProfileSession.preferencesName(context, "unlocks"), Context.MODE_PRIVATE)
 
     fun isUnlocked(packageName: String): Boolean =
         UnlockLogic.isUnlocked(

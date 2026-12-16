@@ -1,13 +1,21 @@
 package com.deutschlock.app.lock
 
 import android.accessibilityservice.AccessibilityService
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.os.Handler
 import android.os.Looper
+import android.graphics.PixelFormat
+import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import com.deutschlock.app.data.BlockedAppsStore
+import com.deutschlock.app.data.SplitPhaseManager
 import com.deutschlock.app.data.UnlockManager
 import com.deutschlock.app.usage.UsageTracker
+import com.deutschlock.app.BuildConfig
+import androidx.core.content.ContextCompat
 
 /**
  * Watches which app is in the foreground. When a blocked app passes its daily
@@ -24,7 +32,22 @@ class LockScreenAccessibilityService : AccessibilityService() {
 
     private val store by lazy { BlockedAppsStore(this) }
     private val unlocks by lazy { UnlockManager(this) }
+    private val splitPhases by lazy { SplitPhaseManager(this) }
     private val handler = Handler(Looper.getMainLooper())
+    private var phaseOverlay: PhaseOverlayView? = null
+    private var phaseTestPackage: String? = null
+    private var phaseTestOverlayShown = false
+    private var phaseTestReceiverRegistered = false
+
+    private val phaseTestReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            val target = intent?.getStringExtra(EXTRA_PHASE_TEST_PACKAGE) ?: return
+            if (!BuildConfig.DEBUG || target !in store.blockedPackages) return
+            phaseTestPackage = target
+            phaseTestOverlayShown = false
+            if (foregroundPackage == target) enforceForeground()
+        }
+    }
 
     /** Last app seen in the foreground, from window-state events. */
     private var foregroundPackage: String? = null
@@ -38,6 +61,15 @@ class LockScreenAccessibilityService : AccessibilityService() {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+        if (BuildConfig.DEBUG && !phaseTestReceiverRegistered) {
+            ContextCompat.registerReceiver(
+                this,
+                phaseTestReceiver,
+                IntentFilter(ACTION_TEST_PHASE_RING),
+                ContextCompat.RECEIVER_NOT_EXPORTED,
+            )
+            phaseTestReceiverRegistered = true
+        }
         // Recover the real foreground app instead of trusting events from
         // before the (re)bind; without this the first enforcement pass could
         // run against an empty or stale foreground.
@@ -59,6 +91,18 @@ class LockScreenAccessibilityService : AccessibilityService() {
 
     private fun enforceForeground() {
         val pkg = foregroundPackage ?: return
+        if (BuildConfig.DEBUG && pkg == phaseTestPackage) {
+            if (!phaseTestOverlayShown) {
+                phaseTestOverlayShown = true
+                showPhaseOverlay(nextPhase = TEST_PHASE_NUMBER, phaseCount = TEST_PHASE_COUNT)
+                handler.postDelayed({
+                    phaseTestPackage = null
+                    phaseTestOverlayShown = false
+                    if (foregroundPackage == pkg) enforceForeground()
+                }, PHASE_TEST_DURATION_MS)
+            }
+            return
+        }
         if (pkg == packageName) return
         if (pkg !in store.blockedPackages) return
         val sleeping = isSleepingNow()
@@ -67,28 +111,31 @@ class LockScreenAccessibilityService : AccessibilityService() {
         val dailyLimit = store.dailyLimitMinutes(pkg)
         val splitCount = store.dailyLimitSplits(pkg)
         val nowMillis = System.currentTimeMillis()
-        val activeStart = store.sleepEndMinutes
-        val activeEnd = store.sleepStartMinutes
-        val window = SplitScheduleLogic.currentWindow(dailyLimit, splitCount, nowMillis, activeStart, activeEnd)
+        val phase = splitPhases.state(pkg, splitCount, nowMillis)
         val usage = UsageTracker.usageTodayAndBetween(
             this,
             pkg,
-            window?.startAtMillis ?: nowMillis,
-            window?.endAtMillis ?: nowMillis,
+            phase.phaseStartedAtMillis,
+            nowMillis,
         )
         val used = usage.todayMinutes
-        val usedInWindow = if (window != null) usage.intervalMinutes else 0
-        val splitPause = !sleeping && !unlocked && splitCount > 1 && used < dailyLimit &&
-            (window == null || usedInWindow >= window.allowanceMinutes)
-        val nextWindowAt = if (splitPause) {
-            SplitScheduleLogic.nextWindowAtMillis(nowMillis, splitCount, activeStart, activeEnd)
-        } else 0L
+        val phaseAllowance = SplitPhaseManager.phaseAllowanceMinutes(dailyLimit, splitCount, phase.phaseNumber)
+        val shouldBeginBreak = !phase.isOnBreak && !sleeping && !unlocked && splitCount > 1 &&
+            phase.phaseNumber < splitCount && used < dailyLimit && usage.intervalMinutes >= phaseAllowance
+        if (shouldBeginBreak) {
+            splitPhases.beginBreak(pkg, nowMillis + store.splitBreakMinutes * 60_000L)
+        }
+        val currentPhase = if (shouldBeginBreak) splitPhases.state(pkg, splitCount, nowMillis) else phase
+        val splitPause = !sleeping && !unlocked && splitCount > 1 &&
+            (currentPhase.isOnBreak || shouldBeginBreak)
+        val nextPhase = (currentPhase.phaseNumber + 1).coerceAtMost(splitCount)
+        val nextWindowAt = if (splitPause) currentPhase.breakUntilMillis else 0L
         AppLimitAlertNotifier.notifyIfNeeded(
             context = this,
             store = store,
             packageName = pkg,
-            usedMinutes = used,
-            limitMinutes = dailyLimit,
+            minutesUntilLock = phaseAllowance - usage.intervalMinutes,
+            phaseNumber = phase.phaseNumber,
             isSleeping = sleeping,
             isUnlocked = unlocked,
         )
@@ -102,7 +149,9 @@ class LockScreenAccessibilityService : AccessibilityService() {
             isSleeping = sleeping,
         )
         if (lock || splitPause) {
-            showLock(pkg, splitPause, nextWindowAt, used >= dailyLimit)
+            showLock(pkg, splitPause, nextWindowAt, used >= dailyLimit, currentPhase.phaseNumber, nextPhase, splitCount)
+        } else if (!sleeping && !unlocked && splitCount > 1 && splitPhases.consumePhaseOverlay(pkg)) {
+            showPhaseOverlay(nextPhase = currentPhase.phaseNumber, phaseCount = splitCount)
         }
     }
 
@@ -118,24 +167,67 @@ class LockScreenAccessibilityService : AccessibilityService() {
         )
     }
 
-    private fun showLock(packageName: String, splitPause: Boolean, nextWindowAt: Long, dailyLimitReached: Boolean) {
+    private fun showLock(
+        packageName: String,
+        splitPause: Boolean,
+        nextWindowAt: Long,
+        dailyLimitReached: Boolean,
+        phaseNumber: Int,
+        nextPhaseNumber: Int,
+        phaseCount: Int,
+    ) {
         val intent = Intent(this, LockActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
             .putExtra(LockActivity.EXTRA_LOCKED_PACKAGE, packageName)
             .putExtra(LockActivity.EXTRA_SPLIT_PAUSE, splitPause)
             .putExtra(LockActivity.EXTRA_SPLIT_RESUME_AT, nextWindowAt)
             .putExtra(LockActivity.EXTRA_DAILY_LIMIT_REACHED, dailyLimitReached)
+            .putExtra(LockActivity.EXTRA_PHASE_NUMBER, phaseNumber)
+            .putExtra(LockActivity.EXTRA_NEXT_PHASE_NUMBER, nextPhaseNumber)
+            .putExtra(LockActivity.EXTRA_PHASE_COUNT, phaseCount)
         startActivity(intent)
+    }
+
+    private fun showPhaseOverlay(nextPhase: Int, phaseCount: Int) {
+        val wm = getSystemService(WINDOW_SERVICE) as WindowManager
+        phaseOverlay?.let { runCatching { wm.removeView(it) } }
+        val view = PhaseOverlayView(this, nextPhase, phaseCount) {
+            phaseOverlay?.let { runCatching { wm.removeView(it) } }
+            phaseOverlay = null
+        }
+        phaseOverlay = view
+        val params = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            PixelFormat.TRANSLUCENT,
+        )
+        runCatching { wm.addView(view, params) }.onFailure { phaseOverlay = null }
     }
 
     override fun onDestroy() {
         handler.removeCallbacks(periodicCheck)
+        if (phaseTestReceiverRegistered) {
+            runCatching { unregisterReceiver(phaseTestReceiver) }
+            phaseTestReceiverRegistered = false
+        }
+        phaseTestPackage = null
+        phaseOverlay?.let { (getSystemService(WINDOW_SERVICE) as WindowManager).let { wm -> runCatching { wm.removeView(it) } } }
+        phaseOverlay = null
         super.onDestroy()
     }
 
     override fun onInterrupt() {}
 
     companion object {
+        const val ACTION_TEST_PHASE_RING = "com.deutschlock.app.action.TEST_PHASE_RING"
+        const val EXTRA_PHASE_TEST_PACKAGE = "phase_test_package"
+        private const val TEST_PHASE_NUMBER = 3
+        private const val TEST_PHASE_COUNT = 5
+        private const val PHASE_TEST_DURATION_MS = 2_200L
         // Usage limits are measured in whole minutes; a 30s safety check keeps
         // expiry enforcement responsive without repeatedly scanning all daily events.
         private const val CHECK_INTERVAL_MS = 30_000L

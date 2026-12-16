@@ -10,7 +10,19 @@
         "das Haus",
         "die Haus"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "ما هي الأداة التي تناسب كلمة \"Haus\" (البيت)؟",
+      "options_ar": [
+        "البيتُ",
+        "البيتُ",
+        "البيتُ"
+      ],
+      "prompt_fr": "Quel article va avec « Haus » ?",
+      "options_fr": [
+        "le maison",
+        "la maison",
+        "les maison"
+      ]
     },
     {
       "id": 2,
@@ -21,7 +33,19 @@
         "Good evening",
         "Good morning"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "\"Guten Morgen\" تعني...",
+      "options_ar": [
+        "تصبح على خير",
+        "مساء الخير",
+        "صباح الخير"
+      ],
+      "prompt_fr": "« Guten Morgen » signifie…",
+      "options_fr": [
+        "Bonne nuit",
+        "Bonsoir",
+        "Bonjour"
+      ]
     },
     {
       "id": 3,
@@ -32,7 +56,19 @@
         "das Frau",
         "die Frau"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "ما هي الأداة التي تناسب كلمة \"امرأة\"؟",
+      "options_ar": [
+        "المرأة",
+        "المرأة",
+        "المرأة"
+      ],
+      "prompt_fr": "Quel article va avec « Frau » ?",
+      "options_fr": [
+        "le femme",
+        "la femme",
+        "la femme"
+      ]
     },
     {
       "id": 4,
@@ -43,7 +79,19 @@
         "kommt",
         "komme"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "\"أنا ___ من المغرب.\"",
+      "options_ar": [
+        "تأتي",
+        "يأتي",
+        "آتي"
+      ],
+      "prompt_fr": "« Je ___ du Maroc. »",
+      "options_fr": [
+        "viens",
+        "vient",
+        "vient"
+      ]
     },
     {
       "id": 5,
@@ -54,7 +102,19 @@
         "thank you",
         "sorry"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"danke\" تعني…",
+      "options_ar": [
+        "من فضلك",
+        "شكرًا لك",
+        "آسف"
+      ],
+      "prompt_fr": "« Danke » signifie…",
+      "options_fr": [
+        "s'il vous plaît",
+        "merci",
+        "désolé"
+      ]
     },
     {
       "id": 6,
@@ -65,7 +125,19 @@
         "der Kind",
         "die Kind"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "ما هي الأداة التي تناسب كلمة \"Kind\"؟",
+      "options_ar": [
+        "الطفل",
+        "الطفل",
+        "الطفلة"
+      ],
+      "prompt_fr": "Quel article va avec « Kind » ?",
+      "options_fr": [
+        "l’enfant",
+        "le enfant",
+        "la enfant"
+      ]
     },
     {
       "id": 7,
@@ -76,7 +148,19 @@
         "spiele",
         "spielt"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "\"إنه ___ كرة القدم.\"",
+      "options_ar": [
+        "يلعب",
+        "ألعب",
+        "يلعب"
+      ],
+      "prompt_fr": "« Il ___ au football. »",
+      "options_fr": [
+        "joues",
+        "joue",
+        "joue"
+      ]
     },
     {
       "id": 8,
@@ -87,7 +171,19 @@
         "the bird",
         "the dog"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "\"der Hund\" تعني…",
+      "options_ar": [
+        "القط",
+        "الطائر",
+        "الكلب"
+      ],
+      "prompt_fr": "« der Hund » est…",
+      "options_fr": [
+        "le chat",
+        "l'oiseau",
+        "le chien"
+      ]
     },
     {
       "id": 9,
@@ -98,7 +194,19 @@
         "heißen",
         "heißt"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "\"كيف حالك؟\"",
+      "options_ar": [
+        "ساخن",
+        "يُسمّي",
+        "يعني"
+      ],
+      "prompt_fr": "« Comment ___-tu ? »",
+      "options_fr": [
+        "s’appelle",
+        "s’appellent",
+        "s’appelle"
+      ]
     },
     {
       "id": 10,
@@ -109,7 +217,19 @@
         "the cat",
         "the mouse"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"die Katze\" تعني...",
+      "options_ar": [
+        "الكلب",
+        "القط",
+        "الفأر"
+      ],
+      "prompt_fr": "« die Katze » est…",
+      "options_fr": [
+        "le chien",
+        "le chat",
+        "la souris"
+      ]
     },
     {
       "id": 11,
@@ -120,7 +240,19 @@
         "lernt",
         "lernst"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"نحن ___ اللغة الألمانية.\"",
+      "options_ar": [
+        "نتعلم",
+        "يتعلم",
+        "تتعلم"
+      ],
+      "prompt_fr": "« Nous ___ l’allemand. »",
+      "options_fr": [
+        "apprenons",
+        "apprennent",
+        "apprends"
+      ]
     },
     {
       "id": 12,
@@ -131,7 +263,19 @@
         "the milk",
         "the water"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "تعني \"das Wasser\"...",
+      "options_ar": [
+        "العصير",
+        "الحليب",
+        "الماء"
+      ],
+      "prompt_fr": "« das Wasser » signifie…",
+      "options_fr": [
+        "le jus",
+        "le lait",
+        "l’eau"
+      ]
     },
     {
       "id": 13,
@@ -142,7 +286,19 @@
         "blau",
         "heute"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "أي مما يلي هو رقم؟",
+      "options_ar": [
+        "سبعة",
+        "أزرق",
+        "اليوم"
+      ],
+      "prompt_fr": "Lequel est un nombre ?",
+      "options_fr": [
+        "sept",
+        "bleu",
+        "aujourd’hui"
+      ]
     },
     {
       "id": 14,
@@ -153,7 +309,19 @@
         "tomorrow",
         "today"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "\"heute\" تعني...",
+      "options_ar": [
+        "أمس",
+        "غدًا",
+        "اليوم"
+      ],
+      "prompt_fr": "« heute » signifie…",
+      "options_fr": [
+        "hier",
+        "demain",
+        "aujourd'hui"
+      ]
     },
     {
       "id": 15,
@@ -164,7 +332,19 @@
         "die Mann",
         "das Mann"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "ما هي الأداة التي تناسب كلمة \"Mann\"؟",
+      "options_ar": [
+        "الرجل",
+        "المرأة",
+        "الشخص"
+      ],
+      "prompt_fr": "Quel article va avec « Mann » ?",
+      "options_fr": [
+        "l’homme",
+        "la homme",
+        "le homme"
+      ]
     },
     {
       "id": 16,
@@ -175,7 +355,19 @@
         "Kommen",
         "Komme"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"___ أنتم من ألمانيا؟“",
+      "options_ar": [
+        "يأتي",
+        "يأتون",
+        "آتي"
+      ],
+      "prompt_fr": "« ___ vous venez d’Allemagne ?“",
+      "options_fr": [
+        "Vient",
+        "Viennent",
+        "Viens"
+      ]
     },
     {
       "id": 17,
@@ -186,7 +378,19 @@
         "the butter",
         "the bread"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "\"das Brot\" تعني...",
+      "options_ar": [
+        "الجبن",
+        "الزبدة",
+        "الخبز"
+      ],
+      "prompt_fr": "« das Brot » est…",
+      "options_fr": [
+        "le fromage",
+        "le beurre",
+        "le pain"
+      ]
     },
     {
       "id": 18,
@@ -197,7 +401,19 @@
         "einen",
         "eine"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"أشرب ___ قهوة.\"",
+      "options_ar": [
+        "قهوة",
+        "قهوة",
+        "قهوة"
+      ],
+      "prompt_fr": "« Je bois ___ café. »",
+      "options_fr": [
+        "un",
+        "un",
+        "une"
+      ]
     },
     {
       "id": 19,
@@ -208,7 +424,19 @@
         "yesterday",
         "tomorrow"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "تعني كلمة \"morgen\"...",
+      "options_ar": [
+        "بعد غد",
+        "أمس",
+        "غدًا"
+      ],
+      "prompt_fr": "« Morgen » signifie…",
+      "options_fr": [
+        "après-demain",
+        "hier",
+        "demain"
+      ]
     },
     {
       "id": 20,
@@ -219,7 +447,19 @@
         "the chair",
         "the table"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "\"der Tisch\" تعني…",
+      "options_ar": [
+        "الباب",
+        "الكرسي",
+        "الطاولة"
+      ],
+      "prompt_fr": "« der Tisch » est…",
+      "options_fr": [
+        "la porte",
+        "la chaise",
+        "la table"
+      ]
     },
     {
       "id": 21,
@@ -230,7 +470,19 @@
         "Er",
         "Du"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"أين تسكن؟\" – \"___ أسكن في مكناس.\"",
+      "options_ar": [
+        "أنا",
+        "هو",
+        "أنت"
+      ],
+      "prompt_fr": "« Où habites-tu ? » – « ___ j’habite à Meknès.“",
+      "options_fr": [
+        "Je",
+        "Il",
+        "Tu"
+      ]
     },
     {
       "id": 22,
@@ -241,7 +493,19 @@
         "animal",
         "color"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "\"rot\" هي…",
+      "options_ar": [
+        "رقم",
+        "حيوان",
+        "لون"
+      ],
+      "prompt_fr": "« Rot » est un…",
+      "options_fr": [
+        "nombre",
+        "animal",
+        "couleur"
+      ]
     },
     {
       "id": 23,
@@ -252,7 +516,19 @@
         "the school",
         "the station"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"die Schule\" تعني…",
+      "options_ar": [
+        "المستشفى",
+        "المدرسة",
+        "المحطة"
+      ],
+      "prompt_fr": "« die Schule » signifie…",
+      "options_fr": [
+        "l'hôpital",
+        "l'école",
+        "la gare"
+      ]
     },
     {
       "id": 24,
@@ -263,7 +539,19 @@
         "ins",
         "im"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"سنذهب ___ السينما.\"",
+      "options_ar": [
+        "في",
+        "إلى",
+        "في"
+      ],
+      "prompt_fr": "« Nous allons ___ cinéma. »",
+      "options_fr": [
+        "le",
+        "au",
+        "au"
+      ]
     },
     {
       "id": 25,
@@ -274,7 +562,19 @@
         "the bike",
         "the bus"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"das Auto\" تعني…",
+      "options_ar": [
+        "السيارة",
+        "الدراجة",
+        "الحافلة"
+      ],
+      "prompt_fr": "« das Auto » est…",
+      "options_fr": [
+        "la voiture",
+        "la moto",
+        "le bus"
+      ]
     },
     {
       "id": 26,
@@ -285,7 +585,19 @@
         "klein",
         "langsam"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"kalt\" هي عكس...",
+      "options_ar": [
+        "heiß",
+        "klein",
+        "langsam"
+      ],
+      "prompt_fr": "« kalt » est le contraire de…",
+      "options_fr": [
+        "heiß",
+        "klein",
+        "langsam"
+      ]
     },
     {
       "id": 27,
@@ -296,7 +608,19 @@
         "die",
         "dem"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"أشرب ___ حليبًا.\"",
+      "options_ar": [
+        "الـ",
+        "الـ",
+        "الـ"
+      ],
+      "prompt_fr": "« Je bois ___ lait. »",
+      "options_fr": [
+        "du",
+        "de la",
+        "du"
+      ]
     },
     {
       "id": 28,
@@ -307,7 +631,19 @@
         "day of the week",
         "season"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"Montag\" هو…",
+      "options_ar": [
+        "شهر",
+        "يوم من الأسبوع",
+        "فصل من السنة"
+      ],
+      "prompt_fr": "« Montag » est un…",
+      "options_fr": [
+        "mois",
+        "jour de la semaine",
+        "saison"
+      ]
     },
     {
       "id": 29,
@@ -318,7 +654,19 @@
         "season",
         "month"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "\"يناير\" هو…",
+      "options_ar": [
+        "يوم من أيام الأسبوع",
+        "فصل من فصول السنة",
+        "شهر من أشهر السنة"
+      ],
+      "prompt_fr": "« Janvier » est un…",
+      "options_fr": [
+        "jour de la semaine",
+        "saison",
+        "mois"
+      ]
     },
     {
       "id": 30,
@@ -329,7 +677,19 @@
         "season",
         "month"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"Sommer\" هي…",
+      "options_ar": [
+        "يوم من أيام الأسبوع",
+        "فصل من فصول السنة",
+        "شهر"
+      ],
+      "prompt_fr": "« Sommer » est un…",
+      "options_fr": [
+        "jour de la semaine",
+        "saison",
+        "mois"
+      ]
     },
     {
       "id": 31,
@@ -340,7 +700,19 @@
         "fünf",
         "drei"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "واحد، اثنان، ___",
+      "options_ar": [
+        "أربعة",
+        "خمسة",
+        "ثلاثة"
+      ],
+      "prompt_fr": "un, deux, ___",
+      "options_fr": [
+        "quatre",
+        "cinq",
+        "trois"
+      ]
     },
     {
       "id": 32,
@@ -351,7 +723,19 @@
         "yes",
         "thank you"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"Bitte\" تعني…",
+      "options_ar": [
+        "من فضلك",
+        "نعم",
+        "شكرًا لك"
+      ],
+      "prompt_fr": "« Bitte » signifie…",
+      "options_fr": [
+        "s'il vous plaît",
+        "oui",
+        "merci"
+      ]
     },
     {
       "id": 33,
@@ -362,7 +746,19 @@
         "good luck",
         "goodbye"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "تعني كلمة \"Entschuldigung\"...",
+      "options_ar": [
+        "عفواً",
+        "حظًا سعيدًا",
+        "إلى اللقاء"
+      ],
+      "prompt_fr": "« Entschuldigung » signifie…",
+      "options_fr": [
+        "excusez-moi",
+        "bonne chance",
+        "au revoir"
+      ]
     },
     {
       "id": 34,
@@ -373,7 +769,19 @@
         "good morning",
         "goodbye"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "تعني عبارة \"Auf Wiedersehen\"...",
+      "options_ar": [
+        "مرحبًا",
+        "صباح الخير",
+        "إلى اللقاء"
+      ],
+      "prompt_fr": "« Auf Wiedersehen » signifie…",
+      "options_fr": [
+        "bienvenue",
+        "bonjour",
+        "au revoir"
+      ]
     },
     {
       "id": 35,
@@ -384,7 +792,19 @@
         "ein",
         "einen"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"أقرأ ___ كتابًا.\"",
+      "options_ar": [
+        "كتابًا",
+        "كتابًا",
+        "كتابًا"
+      ],
+      "prompt_fr": "« Je lis ___ livre. »",
+      "options_fr": [
+        "un",
+        "une",
+        "un"
+      ]
     },
     {
       "id": 36,
@@ -395,7 +815,19 @@
         "the window",
         "the wall"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"die Tür\" تعني…",
+      "options_ar": [
+        "الباب",
+        "النافذة",
+        "الجدار"
+      ],
+      "prompt_fr": "« die Tür » est…",
+      "options_fr": [
+        "la porte",
+        "la fenêtre",
+        "le mur"
+      ]
     },
     {
       "id": 37,
@@ -406,7 +838,19 @@
         "the window",
         "the roof"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"das Fenster\" تعني…",
+      "options_ar": [
+        "الباب",
+        "النافذة",
+        "السقف"
+      ],
+      "prompt_fr": "« das Fenster » est…",
+      "options_fr": [
+        "la porte",
+        "la fenêtre",
+        "le toit"
+      ]
     },
     {
       "id": 38,
@@ -417,7 +861,19 @@
         "a place",
         "a price"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "الشخص الذي يسأل \"أين تقع محطة القطار؟\" يريد...",
+      "options_ar": [
+        "وقتًا",
+        "مكانًا",
+        "سعرًا"
+      ],
+      "prompt_fr": "Quelqu’un qui demande « Où est la gare ? » veut…",
+      "options_fr": [
+        "une heure",
+        "un lieu",
+        "un prix"
+      ]
     },
     {
       "id": 39,
@@ -428,7 +884,19 @@
         "the price",
         "your name"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "الشخص الذي يسأل \"Wie viel kostet das؟\" يريد معرفة…",
+      "options_ar": [
+        "الوقت",
+        "السعر",
+        "اسمك"
+      ],
+      "prompt_fr": "Une personne qui demande « Wie viel kostet das ? » veut connaître…",
+      "options_fr": [
+        "l'heure",
+        "le prix",
+        "votre nom"
+      ]
     },
     {
       "id": 40,
@@ -439,7 +907,19 @@
         "I'm thirsty",
         "I'm hungry"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "\"Ich habe Hunger.\" تعني…",
+      "options_ar": [
+        "أنا متعب",
+        "أنا عطشان",
+        "أنا جائع"
+      ],
+      "prompt_fr": "« Ich habe Hunger. » signifie…",
+      "options_fr": [
+        "Je suis fatigué(e)",
+        "J'ai soif",
+        "J'ai faim"
+      ]
     },
     {
       "id": 41,
@@ -450,7 +930,19 @@
         "das Buch",
         "die Buch"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "ما هي الأداة التي تناسب كلمة \"كتاب\"؟",
+      "options_ar": [
+        "الكتاب",
+        "الكتاب",
+        "الكتاب"
+      ],
+      "prompt_fr": "Quel article va avec « Buch » ?",
+      "options_fr": [
+        "le livre",
+        "le livre",
+        "la livre"
+      ]
     },
     {
       "id": 42,
@@ -461,7 +953,19 @@
         "What is your name?",
         "Where do you live?"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"Wie heißt du؟\" تعني…",
+      "options_ar": [
+        "كم عمرك؟",
+        "ما اسمك؟",
+        "أين تعيش؟"
+      ],
+      "prompt_fr": "« Wie heißt du ? » signifie…",
+      "options_fr": [
+        "Quel âge as-tu ?",
+        "Comment vous appelez-vous ?",
+        "Où habitez-vous ?"
+      ]
     },
     {
       "id": 43,
@@ -472,7 +976,19 @@
         "kommst",
         "komme"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"أنت ___ من إسبانيا.\"",
+      "options_ar": [
+        "يأتي",
+        "تأتي",
+        "آتي"
+      ],
+      "prompt_fr": "« Vous ___ d’Espagne. »",
+      "options_fr": [
+        "vient",
+        "viens",
+        "viens"
+      ]
     },
     {
       "id": 44,
@@ -483,7 +999,19 @@
         "drei",
         "fünf"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "واحد، اثنان، ___",
+      "options_ar": [
+        "أربعة",
+        "ثلاثة",
+        "خمسة"
+      ],
+      "prompt_fr": "un, deux, ___",
+      "options_fr": [
+        "quatre",
+        "trois",
+        "cinq"
+      ]
     },
     {
       "id": 45,
@@ -494,7 +1022,19 @@
         "die Häuser",
         "der Häuser"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "ما هو الجمع الصحيح؟",
+      "options_ar": [
+        "البيت",
+        "البيوت",
+        "البيوت"
+      ],
+      "prompt_fr": "Quel est le pluriel correct ?",
+      "options_fr": [
+        "la maison",
+        "les maisons",
+        "des maisons"
+      ]
     },
     {
       "id": 46,
@@ -505,7 +1045,19 @@
         "Freitag",
         "Dienstag"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "\"اليوم هو يوم الإثنين. غدًا هو ___\"",
+      "options_ar": [
+        "الأحد",
+        "الجمعة",
+        "الثلاثاء"
+      ],
+      "prompt_fr": "« Aujourd’hui, c’est lundi. Demain, c’est ___ »",
+      "options_fr": [
+        "dimanche",
+        "vendredi",
+        "mardi"
+      ]
     },
     {
       "id": 47,
@@ -516,7 +1068,19 @@
         "einem",
         "eine"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"لدي ___ كلب.\" (a dog)",
+      "options_ar": [
+        "كلب",
+        "كلب",
+        "كلبة"
+      ],
+      "prompt_fr": "« J’ai ___ chien. » (a dog)",
+      "options_fr": [
+        "un",
+        "un",
+        "une"
+      ]
     },
     {
       "id": 48,
@@ -527,7 +1091,19 @@
         "red",
         "blue"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"rot\" تعني...",
+      "options_ar": [
+        "أخضر",
+        "أحمر",
+        "أزرق"
+      ],
+      "prompt_fr": "« rot » signifie…",
+      "options_fr": [
+        "vert",
+        "rouge",
+        "bleu"
+      ]
     },
     {
       "id": 49,
@@ -538,7 +1114,19 @@
         "lernen",
         "lernst"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"نحن ___ اللغة الألمانية.\"",
+      "options_ar": [
+        "نتعلم",
+        "نتعلم",
+        "تتعلم"
+      ],
+      "prompt_fr": "« Nous ___ l’allemand. »",
+      "options_fr": [
+        "apprends",
+        "apprenons",
+        "apprennent"
+      ]
     },
     {
       "id": 50,
@@ -549,7 +1137,19 @@
         "das Mutter",
         "die Mutter"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "ما هي الأداة التي تناسب كلمة \"Mutter\" (الأم)؟",
+      "options_ar": [
+        "الأم",
+        "الأم",
+        "الأم"
+      ],
+      "prompt_fr": "Quel article va avec « Mutter » ?",
+      "options_fr": [
+        "le mère",
+        "le mère",
+        "la mère"
+      ]
     },
     {
       "id": 51,
@@ -560,7 +1160,19 @@
         "please",
         "sorry"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"Bitte\" تعني…",
+      "options_ar": [
+        "شكرًا لك",
+        "من فضلك",
+        "آسف"
+      ],
+      "prompt_fr": "« Bitte » signifie…",
+      "options_fr": [
+        "merci",
+        "s'il vous plaît",
+        "pardon"
+      ]
     },
     {
       "id": 52,
@@ -571,7 +1183,19 @@
         "bist",
         "ist"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"أنت ___ متعب.\"",
+      "options_ar": [
+        "أنا",
+        "أنت",
+        "هو"
+      ],
+      "prompt_fr": "« Tu ___ fatigué(e). »",
+      "options_fr": [
+        "suis",
+        "es",
+        "est"
+      ]
     },
     {
       "id": 53,
@@ -582,7 +1206,19 @@
         "das Katze",
         "die Katze"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt_ar": "ماذا يعني \"القط\"؟",
+      "options_ar": [
+        "القطة",
+        "القطة",
+        "القطة"
+      ],
+      "prompt_fr": "Quel mot signifie « le chat » ?",
+      "options_fr": [
+        "le chat",
+        "le chatte",
+        "la chatte"
+      ]
     },
     {
       "id": 54,
@@ -593,7 +1229,19 @@
         "How much does it cost?",
         "Where is the station?"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"Wie viel kostet das؟\" تعني…",
+      "options_ar": [
+        "كم الساعة الآن؟",
+        "كم يكلف هذا؟",
+        "أين تقع المحطة؟"
+      ],
+      "prompt_fr": "« Wie viel kostet das ? » signifie…",
+      "options_fr": [
+        "Quelle heure est-il ?",
+        "Combien ça coûte ?",
+        "Où se trouve la gare ?"
+      ]
     },
     {
       "id": 55,
@@ -604,7 +1252,19 @@
         "2:30",
         "3:15"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"الساعة الثالثة والنصف.\" تعني...",
+      "options_ar": [
+        "3:30",
+        "2:30",
+        "3:15"
+      ],
+      "prompt_fr": "« Es ist halb drei. » signifie…",
+      "options_fr": [
+        "3 h 30",
+        "2 h 30",
+        "3:15"
+      ]
     },
     {
       "id": 56,
@@ -615,7 +1275,19 @@
         "trinken",
         "essen"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"أحب أن أشرب ___\"",
+      "options_ar": [
+        "الماء",
+        "الشرب",
+        "الأكل"
+      ],
+      "prompt_fr": "« J’aime boire ___ »",
+      "options_fr": [
+        "de l’eau",
+        "boire",
+        "manger"
+      ]
     },
     {
       "id": 57,
@@ -626,7 +1298,19 @@
         "gesehen",
         "sahst"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"___ فيلمًا أمس.\"",
+      "options_ar": [
+        "تشاهد",
+        "شاهدت",
+        "شاهدتَ"
+      ],
+      "prompt_fr": "« Hier, j’ai ___ un film. »“",
+      "options_fr": [
+        "voir",
+        "vu",
+        "as vu"
+      ]
     },
     {
       "id": 58,
@@ -637,7 +1321,19 @@
         "gefahrt",
         "fahren"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"لقد ___ إلى برلين.“",
+      "options_ar": [
+        "ذهبت",
+        "ذهبت",
+        "تذهب"
+      ],
+      "prompt_fr": "« Elle est ___ à Berlin. »“",
+      "options_fr": [
+        "est allée",
+        "est allée",
+        "aller"
+      ]
     },
     {
       "id": 59,
@@ -648,7 +1344,19 @@
         "dative",
         "genitive"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "أيّ حالة تأتي بعدها \"mit\" دائمًا؟",
+      "options_ar": [
+        "المفعول به",
+        "المجرور",
+        "المضاف إليه"
+      ],
+      "prompt_fr": "« mit » prend toujours quel cas ?",
+      "options_fr": [
+        "accusatif",
+        "datif",
+        "génitif"
+      ]
     },
     {
       "id": 60,
@@ -659,7 +1367,19 @@
         "mit",
         "bei"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"الهدية ___ لأختي.\"",
+      "options_ar": [
+        "من أجل",
+        "مع",
+        "في"
+      ],
+      "prompt_fr": "« Le cadeau est ___ ma sœur. »",
+      "options_fr": [
+        "pour",
+        "avec",
+        "chez"
+      ]
     },
     {
       "id": 61,
@@ -670,7 +1390,19 @@
         "denn",
         "und"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"سأبقى في المنزل، ___ أنا مريض.\"",
+      "options_ar": [
+        "لأن",
+        "إذ",
+        "و"
+      ],
+      "prompt_fr": "« Je reste à la maison ___ je suis malade.“",
+      "options_fr": [
+        "parce que",
+        "car",
+        "et"
+      ]
     },
     {
       "id": 62,
@@ -681,7 +1413,19 @@
         "denn",
         "weil"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"يقول ___ إنه سيأتي غدًا.“",
+      "options_ar": [
+        "أن",
+        "إذًا",
+        "لأن"
+      ],
+      "prompt_fr": "« Il dit ___ il viendra demain. »“",
+      "options_fr": [
+        "que",
+        "car",
+        "parce que"
+      ]
     },
     {
       "id": 63,
@@ -692,7 +1436,19 @@
         "to the end",
         "to the start"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "في جملة \"weil\"، يأتي الفعل المصروف…",
+      "options_ar": [
+        "في الموضع الثاني",
+        "في النهاية",
+        "في البداية"
+      ],
+      "prompt_fr": "Dans une proposition introduite par « weil », le verbe conjugué se place…",
+      "options_fr": [
+        "en deuxième position",
+        "à la fin",
+        "au début"
+      ]
     },
     {
       "id": 64,
@@ -703,7 +1459,19 @@
         "älter",
         "am ältesten"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"أخي ___ مني.\"",
+      "options_ar": [
+        "كبير",
+        "أكبر",
+        "الأكبر"
+      ],
+      "prompt_fr": "« Mon frère est ___ que moi.“",
+      "options_fr": [
+        "âgé",
+        "plus âgé",
+        "le plus âgé"
+      ]
     },
     {
       "id": 65,
@@ -714,7 +1482,19 @@
         "meiner",
         "mein"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"أساعد ___ أمي.\"",
+      "options_ar": [
+        " خاصتي",
+        " خاصتي",
+        " خاصتي"
+      ],
+      "prompt_fr": "« J’aide ___ mère. »",
+      "options_fr": [
+        "ma",
+        "de ma",
+        "ma"
+      ]
     },
     {
       "id": 66,
@@ -725,7 +1505,19 @@
         "mir",
         "mich"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"يعجب ___ الفيلم.\"",
+      "options_ar": [
+        "أنا",
+        "أنا",
+        "أنا"
+      ],
+      "prompt_fr": "« Le film plaît à ___. »",
+      "options_fr": [
+        "je",
+        "me",
+        "moi"
+      ]
     },
     {
       "id": 67,
@@ -736,7 +1528,19 @@
         "sich",
         "euch"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"نحن ___ بانتظار العطلة.“",
+      "options_ar": [
+        "نحن",
+        "هم",
+        "أنتم"
+      ],
+      "prompt_fr": "« Nous ___ impatients de partir en vacances. »“",
+      "options_fr": [
+        "nous",
+        "se",
+        "vous"
+      ]
     },
     {
       "id": 68,
@@ -747,7 +1551,19 @@
         "auf",
         "ein"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"يستيقظ في الساعة السابعة ___. \"(يستيقظ)",
+      "options_ar": [
+        "في",
+        "على",
+        "في"
+      ],
+      "prompt_fr": "« Il se lève à 7 heures ___. » (se lever)",
+      "options_fr": [
+        "an",
+        "auf",
+        "ein"
+      ]
     },
     {
       "id": 69,
@@ -758,7 +1574,19 @@
         "vor",
         "für"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"أعيش في الدار البيضاء ___ عام واحد.“",
+      "options_ar": [
+        "منذ",
+        "قبل",
+        "من أجل"
+      ],
+      "prompt_fr": "« J’habite ___ un an à Casablanca.“",
+      "options_fr": [
+        "depuis",
+        "il y a",
+        "pendant"
+      ]
     },
     {
       "id": 70,
@@ -769,7 +1597,19 @@
         "ago",
         "for"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"vor\" مع تعبير عن الوقت تعني...",
+      "options_ar": [
+        "منذ",
+        "قبل",
+        "لمدة"
+      ],
+      "prompt_fr": "« vor » avec une expression de temps signifie…",
+      "options_fr": [
+        "depuis",
+        "il y a",
+        "pendant"
+      ]
     },
     {
       "id": 71,
@@ -780,7 +1620,19 @@
         "ihre",
         "ihren"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"هذه ___ سيارة.\" (her car)",
+      "options_ar": [
+        "سيارتها",
+        "سيارتها",
+        "سيارتها"
+      ],
+      "prompt_fr": "« C’est ___ voiture. » (her car)",
+      "options_fr": [
+        "sa",
+        "sa",
+        "sa"
+      ]
     },
     {
       "id": 72,
@@ -791,7 +1643,19 @@
         "Warst",
         "War"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"___ في المنزل أمس؟\" (يكون، الماضي)",
+      "options_ar": [
+        "تكون",
+        "كنت",
+        "كنت"
+      ],
+      "prompt_fr": "« ___-tu hier à la maison ? » (être, passé)",
+      "options_fr": [
+        "Es",
+        "Étais",
+        "Étais"
+      ]
     },
     {
       "id": 73,
@@ -802,7 +1666,19 @@
         "hatten",
         "hattest"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"نحن ___ وقتًا.\" (يكون، ماضي)",
+      "options_ar": [
+        "يكون",
+        "كان",
+        "كنت"
+      ],
+      "prompt_fr": "« Nous ___ pas de temps. » (avoir, passé)",
+      "options_fr": [
+        "avons",
+        "avions",
+        "avais"
+      ]
     },
     {
       "id": 74,
@@ -813,7 +1689,19 @@
         "die",
         "dem"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"أذهب إلى ___ المدرسة.\" (direction)",
+      "options_ar": [
+        "الـ",
+        "الـ",
+        "الـ"
+      ],
+      "prompt_fr": "« Je vais à ___ école. » (direction)",
+      "options_fr": [
+        "du",
+        "de la",
+        "de l’"
+      ]
     },
     {
       "id": 75,
@@ -824,7 +1712,19 @@
         "dem",
         "der"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"الكتاب على ___ الطاولة.\" (المكان)",
+      "options_ar": [
+        "الـ",
+        "الـ",
+        "الـ"
+      ],
+      "prompt_fr": "« Le livre est sur ___ table. » (location)",
+      "options_fr": [
+        "le",
+        "au",
+        "du"
+      ]
     },
     {
       "id": 76,
@@ -835,7 +1735,19 @@
         "Wenn",
         "Als"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"___ لدي وقت، أتعلم اللغة الألمانية.“",
+      "options_ar": [
+        "متى",
+        "إذا",
+        "عندما"
+      ],
+      "prompt_fr": "« ___ j’ai du temps, j’apprends l’allemand.“",
+      "options_fr": [
+        "Quand",
+        "Si",
+        "Lorsque"
+      ]
     },
     {
       "id": 77,
@@ -846,7 +1758,19 @@
         "Als",
         "Wann"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"___ كنت طفلاً، كنا نعيش في فاس.\"",
+      "options_ar": [
+        "عندما",
+        "حين",
+        "متى"
+      ],
+      "prompt_fr": "« ___ j’étais enfant, nous habitions à Fès.“",
+      "options_fr": [
+        "Quand",
+        "Lorsque",
+        "À quel moment"
+      ]
     },
     {
       "id": 78,
@@ -857,7 +1781,19 @@
         "Hilf",
         "Helfe"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"من فضلك ___!\" (ساعد، صيغة الأمر للمخاطب)",
+      "options_ar": [
+        "تساعد",
+        "ساعد",
+        "أساعد"
+      ],
+      "prompt_fr": "« ___-moi, s’il te plaît ! » (aider, impératif tu)",
+      "options_fr": [
+        "Aides",
+        "Aide",
+        "Aide"
+      ]
     },
     {
       "id": 79,
@@ -868,7 +1804,19 @@
         "zu dem",
         "zu der"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"zum\" اختصار لـ...",
+      "options_ar": [
+        "إلى die",
+        "إلى dem",
+        "إلى der"
+      ],
+      "prompt_fr": "« au » est l’abréviation de…",
+      "options_fr": [
+        "à la",
+        "au",
+        "à la"
+      ]
     },
     {
       "id": 80,
@@ -879,7 +1827,13 @@
         "für",
         "ohne"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"أتعلم اللغة الألمانية ___ لأجد وظيفة أفضل.\"",
+      "options_ar": [
+        "إلى",
+        "من أجل",
+        "بدون"
+      ]
     },
     {
       "id": 81,
@@ -892,7 +1846,19 @@
         "bist",
         "ist"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"أنا ___ طالب.\"",
+      "options_ar": [
+        "أنا",
+        "أنت",
+        "هو"
+      ],
+      "prompt_fr": "« Je ___ étudiant. »",
+      "options_fr": [
+        "suis",
+        "es",
+        "est"
+      ]
     },
     {
       "id": 82,
@@ -905,7 +1871,19 @@
         "eine",
         "einen"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"هذه ___ تفاحة.\"",
+      "options_ar": [
+        "أ",
+        "إحدى",
+        "واحدة"
+      ],
+      "prompt_fr": "« C’est ___ pomme. »",
+      "options_fr": [
+        "un",
+        "une",
+        "un"
+      ]
     },
     {
       "id": 83,
@@ -918,7 +1896,19 @@
         "von",
         "bei"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"نحن قادمون ___ المغرب.\"",
+      "options_ar": [
+        "من",
+        "من",
+        "في"
+      ],
+      "prompt_fr": "« Nous venons ___ Maroc. »",
+      "options_fr": [
+        "de",
+        "de",
+        "à"
+      ]
     },
     {
       "id": 84,
@@ -931,7 +1921,19 @@
         "Was",
         "Wer"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"___ اسمك؟\"",
+      "options_ar": [
+        "كيف",
+        "ماذا",
+        "من"
+      ],
+      "prompt_fr": "« ___ est ton nom ?“",
+      "options_fr": [
+        "Comment",
+        "Quoi",
+        "Qui"
+      ]
     },
     {
       "id": 85,
@@ -944,7 +1946,19 @@
         "trinken",
         "schnell"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"أشرب ___ كل صباح.\"",
+      "options_ar": [
+        "قهوة",
+        "أشرب",
+        "بسرعة"
+      ],
+      "prompt_fr": "« Je bois ___ tous les matins.“",
+      "options_fr": [
+        "café",
+        "boire",
+        "rapidement"
+      ]
     },
     {
       "id": 86,
@@ -957,7 +1971,19 @@
         "hat",
         "hast"
       ],
-      "answer": 1
+      "answer": 1,
+      "prompt_ar": "\"لديكما ___ طفلان.\"",
+      "options_ar": [
+        "لديهما",
+        "لديها",
+        "لديك"
+      ],
+      "prompt_fr": "« Vous ___ deux enfants. »",
+      "options_fr": [
+        "ont",
+        "a",
+        "as"
+      ]
     },
     {
       "id": 87,
@@ -970,7 +1996,19 @@
         "fährst",
         "fahren"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"الرجل ___ سيارة.“",
+      "options_ar": [
+        "يقود",
+        "تقود",
+        "يقودون"
+      ],
+      "prompt_fr": "« L’homme ___ une voiture.“",
+      "options_fr": [
+        "conduit",
+        "conduis",
+        "conduisent"
+      ]
     },
     {
       "id": 88,
@@ -983,7 +2021,19 @@
         "Spielt",
         "Spiele"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"___ تحب كرة القدم؟“",
+      "options_ar": [
+        "تلعب",
+        "يلعب",
+        "يلعبون"
+      ],
+      "prompt_fr": "« ___-tu bien au football ? »“",
+      "options_fr": [
+        "Joues-tu",
+        "Jouez-vous",
+        "Jouez"
+      ]
     },
     {
       "id": 89,
@@ -996,7 +2046,19 @@
         "schönst",
         "schöner"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"الطقس اليوم ___.“",
+      "options_ar": [
+        "جميل",
+        "الأجمل",
+        "أجمل"
+      ],
+      "prompt_fr": "« Il fait ___ aujourd’hui.“",
+      "options_fr": [
+        "beau",
+        "le plus beau",
+        "plus beau"
+      ]
     },
     {
       "id": 90,
@@ -1009,7 +2071,19 @@
         "bei",
         "zu"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt_ar": "\"أعيش ___ الدار البيضاء.\"",
+      "options_ar": [
+        "في",
+        "لدى",
+        "في"
+      ],
+      "prompt_fr": "« J’habite ___ Casablanca. »",
+      "options_fr": [
+        "à",
+        "chez",
+        "à"
+      ]
     },
     {
       "id": 91,
@@ -1023,6 +2097,14 @@
         "jeden",
         "Tag",
         "Deutsch"
+      ],
+      "prompt_ar": "رتب الكلمات: \"أتعلم اللغة الألمانية كل يوم.“",
+      "words_ar": [
+        "أنا",
+        "أتعلم",
+        "كل",
+        "يوم",
+        "اللغة الألمانية"
       ]
     },
     {
@@ -1036,6 +2118,13 @@
         "trinkst",
         "gern",
         "Kaffee"
+      ],
+      "prompt_ar": "رتب الكلمات: \"أنت تحب شرب القهوة.“",
+      "words_ar": [
+        "أنت",
+        "تحب",
+        "شرب",
+        "القهوة"
       ]
     },
     {
@@ -1416,6 +2505,356 @@
         "Am",
         "Im",
         "Zum"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 121,
+      "type": "choice",
+      "level": "B1",
+      "d": 3,
+      "prompt": "Obwohl es stark regnete, ___ wir spazieren.",
+      "options": [
+        "gingen",
+        "gegangen",
+        "gehen",
+        "ging"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 122,
+      "type": "choice",
+      "level": "B1",
+      "d": 3,
+      "prompt": "Ich interessiere mich ___ moderne Architektur.",
+      "options": [
+        "für",
+        "an",
+        "über",
+        "mit"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 123,
+      "type": "choice",
+      "level": "B1",
+      "d": 3,
+      "prompt": "Wenn ich mehr Zeit ___, würde ich öfter kochen.",
+      "options": [
+        "habe",
+        "hatte",
+        "hätte",
+        "haben"
+      ],
+      "answer": 2
+    },
+    {
+      "id": 124,
+      "type": "choice",
+      "level": "B1",
+      "d": 4,
+      "prompt": "Die Frau, ___ nebenan wohnt, arbeitet im Krankenhaus.",
+      "options": [
+        "die",
+        "der",
+        "den",
+        "deren"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 125,
+      "type": "choice",
+      "level": "B1",
+      "d": 3,
+      "prompt": "Er hat den Zug verpasst, ___ er zu spät losgefahren ist.",
+      "options": [
+        "weil",
+        "obwohl",
+        "damit",
+        "trotzdem"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 126,
+      "type": "choice",
+      "level": "B1",
+      "d": 4,
+      "prompt": "Sie bat mich, das Fenster ___ .",
+      "options": [
+        "schließen",
+        "zu schließen",
+        "geschlossen",
+        "schließt"
+      ],
+      "answer": 1
+    },
+    {
+      "id": 127,
+      "type": "choice",
+      "level": "B1",
+      "d": 4,
+      "prompt": "Das ist der Film, ___ Ende mich überrascht hat.",
+      "options": [
+        "dessen",
+        "deren",
+        "dem",
+        "den"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 128,
+      "type": "choice",
+      "level": "B1",
+      "d": 3,
+      "prompt": "Seit drei Monaten ___ ich in dieser Firma.",
+      "options": [
+        "arbeite",
+        "arbeitete",
+        "gearbeitet",
+        "arbeiten"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 129,
+      "type": "choice",
+      "level": "B1",
+      "d": 4,
+      "prompt": "Die Rechnung muss bis Freitag ___ werden.",
+      "options": [
+        "bezahlt",
+        "bezahlen",
+        "bezahltet",
+        "bezahle"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 130,
+      "type": "choice",
+      "level": "B1",
+      "d": 4,
+      "prompt": "Je länger ich übe, ___ sicherer werde ich.",
+      "options": [
+        "desto",
+        "denn",
+        "ob",
+        "als"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 131,
+      "type": "choice",
+      "level": "B1",
+      "d": 3,
+      "prompt": "Kannst du mir sagen, wann der nächste Bus ___?",
+      "options": [
+        "abfährt",
+        "fährt ab",
+        "abfahren",
+        "abgefahren"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 132,
+      "type": "choice",
+      "level": "B1",
+      "d": 4,
+      "prompt": "Trotz ___ Wetters fand das Konzert draußen statt.",
+      "options": [
+        "des schlechten",
+        "dem schlechten",
+        "schlechtes",
+        "schlechten"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 133,
+      "type": "choice",
+      "level": "B1",
+      "d": 3,
+      "prompt": "Ich habe vergessen, meiner Schwester ___ .",
+      "options": [
+        "anzurufen",
+        "anrufen",
+        "angerufen",
+        "rufe an"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 134,
+      "type": "choice",
+      "level": "B1",
+      "d": 4,
+      "prompt": "Er tut so, als ___ er alles schon gewusst.",
+      "options": [
+        "hätte",
+        "hat",
+        "habe",
+        "haben"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 135,
+      "type": "choice",
+      "level": "B1",
+      "d": 3,
+      "prompt": "Nachdem sie gegessen ___, machte sie einen Spaziergang.",
+      "options": [
+        "hatte",
+        "hat",
+        "haben",
+        "hätte"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 136,
+      "type": "choice",
+      "level": "B1",
+      "d": 4,
+      "prompt": "Das Projekt wurde verschoben, ___ alle zustimmen mussten.",
+      "options": [
+        "weil",
+        "trotz",
+        "damit",
+        "während"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 137,
+      "type": "choice",
+      "level": "B1",
+      "d": 3,
+      "prompt": "Worauf wartest du? – Ich warte ___ den Techniker.",
+      "options": [
+        "auf",
+        "an",
+        "für",
+        "von"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 138,
+      "type": "choice",
+      "level": "B1",
+      "d": 4,
+      "prompt": "Die neue Bibliothek ist größer, ___ ich erwartet hatte.",
+      "options": [
+        "als",
+        "wie",
+        "denn",
+        "ob"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 139,
+      "type": "choice",
+      "level": "B1",
+      "d": 4,
+      "prompt": "Erinnerst du dich noch ___ unseren ersten Ausflug?",
+      "options": [
+        "an",
+        "über",
+        "für",
+        "mit"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 140,
+      "type": "choice",
+      "level": "B1",
+      "d": 5,
+      "prompt": "Die Unterlagen, ___ du mir gestern geschickt hast, sind angekommen.",
+      "options": [
+        "die",
+        "denen",
+        "deren",
+        "der"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 141,
+      "type": "choice",
+      "level": "B1",
+      "d": 3,
+      "prompt": "Obwohl sie müde war, ___ sie bis zum Ende.",
+      "options": [
+        "blieb",
+        "bleibt",
+        "geblieben",
+        "bleiben"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 142,
+      "type": "choice",
+      "level": "B1",
+      "d": 4,
+      "prompt": "Er möchte wissen, ___ du morgen mitkommen kannst.",
+      "options": [
+        "ob",
+        "dass",
+        "weil",
+        "denn"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 143,
+      "type": "choice",
+      "level": "B1",
+      "d": 3,
+      "prompt": "Am Wochenende freue ich mich ___, meine Freunde zu sehen.",
+      "options": [
+        "darauf",
+        "daran",
+        "darüber",
+        "damit"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 144,
+      "type": "choice",
+      "level": "B1",
+      "d": 5,
+      "prompt": "Die Entscheidung hängt davon ab, ___ alle Informationen vorliegen.",
+      "options": [
+        "ob",
+        "dass",
+        "weil",
+        "denn"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 145,
+      "type": "choice",
+      "level": "B1",
+      "d": 4,
+      "prompt": "Das Essen schmeckt, als ___ es frisch gekocht.",
+      "options": [
+        "wäre",
+        "ist",
+        "sei",
+        "war"
       ],
       "answer": 0
     }

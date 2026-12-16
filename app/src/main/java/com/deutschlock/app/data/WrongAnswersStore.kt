@@ -9,7 +9,7 @@ import android.content.Context
  */
 class WrongAnswersStore(context: Context) {
 
-    private val prefs = context.getSharedPreferences("wrong_answers", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences(ProfileSession.preferencesName(context, "wrong_answers"), Context.MODE_PRIVATE)
 
     fun streaks(): Map<Int, Int> =
         (prefs.getStringSet(KEY, emptySet()) ?: emptySet()).mapNotNull { entry ->

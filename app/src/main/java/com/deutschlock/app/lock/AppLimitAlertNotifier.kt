@@ -21,16 +21,17 @@ object AppLimitAlertNotifier {
         context: Context,
         store: BlockedAppsStore,
         packageName: String,
-        usedMinutes: Int,
-        limitMinutes: Int,
+        minutesUntilLock: Int,
+        phaseNumber: Int,
         isSleeping: Boolean,
         isUnlocked: Boolean,
     ) {
         val leadMinutes = store.limitAlertMinutes(packageName)
-        if (leadMinutes <= 0 || isSleeping || isUnlocked || store.hasSentLimitAlertToday(packageName)) return
+        if (leadMinutes <= 0 || isSleeping || isUnlocked ||
+            store.hasSentLimitAlertToday(packageName, phaseNumber)
+        ) return
 
-        val minutesLeft = limitMinutes - usedMinutes
-        if (minutesLeft <= 0 || minutesLeft > leadMinutes) return
+        if (minutesUntilLock <= 0 || minutesUntilLock > leadMinutes) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return
@@ -58,8 +59,8 @@ object AppLimitAlertNotifier {
         )
         val notification = Notification.Builder(context, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("$minutesLeft ${if (minutesLeft == 1) "minute" else "minutes"} left")
-            .setContentText("$appLabel is nearing its daily limit.")
+            .setContentTitle("$minutesUntilLock ${if (minutesUntilLock == 1) "minute" else "minutes"} left")
+            .setContentText("$appLabel is nearing its next access limit.")
             .setContentIntent(openApp)
             .setAutoCancel(true)
             .setOnlyAlertOnce(true)
@@ -67,6 +68,6 @@ object AppLimitAlertNotifier {
             .build()
 
         manager.notify(packageName.hashCode(), notification)
-        store.markLimitAlertSent(packageName)
+        store.markLimitAlertSent(packageName, phaseNumber)
     }
 }

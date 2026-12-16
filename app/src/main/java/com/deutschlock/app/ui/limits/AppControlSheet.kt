@@ -80,7 +80,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.deutschlock.app.data.BlockedAppsStore
 import com.deutschlock.app.lock.SplitScheduleLogic
-import com.deutschlock.app.sleep.SleepLogic
+import com.deutschlock.app.data.SplitPhaseManager
 import com.deutschlock.app.ui.theme.Hairline
 import com.deutschlock.app.ui.theme.LocalStatusColors
 import com.deutschlock.app.util.rememberAppIcon
@@ -131,10 +131,7 @@ fun AppControlSheet(
     var allowance by remember(packageName) { mutableIntStateOf(initialAllowance) }
     var splitCount by remember(packageName) { mutableIntStateOf(initialSplitCount) }
     val recommendedSplits = SplitScheduleLogic.recommendedSplits(packageName, allowance)
-    val activeStart = store.sleepEndMinutes
-    val activeEnd = store.sleepStartMinutes
-    val splitSpacing = SplitScheduleLogic.windowSpacingMinutes(splitCount, activeStart, activeEnd)
-    val windowAllowance = (allowance + splitCount - 1) / splitCount
+    val windowAllowance = SplitPhaseManager.phaseAllowanceMinutes(allowance, splitCount, 1)
     var alertMinutes by remember(packageName) { mutableIntStateOf(store.limitAlertMinutes(packageName)) }
     var alertEnabled by remember(packageName) { mutableStateOf(alertMinutes > 0) }
     var blockingEnabled by remember(packageName) { mutableStateOf(packageName in store.blockedPackages) }
@@ -333,9 +330,9 @@ fun AppControlSheet(
                 }
             }
 
-            Text("Spread access through the day", style = MaterialTheme.typography.titleMedium.copy(fontFamily = FontFamily.SansSerif), color = EditorText, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 18.dp))
+            Text("Access phases", style = MaterialTheme.typography.titleMedium.copy(fontFamily = FontFamily.SansSerif), color = EditorText, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 18.dp))
             Text(
-                "Keep the same daily cap, with longer breaks between sessions.",
+                "Divide this app’s daily time into usage phases with a break between them.",
                 style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.SansSerif),
                 color = EditorSecondary,
                 modifier = Modifier.padding(top = 3.dp),
@@ -346,7 +343,7 @@ fun AppControlSheet(
                         Text(if (splitCount == 1) "All at once" else "$splitCount daily splits", style = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.SansSerif), color = EditorText)
                         Text(
                             if (splitCount == 1) "Your full daily allowance is available together."
-                            else "Up to $windowAllowance min per window · about ${formatDuration(splitSpacing)} apart.",
+                            else "About $windowAllowance min of use per phase · break length is set in Settings.",
                             style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.SansSerif),
                             color = EditorSecondary,
                         )
@@ -373,7 +370,7 @@ fun AppControlSheet(
                     }
                 }
                 Text(
-                    "Windows run ${SleepLogic.formatTime(activeStart)}–${SleepLogic.formatTime(activeEnd)}. Unused window time expires; the daily cap stays ${formatAllowance(allowance)}.",
+                    "Each phase counts actual app use. The daily cap stays ${formatAllowance(allowance)}.",
                     style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.SansSerif),
                     color = EditorSecondary,
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp),
@@ -613,16 +610,6 @@ private fun allowedAlertMinutes(allowance: Int): List<Int> =
     listOf(1, 5, 10, 15).filter { it < allowance }.ifEmpty { listOf(1) }
 
 private fun formatAllowance(minutes: Int): String {
-    val hours = minutes / 60
-    val remainder = minutes % 60
-    return when {
-        hours == 0 -> "$remainder min"
-        remainder == 0 -> "$hours hr"
-        else -> "$hours hr $remainder min"
-    }
-}
-
-private fun formatDuration(minutes: Int): String {
     val hours = minutes / 60
     val remainder = minutes % 60
     return when {

@@ -1,6 +1,7 @@
 package com.deutschlock.app.ui.theme
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.Indication
 import androidx.compose.foundation.IndicationNodeFactory
 import androidx.compose.foundation.background
@@ -39,6 +40,10 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.MaterialTheme
 import com.deutschlock.app.ui.locale.Text
+import com.kyant.backdrop.drawBackdrop
+import com.kyant.backdrop.effects.blur
+import com.kyant.backdrop.effects.vibrancy
+import com.kyant.backdrop.highlight.Highlight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -54,6 +59,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
@@ -142,8 +149,7 @@ fun LiquidGlassGroup(
             .then(
                 if (glass) {
                     Modifier
-                        .clip(MaterialTheme.shapes.large)
-                        .background(MaterialTheme.colorScheme.surface)
+                        .liquidGlassMaterial(MaterialTheme.shapes.large)
                         .padding(horizontal = 16.dp)
                 } else {
                     Modifier
@@ -151,6 +157,30 @@ fun LiquidGlassGroup(
             ),
         content = content,
     )
+}
+
+@Composable
+fun Modifier.liquidGlassMaterial(shape: Shape = MaterialTheme.shapes.large): Modifier {
+    if (!LocalLiquidGlass.current) return this
+    val dark = LocalLiquidGlassAmoled.current
+    val fill = if (dark) Color(0xFF1C1C1E) else Color.White
+    val alpha = if (dark) 0.74f else 0.64f
+    return this
+        .clip(shape)
+        // Avoid sampling the root backdrop from every nested section. On some
+        // Android renderers that creates a recursive RenderNode tree at launch.
+        // The shared blurred wallpaper already provides the glass effect here.
+        .background(fill.copy(alpha = alpha), shape)
+        .border(
+            1.dp,
+            Brush.verticalGradient(
+                listOf(
+                    Color.White.copy(alpha = if (dark) 0.34f else 0.78f),
+                    Color.White.copy(alpha = if (dark) 0.12f else 0.3f),
+                ),
+            ),
+            shape,
+        )
 }
 
 @Composable
@@ -409,10 +439,28 @@ fun RailRowDivider(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun LiquidGlassBackdrop(modifier: Modifier = Modifier, dark: Boolean) {
-    val amoled = LocalLiquidGlassAmoled.current
-    val base = if (amoled) Color.Black else Color(0xFFF2F2F7)
-    Box(modifier.fillMaxSize().background(base))
+fun LiquidGlassBackdrop(
+    modifier: Modifier = Modifier,
+    dark: Boolean,
+    backgroundEnabled: Boolean = false,
+    backgroundId: String = LiquidGlassBackgrounds.DEFAULT_ID,
+) {
+    val base = if (dark) Color.Black else Color(0xFFF2F2F7)
+    Box(modifier.fillMaxSize().background(base)) {
+        if (backgroundEnabled) {
+            Image(
+                painter = painterResource(LiquidGlassBackgrounds.drawableFor(backgroundId)),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+            Box(
+                Modifier.fillMaxSize().background(
+                    base.copy(alpha = if (dark) 0.64f else 0.42f),
+                ),
+            )
+        }
+    }
 }
 
 @Composable
@@ -422,6 +470,10 @@ fun LiquidGlassSurface(
     dark: Boolean,
     content: @Composable () -> Unit,
 ) {
+    if (LocalLiquidGlass.current) {
+        Box(modifier.liquidGlassMaterial(shape)) { content() }
+        return
+    }
     val tint = if (dark) Color(0xFFB9D8FF) else Color.White
     val fill = if (dark) Color(0xAA27303C) else Color(0xA6FFFFFF)
     Box(

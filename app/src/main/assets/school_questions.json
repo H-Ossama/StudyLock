@@ -1,0 +1,2206 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": 10001,
+      "subject": "English",
+      "grade": "7th grade",
+      "difficulty": 1,
+      "prompt": "Choose the correct past tense: Yesterday, we ___ football after school.",
+      "options": [
+        "play",
+        "played",
+        "plays",
+        "playing"
+      ],
+      "answer": 1,
+      "explanation": "For a finished action in the past, regular verbs usually take -ed.",
+      "prompt_ar": "اختر الزمن الماضي الصحيح: بالأمس، ___ كرة القدم بعد المدرسة.",
+      "explanation_ar": "بالنسبة للفعل النهائي في الماضي، عادة ما تأخذ الأفعال المنتظمة -ed. لعب",
+      "options_ar": [
+        "لعب",
+        "لعب",
+        "لعب",
+        "لعب"
+      ],
+      "prompt_fr": "Choisissez le passé correct : Hier, nous ___ footballions après l'école.",
+      "explanation_fr": "Pour une action terminée dans le passé, les verbes réguliers prennent généralement -ed.",
+      "options_fr": [
+        "joue",
+        "joue",
+        "joue",
+        "joue"
+      ]
+    },
+    {
+      "id": 10002,
+      "subject": "English",
+      "grade": "7th grade",
+      "difficulty": 2,
+      "prompt": "Which sentence uses the comparative correctly?",
+      "options": [
+        "This road is more long than that one.",
+        "This road is longer than that one.",
+        "This road is longest than that one.",
+        "This road is long than that one."
+      ],
+      "answer": 1,
+      "explanation": "Short adjectives usually form the comparative with -er.",
+      "prompt_ar": "ما هي الجملة التي تستخدم المقارنة بشكل صحيح؟",
+      "explanation_ar": "الصفات القصيرة عادة تشكل المقارنة مع -er.",
+      "options_ar": [
+        "هذا الطريق أطول من ذلك الطريق.",
+        "هذا الطريق أطول من ذلك الطريق.",
+        "هذا الطريق أطول من ذلك الطريق.",
+        "هذا الطريق أطول من ذلك الطريق."
+      ],
+      "prompt_fr": "Quelle phrase utilise correctement le comparatif ?",
+      "explanation_fr": "Les adjectifs courts forment généralement le comparatif avec -er.",
+      "options_fr": [
+        "Cette route est plus longue que celle-là.",
+        "Cette route est plus longue que celle-là.",
+        "Cette route est la plus longue que celle-là.",
+        "Cette route est plus longue que celle-là."
+      ]
+    },
+    {
+      "id": 10003,
+      "subject": "English",
+      "grade": "7th grade",
+      "difficulty": 2,
+      "prompt": "Complete the sentence: Sara has lived here ___ 2022.",
+      "options": [
+        "for",
+        "since",
+        "during",
+        "from"
+      ],
+      "answer": 1,
+      "explanation": "Use since with the point when an action began.",
+      "prompt_ar": "أكمل الجملة: سارا عاشت هنا ___ 2022.",
+      "explanation_ar": "استخدم منذ مع النقطة التي بدأ فيها الحدث.",
+      "options_ar": [
+        "لـ",
+        "منذ",
+        "خلال",
+        "من"
+      ],
+      "prompt_fr": "Complétez la phrase : Sara a vécu ici ___ 2022.",
+      "explanation_fr": "Utiliser depuis avec le moment où une action a commencé.",
+      "options_fr": [
+        "pour",
+        "depuis",
+        "pendant",
+        "à partir de"
+      ]
+    },
+    {
+      "id": 10004,
+      "subject": "English",
+      "grade": "7th grade",
+      "difficulty": 3,
+      "prompt": "Which word is the adverb? “The careful student answered quietly.”",
+      "options": [
+        "careful",
+        "student",
+        "answered",
+        "quietly"
+      ],
+      "answer": 3,
+      "explanation": "Quietly describes how the student answered.",
+      "prompt_ar": "أي كلمة هي الظرف؟ \"أجاب الطالب الحذر بهدوء.\"",
+      "explanation_ar": "يصف بهدوء كيف أجاب الطالب.",
+      "options_ar": [
+        "أجاب الطالب",
+        "الحذر",
+        "على",
+        "بهدوء"
+      ],
+      "prompt_fr": "Quel mot est l'adverbe ? \"L'étudiant prudent a répondu doucement.\"",
+      "explanation_fr": "Décrit tranquillement la réponse de l’élève.",
+      "options_fr": [
+        "prudent",
+        "étudiant",
+        "répondu",
+        "tranquillement"
+      ]
+    },
+    {
+      "id": 10005,
+      "subject": "English",
+      "grade": "7th grade",
+      "difficulty": 3,
+      "prompt": "Choose the best connector: I took an umbrella ___ the sky looked cloudy.",
+      "options": [
+        "because",
+        "although",
+        "unless",
+        "while"
+      ],
+      "answer": 0,
+      "explanation": "Because introduces the reason for taking the umbrella.",
+      "prompt_ar": "اختر الموصل الأفضل: أخذت مظلة ___ بدت السماء غائمة.",
+      "explanation_ar": "لأنه يقدم سبب أخذ المظلة.",
+      "options_ar": [
+        "لأن",
+        "على الرغم من",
+        "ما لم",
+        "بينما"
+      ],
+      "prompt_fr": "Choisissez le meilleur connecteur : j'ai pris un parapluie ___ le ciel avait l'air nuageux.",
+      "explanation_fr": "Parce que présente la raison pour laquelle je prends le parapluie.",
+      "options_fr": [
+        "car",
+        "bien que",
+        "à moins que",
+        "tandis que"
+      ]
+    },
+    {
+      "id": 10006,
+      "subject": "English",
+      "grade": "7th grade",
+      "difficulty": 4,
+      "prompt": "What does “generous” mean?",
+      "options": [
+        "Willing to give or share",
+        "Often arriving late",
+        "Unable to hear",
+        "Very noisy"
+      ],
+      "answer": 0,
+      "explanation": "A generous person is willing to give, help, or share.",
+      "prompt_ar": "ماذا تعني كلمة \"سخية\"؟",
+      "explanation_ar": "الشخص الكريم على استعداد للعطاء أو المساعدة أو المشاركة.",
+      "options_ar": [
+        "على استعداد للعطاء أو المشاركة",
+        "غالبًا ما يصل متأخرًا",
+        "غير قادر على سماع",
+        "صاخبة جدًا"
+      ],
+      "prompt_fr": "Que signifie « généreux » ?",
+      "explanation_fr": "Une personne généreuse est prête à donner, à aider ou à partager.",
+      "options_fr": [
+        "Prêt à donner ou à partager",
+        "Arrive souvent en retard",
+        "Incapable d'entendre",
+        "Très bruyant"
+      ]
+    },
+    {
+      "id": 10007,
+      "subject": "English",
+      "grade": "7th grade",
+      "difficulty": 4,
+      "prompt": "Complete with the correct form: If it rains tomorrow, we ___ at home.",
+      "options": [
+        "stayed",
+        "stay",
+        "will stay",
+        "would stayed"
+      ],
+      "answer": 2,
+      "explanation": "The first conditional uses if + present, then will + verb.",
+      "prompt_ar": "أكمل بالصيغة الصحيحة: إذا هطل المطر غدًا، فإننا ___ في المنزل.",
+      "explanation_ar": "أول استخدام شرطي if +حاضر، ثم will + فعل.",
+      "options_ar": [
+        "بقي",
+        "سيبقى",
+        "سيبقى",
+        "سيبقى"
+      ],
+      "prompt_fr": "Complétez avec le bon formulaire : S'il pleut demain, nous ___ à la maison.",
+      "explanation_fr": "Le premier conditionnel utilise si + présent, alors will + verbe.",
+      "options_fr": [
+        "est resté",
+        "reste",
+        "restera",
+        "serait resté"
+      ]
+    },
+    {
+      "id": 10008,
+      "subject": "English",
+      "grade": "7th grade",
+      "difficulty": 5,
+      "prompt": "Choose the sentence with correct subject–verb agreement.",
+      "options": [
+        "The list of books are on the desk.",
+        "The list of books is on the desk.",
+        "The list of books were on the desk.",
+        "The list of books be on the desk."
+      ],
+      "answer": 1,
+      "explanation": "The subject is “list,” which is singular; “of books” is extra information.",
+      "prompt_ar": "اختر الجملة التي تتوافق مع الفعل والموضوع بشكل صحيح.",
+      "explanation_ar": "الموضوع هو \"list\"، وهو مفرد؛ \"من الكتب\" هي معلومات إضافية.",
+      "options_ar": [
+        "قائمة الكتب موجودة على المكتب.",
+        "قائمة الكتب موجودة على المكتب.",
+        "كانت قائمة الكتب على المكتب.",
+        "قائمة الكتب تكون على المكتب."
+      ],
+      "prompt_fr": "Choisissez la phrase avec le bon accord sujet-verbe.",
+      "explanation_fr": "Le sujet est « liste », qui est au singulier ; « des livres » est une information supplémentaire.",
+      "options_fr": [
+        "La liste des livres est sur le bureau.",
+        "La liste des livres est sur le bureau.",
+        "La liste des livres était sur le bureau.",
+        "La liste des livres soit sur le bureau."
+      ]
+    },
+    {
+      "id": 10009,
+      "subject": "English",
+      "grade": "7th grade",
+      "difficulty": 3,
+      "prompt": "Choose the correct preposition: The ball rolled ___ the table.",
+      "options": [
+        "under",
+        "with",
+        "during",
+        "since"
+      ],
+      "answer": 0,
+      "explanation": "Under describes the ball's position below the table.",
+      "prompt_ar": "اختر حرف الجر الصحيح: تدحرجت الكرة ___ الطاولة. يصف",
+      "explanation_ar": "موضع الكرة أسفل الطاولة.",
+      "options_ar": [
+        "ضمن",
+        "مع",
+        "خلال",
+        "منذ"
+      ],
+      "prompt_fr": "Choisissez la bonne préposition : La balle a roulé ___ la table.",
+      "explanation_fr": "Under décrit la position de la balle sous la table.",
+      "options_fr": [
+        "sous",
+        "avec",
+        "pendant",
+        "depuis"
+      ]
+    },
+    {
+      "id": 10010,
+      "subject": "English",
+      "grade": "7th grade",
+      "difficulty": 4,
+      "prompt": "Which sentence is in the passive voice?",
+      "options": [
+        "The team won the match.",
+        "The match was won by the team.",
+        "The team is winning the match.",
+        "The team will win the match."
+      ],
+      "answer": 1,
+      "explanation": "In the passive, the receiver of the action becomes the subject: was + past participle.",
+      "prompt_ar": "ما هي الجملة في صيغة المبني للمجهول؟",
+      "explanation_ar": "في صيغة المبني للمجهول، يصبح مستقبل الفعل هو الفاعل: كان + النعت الماضي.",
+      "options_ar": [
+        "فاز الفريق بالمباراة.",
+        "فاز الفريق بالمباراة.",
+        "الفريق هو الفائز بالمباراة.",
+        "الفريق سيفوز بالمباراة."
+      ],
+      "prompt_fr": "Quelle phrase est à la voix passive ?",
+      "explanation_fr": "Au passif, le récepteur de l'action devient le sujet : was + participe passé.",
+      "options_fr": [
+        "L'équipe a remporté le match.",
+        "Le match a été remporté par l’équipe.",
+        "L'équipe gagne le match.",
+        "L’équipe gagnera le match."
+      ]
+    },
+    {
+      "id": 10011,
+      "subject": "English",
+      "grade": "7th grade",
+      "difficulty": 1,
+      "prompt": "Choose the correct pronoun: Ali and I are friends. ___ study together.",
+      "options": [
+        "We",
+        "They",
+        "He",
+        "You"
+      ],
+      "answer": 0,
+      "explanation": "We replaces a group that includes the speaker.",
+      "prompt_ar": "اختر الضمير الصحيح: أنا وعلي أصدقاء. ___ ندرس معًا.",
+      "explanation_ar": "نقوم باستبدال المجموعة التي تتضمن مكبر الصوت.",
+      "options_ar": [
+        "نحن",
+        "هم",
+        "هو",
+        "أنت"
+      ],
+      "prompt_fr": "Choisissez le bon pronom : Ali et moi sommes amis. ___ étudier ensemble.",
+      "explanation_fr": "Nous remplaçons un groupe qui inclut le locuteur.",
+      "options_fr": [
+        "Nous",
+        "Ils",
+        "Il",
+        "Vous"
+      ]
+    },
+    {
+      "id": 10012,
+      "subject": "English",
+      "grade": "7th grade",
+      "difficulty": 2,
+      "prompt": "Complete: There ___ two apples on the table.",
+      "options": [
+        "is",
+        "are",
+        "was",
+        "be"
+      ],
+      "answer": 1,
+      "explanation": "Use are with a plural noun in the present tense.",
+      "prompt_ar": "أكمل: هناك ___ تفاحتان على الطاولة.",
+      "explanation_ar": "تستخدم are مع الاسم الجمع في زمن المضارع.",
+      "options_ar": [
+        "يكون",
+        "نكون",
+        "كان",
+        "يكون"
+      ],
+      "prompt_fr": "Terminé : Il y a ___ deux pommes sur la table.",
+      "explanation_fr": "Utiliser sont avec un nom pluriel au présent.",
+      "options_fr": [
+        "est",
+        "sont",
+        "était",
+        "être"
+      ]
+    },
+    {
+      "id": 10013,
+      "subject": "English",
+      "grade": "7th grade",
+      "difficulty": 2,
+      "prompt": "Which word is closest in meaning to “rapid”?",
+      "options": [
+        "Quick",
+        "Quiet",
+        "Careful",
+        "Heavy"
+      ],
+      "answer": 0,
+      "explanation": "Rapid means fast or quick.",
+      "prompt_ar": "ما هي الكلمة الأقرب في المعنى إلى \"السريع\"؟",
+      "explanation_ar": "Rapid تعني سريع أو سريع.",
+      "options_ar": [
+        "سريع",
+        "هادئ",
+        "حذر",
+        "ثقيل"
+      ],
+      "prompt_fr": "Quel mot a le sens le plus proche de « rapide » ?",
+      "explanation_fr": "Rapid signifie rapide ou rapide.",
+      "options_fr": [
+        "Rapide",
+        "Silencieux",
+        "Prudent",
+        "Lourd"
+      ]
+    },
+    {
+      "id": 10014,
+      "subject": "English",
+      "grade": "7th grade",
+      "difficulty": 3,
+      "prompt": "Choose the correct question: ___ you ever visited Rabat?",
+      "options": [
+        "Did",
+        "Have",
+        "Are",
+        "Do"
+      ],
+      "answer": 1,
+      "explanation": "The present perfect question uses have + past participle: Have you visited?",
+      "prompt_ar": "اختر السؤال الصحيح: ___ هل زرت الرباط من قبل؟",
+      "explanation_ar": "استخدامات السؤال التام الحالي لها + النعت الماضي: هل قمت بزيارتها؟",
+      "options_ar": [
+        "هل",
+        "لديه",
+        "هل",
+        "يفعل"
+      ],
+      "prompt_fr": "Choisissez la bonne question : ___ avez-vous déjà visité Rabat ?",
+      "explanation_fr": "La question présente parfaite utilise have + participe passé : Avez-vous visité ?",
+      "options_fr": [
+        "Est-ce que",
+        "avait",
+        "Est-ce que",
+        "avait"
+      ]
+    },
+    {
+      "id": 20001,
+      "subject": "Math",
+      "grade": "7th grade",
+      "difficulty": 1,
+      "prompt": "Calculate: 3/4 + 1/4",
+      "options": [
+        "1",
+        "4/8",
+        "2/4",
+        "3/8"
+      ],
+      "answer": 0,
+      "explanation": "The denominators match, so add the numerators: 4/4 = 1.",
+      "prompt_ar": "احسب: 3/4 + 1/4",
+      "explanation_ar": "المقامات متطابقة، لذا أضف البسط: 4/4 = 1.",
+      "options_ar": [
+        "1",
+        "4/8",
+        "2/4",
+        "3/8"
+      ],
+      "prompt_fr": "Calculez : 3/4 + 1/4",
+      "explanation_fr": "Les dénominateurs correspondent, alors additionnez les numérateurs : 4/4 = 1.",
+      "options_fr": [
+        "1",
+        "4/8",
+        "2/4",
+        "3/8"
+      ]
+    },
+    {
+      "id": 20002,
+      "subject": "Math",
+      "grade": "7th grade",
+      "difficulty": 2,
+      "prompt": "A notebook costs 18 dirhams. How much do 4 notebooks cost?",
+      "options": [
+        "22 dh",
+        "54 dh",
+        "72 dh",
+        "80 dh"
+      ],
+      "answer": 2,
+      "explanation": "Multiply the unit price by the number of notebooks: 18 × 4 = 72.",
+      "prompt_ar": "سعر الدفتر 18 درهماً. كم تكلفة 4 دفاتر ملاحظات؟",
+      "explanation_ar": "اضرب سعر الوحدة بعدد الدفاتر: 18 × 4 = 72.",
+      "options_ar": [
+        "22 درهم",
+        "54 درهم",
+        "72 درهم",
+        "80 درهم"
+      ],
+      "prompt_fr": "Un carnet coûte 18 dirhams. Combien coûtent 4 cahiers ?",
+      "explanation_fr": "Multipliez le prix unitaire par le nombre de cahiers : 18 × 4 = 72.",
+      "options_fr": [
+        "22 dh",
+        "54 dh",
+        "72 dh",
+        "80 dh"
+      ]
+    },
+    {
+      "id": 20003,
+      "subject": "Math",
+      "grade": "7th grade",
+      "difficulty": 2,
+      "prompt": "Solve: 5x = 35",
+      "options": [
+        "x = 5",
+        "x = 7",
+        "x = 30",
+        "x = 40"
+      ],
+      "answer": 1,
+      "explanation": "Divide both sides by 5: x = 35 ÷ 5 = 7.",
+      "prompt_ar": "حل: 5x = 35",
+      "explanation_ar": "قسّم الطرفين على 5: x = 35 ÷ 5 = 7.",
+      "options_ar": [
+        "x = 5",
+        "x = 7",
+        "x = 30",
+        "x = 40"
+      ],
+      "prompt_fr": "Résoudre : 5x = 35",
+      "explanation_fr": "Diviser les deux côtés par 5 : x = 35 ÷ 5 = 7.",
+      "options_fr": [
+        "x = 5",
+        "x = 7",
+        "x = 30",
+        "x = 40"
+      ]
+    },
+    {
+      "id": 20004,
+      "subject": "Math",
+      "grade": "7th grade",
+      "difficulty": 3,
+      "prompt": "A triangle has angles 45° and 65°. What is the third angle?",
+      "options": [
+        "60°",
+        "70°",
+        "80°",
+        "90°"
+      ],
+      "answer": 1,
+      "explanation": "Angles in a triangle add to 180°: 180 − 45 − 65 = 70°.",
+      "prompt_ar": "المثلث له زوايا 45 درجة و 65 درجة. ما هي الزاوية الثالثة؟",
+      "explanation_ar": "مجموع زوايا المثلث يساوي 180°: 180 − 45 − 65 = 70°.",
+      "options_ar": [
+        "60°",
+        "70°",
+        "80°",
+        "90°"
+      ],
+      "prompt_fr": "Un triangle a des angles de 45° et 65°. Quel est le troisième angle ?",
+      "explanation_fr": "La somme des angles dans un triangle donne 180° : 180 − 45 − 65 = 70°.",
+      "options_fr": [
+        "60°",
+        "70°",
+        "80°",
+        "90°"
+      ]
+    },
+    {
+      "id": 20005,
+      "subject": "Math",
+      "grade": "7th grade",
+      "difficulty": 3,
+      "prompt": "A shirt marked 120 dh is reduced by 25%. What is the sale price?",
+      "options": [
+        "30 dh",
+        "90 dh",
+        "95 dh",
+        "100 dh"
+      ],
+      "answer": 1,
+      "explanation": "25% of 120 is 30; subtract the reduction: 120 − 30 = 90.",
+      "prompt_ar": "القميص الذي يحمل علامة 120 درهم يتم تخفيضه بنسبة 25%. ما هو سعر البيع؟",
+      "explanation_ar": "25% من 120 هو 30؛ اطرح التخفيض: 120 − 30 = 90.",
+      "options_ar": [
+        "30 درهم",
+        "90 درهم",
+        "95 درهم",
+        "100 درهم"
+      ],
+      "prompt_fr": "Une chemise marquée 120 dh est réduite de 25%. Quel est le prix de vente ?",
+      "explanation_fr": "25 % de 120 équivaut à 30 ; soustraire la réduction : 120 − 30 = 90.",
+      "options_fr": [
+        "30 dh",
+        "90 dh",
+        "95 dh",
+        "100 dh"
+      ]
+    },
+    {
+      "id": 20006,
+      "subject": "Math",
+      "grade": "7th grade",
+      "difficulty": 4,
+      "prompt": "The perimeter of a rectangle is 34 cm. Its length is 10 cm. What is its width?",
+      "options": [
+        "7 cm",
+        "14 cm",
+        "17 cm",
+        "24 cm"
+      ],
+      "answer": 0,
+      "explanation": "2(length + width) = 34, so length + width = 17 and width = 7.",
+      "prompt_ar": "محيط المستطيل 34 سم. طوله 10 سم. ما هو عرضه؟",
+      "explanation_ar": "2 (الطول + العرض) = 34، إذن الطول + العرض = 17 والعرض = 7.",
+      "options_ar": [
+        "7 سم",
+        "14 سم",
+        "17 سم",
+        "24 سم"
+      ],
+      "prompt_fr": "Le périmètre d'un rectangle est de 34 cm. Sa longueur est de 10 cm. Quelle est sa largeur ?",
+      "explanation_fr": "2 (longueur + largeur) = 34, donc longueur + largeur = 17 et largeur = 7.",
+      "options_fr": [
+        "7 cm",
+        "14 cm",
+        "17 cm",
+        "24 cm"
+      ]
+    },
+    {
+      "id": 20007,
+      "subject": "Math",
+      "grade": "7th grade",
+      "difficulty": 4,
+      "prompt": "The temperature rises from −6°C to 4°C. By how many degrees did it rise?",
+      "options": [
+        "2°C",
+        "8°C",
+        "10°C",
+        "12°C"
+      ],
+      "answer": 2,
+      "explanation": "The distance from −6 to 0 is 6 degrees, then 4 more: 10°C.",
+      "prompt_ar": "ترتفع درجة الحرارة من -6 درجة مئوية إلى 4 درجات مئوية. بكم درجة ارتفع؟",
+      "explanation_ar": "المسافة من -6 إلى 0 هي 6 درجات، ثم 4 درجات أخرى: 10 درجة مئوية.",
+      "options_ar": [
+        "2 درجة مئوية",
+        "8 درجة مئوية",
+        "10 درجة مئوية",
+        "12 درجة مئوية"
+      ],
+      "prompt_fr": "La température passe de −6°C à 4°C. De combien de degrés a-t-il augmenté ?",
+      "explanation_fr": "La distance de −6 à 0 est de 6 degrés, puis 4 de plus : 10°C.",
+      "options_fr": [
+        "2°C",
+        "8°C",
+        "10°C",
+        "12°C"
+      ]
+    },
+    {
+      "id": 20008,
+      "subject": "Math",
+      "grade": "7th grade",
+      "difficulty": 5,
+      "prompt": "A map uses 1 cm for 5 km. Two towns are 7.2 cm apart on the map. What is the real distance?",
+      "options": [
+        "12 km",
+        "25 km",
+        "35 km",
+        "36 km"
+      ],
+      "answer": 3,
+      "explanation": "Multiply map distance by the scale: 7.2 × 5 = 36 km.",
+      "prompt_ar": "تستخدم الخريطة 1 سم لمسافة 5 كم. تبعد مدينتان عن بعضهما البعض مسافة 7.2 سم على الخريطة. ما هي المسافة الحقيقية؟",
+      "explanation_ar": "اضرب مسافة الخريطة بالمقياس: 7.2 × 5 = 36 كم.",
+      "options_ar": [
+        "12 كم",
+        "25 كم",
+        "35 كم",
+        "36 كم"
+      ],
+      "prompt_fr": "Une carte utilise 1 cm pour 5 km. Deux villes sont distantes de 7,2 cm sur la carte. Quelle est la distance réelle ?",
+      "explanation_fr": "Multipliez la distance sur la carte par l'échelle : 7,2 × 5 = 36 km.",
+      "options_fr": [
+        "12 km",
+        "25 km",
+        "35 km",
+        "36 km"
+      ]
+    },
+    {
+      "id": 20009,
+      "subject": "Math",
+      "grade": "7th grade",
+      "difficulty": 3,
+      "prompt": "What is 15% of 200?",
+      "options": [
+        "15",
+        "20",
+        "30",
+        "45"
+      ],
+      "answer": 2,
+      "explanation": "10% of 200 is 20 and 5% is 10, so 15% is 30.",
+      "prompt_ar": "ما هو 15٪ من 200؟",
+      "explanation_ar": "10% من 200 يساوي 20 و5% يساوي 10، لذا 15% يساوي 30.",
+      "options_ar": [
+        "15",
+        "20",
+        "30",
+        "45"
+      ],
+      "prompt_fr": "Combien font 15 % de 200 ?",
+      "explanation_fr": "10 % de 200 équivaut à 20 et 5 % équivaut à 10, donc 15 % équivaut à 30.",
+      "options_fr": [
+        "15",
+        "20",
+        "30",
+        "45"
+      ]
+    },
+    {
+      "id": 20010,
+      "subject": "Math",
+      "grade": "7th grade",
+      "difficulty": 5,
+      "prompt": "A taxi charges 8 dh plus 3 dh per kilometre. What is the fare for 7 km?",
+      "options": [
+        "21 dh",
+        "29 dh",
+        "32 dh",
+        "56 dh"
+      ],
+      "answer": 1,
+      "explanation": "The fare is 8 + 3 × 7 = 29 dirhams.",
+      "prompt_ar": "رسوم التاكسي 8 دراهم بالإضافة إلى 3 دراهم لكل كيلومتر. ما هي الأجرة لمسافة 7 كم؟",
+      "explanation_ar": "الأجرة 8 + 3 × 7 = 29 درهم.",
+      "options_ar": [
+        "21 درهم",
+        "29 درهم",
+        "32 درهم",
+        "56 درهم"
+      ],
+      "prompt_fr": "Un taxi facture 8 dh plus 3 dh par kilomètre. Quel est le tarif pour 7 km ?",
+      "explanation_fr": "Le tarif est de 8 + 3 × 7 = 29 dirhams.",
+      "options_fr": [
+        "21 dh",
+        "29 dh",
+        "32 dh",
+        "56 dh"
+      ]
+    },
+    {
+      "id": 20011,
+      "subject": "Math",
+      "grade": "7th grade",
+      "difficulty": 1,
+      "prompt": "What is 6 × 7?",
+      "options": [
+        "36",
+        "40",
+        "42",
+        "48"
+      ],
+      "answer": 2,
+      "explanation": "Six groups of seven make 42.",
+      "prompt_ar": "ما هو 6 × 7؟",
+      "explanation_ar": "ست مجموعات من سبعة تشكل 42.",
+      "options_ar": [
+        "36",
+        "40",
+        "42",
+        "48"
+      ],
+      "prompt_fr": "Qu'est-ce que 6 × 7 ?",
+      "explanation_fr": "Six groupes de sept font 42.",
+      "options_fr": [
+        "36",
+        "40",
+        "42",
+        "48"
+      ]
+    },
+    {
+      "id": 20012,
+      "subject": "Math",
+      "grade": "7th grade",
+      "difficulty": 2,
+      "prompt": "Write 0.25 as a fraction in simplest form.",
+      "options": [
+        "1/2",
+        "1/4",
+        "2/5",
+        "25/10"
+      ],
+      "answer": 1,
+      "explanation": "0.25 = 25/100, which simplifies to 1/4.",
+      "prompt_ar": "اكتب 0.25 في صورة كسر في أبسط صورة.",
+      "explanation_ar": "0.25 = 25/100، وهو ما يمكن تبسيطه إلى 1/4.",
+      "options_ar": [
+        "1/2",
+        "1/4",
+        "2/5",
+        "25/10"
+      ],
+      "prompt_fr": "Écrivez 0,25 sous forme de fraction sous sa forme la plus simple.",
+      "explanation_fr": "0,25 = 25/100, ce qui se simplifie en 1/4.",
+      "options_fr": [
+        "1/2",
+        "1/4",
+        "2/5",
+        "25/10"
+      ]
+    },
+    {
+      "id": 20013,
+      "subject": "Math",
+      "grade": "7th grade",
+      "difficulty": 2,
+      "prompt": "Solve: x + 9 = 16",
+      "options": [
+        "x = 7",
+        "x = 9",
+        "x = 16",
+        "x = 25"
+      ],
+      "answer": 0,
+      "explanation": "Subtract 9 from both sides: x = 16 − 9 = 7.",
+      "prompt_ar": "حل: x + 9 = 16",
+      "explanation_ar": "اطرح 9 من كلا الطرفين: x = 16 − 9 = 7.",
+      "options_ar": [
+        "x = 7",
+        "x = 9",
+        "x = 16",
+        "x = 25"
+      ],
+      "prompt_fr": "Résoudre : x + 9 = 16",
+      "explanation_fr": "Soustraire 9 des deux côtés : x = 16 − 9 = 7.",
+      "options_fr": [
+        "x = 7",
+        "x = 9",
+        "x = 16",
+        "x = 25"
+      ]
+    },
+    {
+      "id": 20014,
+      "subject": "Math",
+      "grade": "7th grade",
+      "difficulty": 3,
+      "prompt": "A recipe for 4 people uses 300 g of rice. How much rice is needed for 8 people?",
+      "options": [
+        "450 g",
+        "600 g",
+        "750 g",
+        "1,200 g"
+      ],
+      "answer": 1,
+      "explanation": "Eight people is twice as many, so double 300 g to get 600 g.",
+      "prompt_ar": "وصفة لأربعة أشخاص تستخدم 300 جرام من الأرز. ما هي كمية الأرز اللازمة لثمانية أشخاص؟",
+      "explanation_ar": "ثمانية أشخاص هو ضعف العدد، لذا ضاعف 300 جرام لتحصل على 600 جرام.",
+      "options_ar": [
+        "450 جم",
+        "600 جم",
+        "750 جم",
+        "1200 جم"
+      ],
+      "prompt_fr": "Une recette pour 4 personnes utilise 300 g de riz. Combien de riz faut-il pour 8 personnes ?",
+      "explanation_fr": "Huit personnes, c'est deux fois plus, donc doublez 300 g pour obtenir 600 g.",
+      "options_fr": [
+        "450 g",
+        "600 g",
+        "750 g",
+        "1 200 g"
+      ]
+    },
+    {
+      "id": 30001,
+      "subject": "French",
+      "grade": "7th grade",
+      "difficulty": 1,
+      "prompt": "Choisis le bon article : ___ école est grande.",
+      "options": [
+        "Le",
+        "L’",
+        "Les",
+        "Un"
+      ],
+      "answer": 1,
+      "explanation": "École is feminine singular, and before a vowel la becomes l’.",
+      "prompt_ar": "اختر المادة الصحيحة: ___ المدرسة كبيرة.",
+      "explanation_ar": "École هي مفرد مؤنث، وقبل حرف العلة la يصبح l’.",
+      "options_ar": [
+        "ال",
+        "لام",
+        "ال",
+        "و"
+      ],
+      "prompt_fr": "Choisis le bon article : ___ école est grande.",
+      "explanation_fr": "École is feminine singular, and before a vowel la becomes l’.",
+      "options_fr": [
+        "Le",
+        "L’",
+        "Les",
+        "Un"
+      ]
+    },
+    {
+      "id": 30002,
+      "subject": "French",
+      "grade": "7th grade",
+      "difficulty": 2,
+      "prompt": "Conjugue “être” : Nous ___ au collège.",
+      "options": [
+        "suis",
+        "es",
+        "sommes",
+        "sont"
+      ],
+      "answer": 2,
+      "explanation": "With nous, être is conjugated as sommes.",
+      "prompt_ar": "تصريف \"ليكون\": نحن ___ في الكلية.",
+      "explanation_ar": "مع nous، يتم تصريف être كـ sont.",
+      "options_ar": [
+        "صباحا",
+        "هم",
+        "هم",
+        "هم"
+      ],
+      "prompt_fr": "Conjugue “être” : Nous ___ au collège.",
+      "explanation_fr": "With nous, être is conjugated as sommes.",
+      "options_fr": [
+        "suis",
+        "es",
+        "sommes",
+        "sont"
+      ]
+    },
+    {
+      "id": 30003,
+      "subject": "French",
+      "grade": "7th grade",
+      "difficulty": 2,
+      "prompt": "Quel est le pluriel de “un journal” ?",
+      "options": [
+        "des journals",
+        "des journales",
+        "des journaux",
+        "des journauxx"
+      ],
+      "answer": 2,
+      "explanation": "Many nouns ending in -al form the plural with -aux: journaux.",
+      "prompt_ar": "ما هو جمع \"صحيفة\"؟",
+      "explanation_ar": "العديد من الأسماء التي تنتهي بـ -al تشكل الجمع بـ -aux: Journals. سجلات",
+      "options_ar": [
+        "سجلات",
+        "سجلات",
+        "سجلات",
+        "x"
+      ],
+      "prompt_fr": "Quel est le pluriel de “un journal” ?",
+      "explanation_fr": "Many nouns ending in -al form the plural with -aux: journaux.",
+      "options_fr": [
+        "des journals",
+        "des journales",
+        "des journaux",
+        "des journauxx"
+      ]
+    },
+    {
+      "id": 30004,
+      "subject": "French",
+      "grade": "7th grade",
+      "difficulty": 3,
+      "prompt": "Complète : Hier, elles ___ leurs devoirs.",
+      "options": [
+        "font",
+        "ont fait",
+        "faisaient demain",
+        "fera"
+      ],
+      "answer": 1,
+      "explanation": "“Hier” signals the past; the passé composé of faire is avoir + fait.",
+      "prompt_ar": "أكمل: بالأمس، ___ واجباتهم المدرسية.",
+      "explanation_ar": "تشير كلمة \"Hier\" إلى الماضي؛ الزمن الماضي من الفعل هو avoir + fait.",
+      "options_ar": [
+        "دو",
+        "هل",
+        "سيفعل غدًا",
+        "سيفعل"
+      ],
+      "prompt_fr": "Complète : Hier, elles ___ leurs devoirs.",
+      "explanation_fr": "“Hier” signals the past; the passé composé of faire is avoir + fait.",
+      "options_fr": [
+        "font",
+        "ont fait",
+        "faisaient demain",
+        "fera"
+      ]
+    },
+    {
+      "id": 30005,
+      "subject": "French",
+      "grade": "7th grade",
+      "difficulty": 3,
+      "prompt": "Dans “Le petit chat dort paisiblement”, quel mot est un adjectif ?",
+      "options": [
+        "Le",
+        "petit",
+        "dort",
+        "paisiblement"
+      ],
+      "answer": 1,
+      "explanation": "“Petit” describes the noun chat, so it is an adjective.",
+      "prompt_ar": "في \"القطة الصغيرة تنام بسلام\"، ما هي الكلمة التي تعتبر صفة؟",
+      "explanation_ar": "\"الصغير\" يصف الدردشة الاسمية، لذا فهي صفة.",
+      "options_ar": [
+        "ال",
+        "صغير",
+        "هناك",
+        "بسلام"
+      ],
+      "prompt_fr": "Dans “Le petit chat dort paisiblement”, quel mot est un adjectif ?",
+      "explanation_fr": "“Petit” describes the noun chat, so it is an adjective.",
+      "options_fr": [
+        "Le",
+        "petit",
+        "dort",
+        "paisiblement"
+      ]
+    },
+    {
+      "id": 30006,
+      "subject": "French",
+      "grade": "7th grade",
+      "difficulty": 4,
+      "prompt": "Choisis le connecteur logique : Il pleut, ___ nous prenons un parapluie.",
+      "options": [
+        "donc",
+        "mais",
+        "ou",
+        "car"
+      ],
+      "answer": 0,
+      "explanation": "“Donc” introduces the result: it is raining, so we take an umbrella.",
+      "prompt_ar": "اختر الرابط المنطقي: إنها تمطر، ___ نأخذ مظلة.",
+      "explanation_ar": "\"لذا\" يقدم النتيجة: إنها تمطر، لذلك نأخذ مظلة.",
+      "options_ar": [
+        "وبالتالي",
+        "ولكن",
+        "أو",
+        "لأن"
+      ],
+      "prompt_fr": "Choisis le connecteur logique : Il pleut, ___ nous prenons un parapluie.",
+      "explanation_fr": "“Donc” introduces the result: it is raining, so we take an umbrella.",
+      "options_fr": [
+        "donc",
+        "mais",
+        "ou",
+        "car"
+      ]
+    },
+    {
+      "id": 30007,
+      "subject": "French",
+      "grade": "7th grade",
+      "difficulty": 4,
+      "prompt": "Quel pronom remplace “Mina et toi” ?",
+      "options": [
+        "Nous",
+        "Vous",
+        "Ils",
+        "Elles"
+      ],
+      "answer": 1,
+      "explanation": "When speaking to a group that includes the listener, use “vous”.",
+      "prompt_ar": "ما الضمير الذي يحل محل \"مينا وأنت\"؟",
+      "explanation_ar": "عند التحدث إلى مجموعة تضم المستمع، استخدم \"vous\".",
+      "options_ar": [
+        "نحن",
+        "أنت",
+        "هم",
+        "هم"
+      ],
+      "prompt_fr": "Quel pronom remplace “Mina et toi” ?",
+      "explanation_fr": "When speaking to a group that includes the listener, use “vous”.",
+      "options_fr": [
+        "Nous",
+        "Vous",
+        "Ils",
+        "Elles"
+      ]
+    },
+    {
+      "id": 30008,
+      "subject": "French",
+      "grade": "7th grade",
+      "difficulty": 5,
+      "prompt": "Quelle phrase est correctement accordée ?",
+      "options": [
+        "Les fleurs blanc sont jolies.",
+        "Les fleurs blanches sont jolies.",
+        "Les fleur blanches sont jolie.",
+        "Les fleurs blanche sont joli."
+      ],
+      "answer": 1,
+      "explanation": "Fleurs is feminine plural, so both the adjective and jolies take plural agreement.",
+      "prompt_ar": "ما هي العبارة التي تم ضبطها بشكل صحيح؟",
+      "explanation_ar": "Fleurs هي جمع مؤنث، لذا فإن الصفة و جميلة تأخذان صيغة الجمع.",
+      "options_ar": [
+        "الزهور البيضاء جميلة.",
+        "الزهور البيضاء جميلة.",
+        "الزهور البيضاء جميلة.",
+        "الزهور البيضاء جميلة."
+      ],
+      "prompt_fr": "Quelle phrase est correctement accordée ?",
+      "explanation_fr": "Fleurs is feminine plural, so both the adjective and jolies take plural agreement.",
+      "options_fr": [
+        "Les fleurs blanc sont jolies.",
+        "Les fleurs blanches sont jolies.",
+        "Les fleur blanches sont jolie.",
+        "Les fleurs blanche sont joli."
+      ]
+    },
+    {
+      "id": 30009,
+      "subject": "French",
+      "grade": "7th grade",
+      "difficulty": 3,
+      "prompt": "Choisis le bon mot : Je vais ___ école à pied.",
+      "options": [
+        "à l’",
+        "au",
+        "aux",
+        "de la"
+      ],
+      "answer": 0,
+      "explanation": "École begins with a vowel, so à + l’ is used.",
+      "prompt_ar": "اختر الكلمة الصحيحة: أذهب ___ إلى المدرسة سيرًا على الأقدام.",
+      "explanation_ar": "École تبدأ بحرف متحرك، لذلك يتم استخدام à + l’.",
+      "options_ar": [
+        "إلى",
+        "إلى",
+        "إلى",
+        "من"
+      ],
+      "prompt_fr": "Choisis le bon mot : Je vais ___ école à pied.",
+      "explanation_fr": "École begins with a vowel, so à + l’ is used.",
+      "options_fr": [
+        "à l’",
+        "au",
+        "aux",
+        "de la"
+      ]
+    },
+    {
+      "id": 30010,
+      "subject": "French",
+      "grade": "7th grade",
+      "difficulty": 4,
+      "prompt": "Mets à la forme négative : “Il aime le café.”",
+      "options": [
+        "Il ne aime pas le café.",
+        "Il n’aime pas le café.",
+        "Il aime ne pas le café.",
+        "Il pas aime le café."
+      ],
+      "answer": 1,
+      "explanation": "Ne becomes n’ before a vowel: ne … pas surrounds the verb.",
+      "prompt_ar": "ضعها بصيغة النفي: \"إنه يحب القهوة\".",
+      "explanation_ar": "Ne تصبح n’ قبل حرف العلة: ne … pas يحيط بالفعل.",
+      "options_ar": [
+        "لا يحب القهوة.",
+        "لا يحب القهوة.",
+        "لا يحب القهوة.",
+        "لا يحب القهوة."
+      ],
+      "prompt_fr": "Mets à la forme négative : “Il aime le café.”",
+      "explanation_fr": "Ne becomes n’ before a vowel: ne … pas surrounds the verb.",
+      "options_fr": [
+        "Il ne aime pas le café.",
+        "Il n’aime pas le café.",
+        "Il aime ne pas le café.",
+        "Il pas aime le café."
+      ]
+    },
+    {
+      "id": 30011,
+      "subject": "French",
+      "grade": "7th grade",
+      "difficulty": 1,
+      "prompt": "Comment dit-on “Good morning” en français ?",
+      "options": [
+        "Bonsoir",
+        "Bonjour",
+        "Merci",
+        "Au revoir"
+      ],
+      "answer": 1,
+      "explanation": "Bonjour is used to greet someone during the day.",
+      "prompt_ar": "كيف تقول \"صباح الخير\" بالفرنسية؟",
+      "explanation_ar": "Bonjour يستخدم لتحية شخص ما خلال النهار.",
+      "options_ar": [
+        "مساء الخير",
+        "مرحبا",
+        "شكرا",
+        "إلى اللقاء"
+      ],
+      "prompt_fr": "Comment dit-on “Good morning” en français ?",
+      "explanation_fr": "Bonjour is used to greet someone during the day.",
+      "options_fr": [
+        "Bonsoir",
+        "Bonjour",
+        "Merci",
+        "Au revoir"
+      ]
+    },
+    {
+      "id": 30012,
+      "subject": "French",
+      "grade": "7th grade",
+      "difficulty": 2,
+      "prompt": "Complète : Tu ___ une sœur.",
+      "options": [
+        "as",
+        "a",
+        "ai",
+        "avons"
+      ],
+      "answer": 0,
+      "explanation": "The verb avoir with tu is “as”.",
+      "prompt_ar": "أكمل: أنت ___ أخت.",
+      "explanation_ar": "الفعل تجنب مع tu هو \"كما\".",
+      "options_ar": [
+        "مثل",
+        "أ",
+        "بالنيابة",
+        "يملك"
+      ],
+      "prompt_fr": "Complète : Tu ___ une sœur.",
+      "explanation_fr": "The verb avoir with tu is “as”.",
+      "options_fr": [
+        "as",
+        "a",
+        "ai",
+        "avons"
+      ]
+    },
+    {
+      "id": 30013,
+      "subject": "French",
+      "grade": "7th grade",
+      "difficulty": 2,
+      "prompt": "Quel est le contraire de “grand” ?",
+      "options": [
+        "long",
+        "petit",
+        "fort",
+        "jeune"
+      ],
+      "answer": 1,
+      "explanation": "Petit is the opposite of grand when describing size.",
+      "prompt_ar": "ما هو عكس \"الكبير\"؟",
+      "explanation_ar": "Petit هو عكس الكبير عند وصف الحجم.",
+      "options_ar": [
+        "طويل",
+        "صغير",
+        "قوي",
+        "شاب"
+      ],
+      "prompt_fr": "Quel est le contraire de “grand” ?",
+      "explanation_fr": "Petit is the opposite of grand when describing size.",
+      "options_fr": [
+        "long",
+        "petit",
+        "fort",
+        "jeune"
+      ]
+    },
+    {
+      "id": 30014,
+      "subject": "French",
+      "grade": "7th grade",
+      "difficulty": 3,
+      "prompt": "Choisis la bonne forme : Nous ___ au marché le samedi.",
+      "options": [
+        "vais",
+        "va",
+        "allons",
+        "allez"
+      ],
+      "answer": 2,
+      "explanation": "With nous, aller is conjugated as allons.",
+      "prompt_ar": "اختر النموذج الصحيح: نحن ___ في السوق يوم السبت.",
+      "explanation_ar": "مع nous، aller هو asgons مترافق.",
+      "options_ar": [
+        "اذهب",
+        "اذهب",
+        "اذهب",
+        "اذهب"
+      ],
+      "prompt_fr": "Choisis la bonne forme : Nous ___ au marché le samedi.",
+      "explanation_fr": "With nous, aller is conjugated as allons.",
+      "options_fr": [
+        "vais",
+        "va",
+        "allons",
+        "allez"
+      ]
+    },
+    {
+      "id": 40001,
+      "subject": "Physics",
+      "grade": "12th grade",
+      "difficulty": 1,
+      "prompt": "A 6 Ω resistor carries a current of 2 A. What is the voltage across it?",
+      "options": [
+        "3 V",
+        "8 V",
+        "12 V",
+        "24 V"
+      ],
+      "answer": 2,
+      "explanation": "Ohm’s law gives U = R × I = 6 × 2 = 12 V.",
+      "prompt_ar": "مقاومة قيمتها 6 Ω تحمل تيارًا شدته 2 A. ما الجهد عبرها؟",
+      "explanation_ar": "قانون أوم يعطي U = R × I = 6 × 2 = 12 V.",
+      "options_ar": [
+        "3 V",
+        "8 V",
+        "12 V",
+        "24 V"
+      ],
+      "prompt_fr": "Une résistance de 6 Ω transporte un courant de 2 A. Quelle est la tension à ses bornes ?",
+      "explanation_fr": "La loi d’Ohm donne U = R × I = 6 × 2 = 12 V.",
+      "options_fr": [
+        "3 V",
+        "8 V",
+        "12 V",
+        "24 V"
+      ]
+    },
+    {
+      "id": 40002,
+      "subject": "Physics",
+      "grade": "12th grade",
+      "difficulty": 2,
+      "prompt": "A 2 kg object accelerates at 3 m/s². What is the net force?",
+      "options": [
+        "1.5 N",
+        "5 N",
+        "6 N",
+        "9 N"
+      ],
+      "answer": 2,
+      "explanation": "Newton’s second law: F = m × a = 2 × 3 = 6 N.",
+      "prompt_ar": "جسم كتلته 2 كجم يتسارع بمقدار 3 م/ث². ما هي القوة الصافية؟",
+      "explanation_ar": "قانون نيوتن الثاني: F = m × a = 2 × 3 = 6 N.",
+      "options_ar": [
+        "1.5 N",
+        "5 N",
+        "6 N",
+        "9 N"
+      ],
+      "prompt_fr": "Un objet de 2 kg accélère à 3 m/s². Quelle est la force nette ?",
+      "explanation_fr": "Deuxième loi de Newton : F = m × a = 2 × 3 = 6 N.",
+      "options_fr": [
+        "1,5 N",
+        "5 N",
+        "6 N",
+        "9 N"
+      ]
+    },
+    {
+      "id": 40003,
+      "subject": "Physics",
+      "grade": "12th grade",
+      "difficulty": 2,
+      "prompt": "A wave has frequency 50 Hz and wavelength 0.4 m. What is its speed?",
+      "options": [
+        "20 m/s",
+        "50.4 m/s",
+        "125 m/s",
+        "200 m/s"
+      ],
+      "answer": 0,
+      "explanation": "Wave speed v = fλ = 50 × 0.4 = 20 m/s.",
+      "prompt_ar": "موجة ترددها 50 هرتز، وطولها الموجي 0.4 متر. ما هي سرعته؟",
+      "explanation_ar": "سرعة الموجة v = flect = 50 × 0.4 = 20 م/ث.",
+      "options_ar": [
+        "20 م / ث",
+        "50.4 م / ث",
+        "125 م / ث",
+        "200 م / ث"
+      ],
+      "prompt_fr": "Une onde a une fréquence de 50 Hz et une longueur d'onde de 0,4 m. Quelle est sa vitesse ?",
+      "explanation_fr": "Vitesse des vagues v = fλ = 50 × 0,4 = 20 m/s.",
+      "options_fr": [
+        "20 m/s",
+        "50,4 m/s",
+        "125 m/s",
+        "200 m/s"
+      ]
+    },
+    {
+      "id": 40004,
+      "subject": "Physics",
+      "grade": "12th grade",
+      "difficulty": 3,
+      "prompt": "A 12 V battery is connected to a 4 Ω resistor. What current flows?",
+      "options": [
+        "0.33 A",
+        "3 A",
+        "8 A",
+        "48 A"
+      ],
+      "answer": 1,
+      "explanation": "I = U/R = 12/4 = 3 A.",
+      "prompt_ar": "بطارية جهدها 12 V موصولة بمقاومة قيمتها 4 Ω. ما التدفقات الحالية؟",
+      "explanation_ar": "I = U/R = 12/4 = 3 A.",
+      "options_ar": [
+        "0.33 A",
+        "3 A",
+        "8 A",
+        "48 A"
+      ],
+      "prompt_fr": "Une batterie de 12 V est connectée à une résistance de 4 Ω. Quel courant circule ?",
+      "explanation_fr": "I = U/R = 12/4 = 3 A.",
+      "options_fr": [
+        "0,33 A",
+        "3 A",
+        "8 A",
+        "48 A"
+      ]
+    },
+    {
+      "id": 40005,
+      "subject": "Physics",
+      "grade": "12th grade",
+      "difficulty": 3,
+      "prompt": "A 0.5 kg ball moves at 8 m/s. What is its kinetic energy?",
+      "options": [
+        "4 J",
+        "8 J",
+        "16 J",
+        "32 J"
+      ],
+      "answer": 2,
+      "explanation": "Ec = ½mv² = ½ × 0.5 × 64 = 16 J.",
+      "prompt_ar": "تتحرك كرة كتلتها 0.5 كجم بسرعة 8 م/ث. ما هي الطاقة الحركية لها؟",
+      "explanation_ar": "Ec = ½mv² = ½ × 0.5 × 64 = 16 J.",
+      "options_ar": [
+        "4 J",
+        "8 J",
+        "16 J",
+        "32 J"
+      ],
+      "prompt_fr": "Une balle de 0,5 kg se déplace à 8 m/s. Quelle est son énergie cinétique ?",
+      "explanation_fr": "Ec = ½mv² = ½ × 0,5 × 64 = 16 J.",
+      "options_fr": [
+        "4 J",
+        "8 J",
+        "16 J",
+        "32 J"
+      ]
+    },
+    {
+      "id": 40006,
+      "subject": "Physics",
+      "grade": "12th grade",
+      "difficulty": 4,
+      "prompt": "A radioactive sample falls to one quarter of its initial amount in 6 hours. What is its half-life?",
+      "options": [
+        "1.5 h",
+        "3 h",
+        "6 h",
+        "12 h"
+      ],
+      "answer": 1,
+      "explanation": "Two half-lives reduce the sample to one quarter, so each half-life is 6/2 = 3 hours.",
+      "prompt_ar": "تنخفض العينة المشعة إلى ربع كميتها الأولية خلال 6 ساعات. ما هو نصف عمره؟",
+      "explanation_ar": "عمر النصف مرتين يقلل العينة إلى الربع، لذلك يكون كل نصف عمر 6/2 = 3 ساعات.",
+      "options_ar": [
+        "1.5 ساعة",
+        "3 ساعات",
+        "6 ساعات",
+        "12 ساعة"
+      ],
+      "prompt_fr": "Un échantillon radioactif tombe au quart de sa quantité initiale en 6 heures. Quelle est sa demi-vie ?",
+      "explanation_fr": "Deux demi-vies réduisent l'échantillon à un quart, donc chaque demi-vie est de 6/2 = 3 heures.",
+      "options_fr": [
+        "1,5 h",
+        "3 h",
+        "6 h",
+        "12 h"
+      ]
+    },
+    {
+      "id": 40007,
+      "subject": "Physics",
+      "grade": "12th grade",
+      "difficulty": 4,
+      "prompt": "A 3 μF capacitor is charged to 10 V. What charge does it store?",
+      "options": [
+        "0.3 μC",
+        "3 μC",
+        "13 μC",
+        "30 μC"
+      ],
+      "answer": 3,
+      "explanation": "Q = C × U = 3 μF × 10 V = 30 μC.",
+      "prompt_ar": "مكثف سعة 3 μF مشحون بجهد 10 V. ما الشحنة التي يخزنها؟",
+      "explanation_ar": "Q = C × U = 3 μF × 10 V = 30 μC.",
+      "options_ar": [
+        "0.3 ميكروليتر",
+        "3 ميكروليتر",
+        "13 ميكروليتر",
+        "30 ميكروليتر مئوية"
+      ],
+      "prompt_fr": "Un condensateur de 3 μF est chargé à 10 V. Quelle charge stocke-t-il ?",
+      "explanation_fr": "Q = C × U = 3 μF × 10 V = 30 μC.",
+      "options_fr": [
+        "0,3 μC",
+        "3 μC",
+        "13 μC",
+        "30 μC"
+      ]
+    },
+    {
+      "id": 40008,
+      "subject": "Physics",
+      "grade": "12th grade",
+      "difficulty": 5,
+      "prompt": "An object is 30 cm from a converging lens with focal length 10 cm. Where is its real image?",
+      "options": [
+        "7.5 cm",
+        "10 cm",
+        "15 cm",
+        "30 cm"
+      ],
+      "answer": 2,
+      "explanation": "1/f = 1/do + 1/di, so 1/di = 1/10 − 1/30 = 1/15; the image is 15 cm away.",
+      "prompt_ar": "يقع جسم على بعد 30 cm من عدسة مجمعة البعد البؤري لها 10 cm. أين صورتها الحقيقية؟",
+      "explanation_ar": "1/f = 1/do + 1/di، لذا 1/di = 1/10 − 1/30 = 1/15; الصورة على بعد 15 سم.",
+      "options_ar": [
+        "7.5 سم",
+        "10 سم",
+        "15 سم",
+        "30 سم"
+      ],
+      "prompt_fr": "Un objet est à 30 cm d’une lentille convergente de focale 10 cm. Où est sa véritable image ?",
+      "explanation_fr": "1/f = 1/do + 1/di, donc 1/di = 1/10 − 1/30 = 1/15 ; l'image est à 15 cm.",
+      "options_fr": [
+        "7,5 cm",
+        "10 cm",
+        "15 cm",
+        "30 cm"
+      ]
+    },
+    {
+      "id": 40009,
+      "subject": "Physics",
+      "grade": "12th grade",
+      "difficulty": 3,
+      "prompt": "A 60 W lamp runs for 2 hours. How much energy does it use?",
+      "options": [
+        "30 Wh",
+        "62 Wh",
+        "120 Wh",
+        "240 Wh"
+      ],
+      "answer": 2,
+      "explanation": "Energy = power × time = 60 W × 2 h = 120 Wh.",
+      "prompt_ar": "مصباح 60 واط يعمل لمدة ساعتين. ما مقدار الطاقة التي يستخدمها؟",
+      "explanation_ar": "الطاقة = الطاقة × الوقت = 60 وات × 2 ساعة = 120 وات ساعة.",
+      "options_ar": [
+        "30 واط ساعي",
+        "62 واط ساعي",
+        "120 واط ساعي",
+        "240 واط ساعي"
+      ],
+      "prompt_fr": "Une lampe de 60 W fonctionne pendant 2 heures. Combien d’énergie consomme-t-il ?",
+      "explanation_fr": "Énergie = puissance × temps = 60 W × 2 h = 120 Wh.",
+      "options_fr": [
+        "30 Wh",
+        "62 Wh",
+        "120 Wh",
+        "240 Wh"
+      ]
+    },
+    {
+      "id": 40010,
+      "subject": "Physics",
+      "grade": "12th grade",
+      "difficulty": 5,
+      "prompt": "A 2 kg object is lifted 5 m. Use g = 10 m/s². What is the gain in gravitational potential energy?",
+      "options": [
+        "10 J",
+        "25 J",
+        "50 J",
+        "100 J"
+      ],
+      "answer": 3,
+      "explanation": "ΔEp = mgh = 2 × 10 × 5 = 100 J.",
+      "prompt_ar": "تم رفع جسم كتلته 2 كجم مسافة 5 أمتار. استخدم g = 10 م/ث². ما هو المكسب في طاقة الجاذبية الكامنة؟",
+      "explanation_ar": "ΔEp = mgh = 2 × 10 × 5 = 100 J.",
+      "options_ar": [
+        "10 J",
+        "25 J",
+        "50 J",
+        "100 J"
+      ],
+      "prompt_fr": "Un objet de 2 kg est soulevé de 5 m. Utilisez g = 10 m/s². Quel est le gain en énergie potentielle gravitationnelle ?",
+      "explanation_fr": "ΔEp = mgh = 2 × 10 × 5 = 100 J.",
+      "options_fr": [
+        "10 J",
+        "25 J",
+        "50 J",
+        "100 J"
+      ]
+    },
+    {
+      "id": 40011,
+      "subject": "Physics",
+      "grade": "12th grade",
+      "difficulty": 1,
+      "prompt": "What is the SI unit of electric current?",
+      "options": [
+        "Volt",
+        "Ampere",
+        "Ohm",
+        "Watt"
+      ],
+      "answer": 1,
+      "explanation": "Electric current is measured in amperes (A).",
+      "prompt_ar": "ما هي وحدة SI للتيار الكهربائي؟",
+      "explanation_ar": "يتم قياس التيار الكهربائي بالأمبير (A).",
+      "options_ar": [
+        "فولت",
+        "أمبير",
+        "أوم",
+        "واط"
+      ],
+      "prompt_fr": "Quelle est l’unité SI du courant électrique ?",
+      "explanation_fr": "Le courant électrique est mesuré en ampères (A).",
+      "options_fr": [
+        "Volts",
+        "Ampère",
+        "Ohms",
+        "Watts"
+      ]
+    },
+    {
+      "id": 40012,
+      "subject": "Physics",
+      "grade": "12th grade",
+      "difficulty": 2,
+      "prompt": "A 10 N force moves an object 3 m in the force direction. What work is done?",
+      "options": [
+        "3 J",
+        "13 J",
+        "30 J",
+        "300 J"
+      ],
+      "answer": 2,
+      "explanation": "For a parallel force, work W = F × d = 10 × 3 = 30 J.",
+      "prompt_ar": "قوة مقدارها 10 N تحرك جسمًا مسافة 3 m في اتجاه القوة. ما العمل الذي يتم؟",
+      "explanation_ar": "بالنسبة لقوة متوازية، العمل W = F × d = 10 × 3 = 30 J.",
+      "options_ar": [
+        "3 J",
+        "13 J",
+        "30 J",
+        "300 J"
+      ],
+      "prompt_fr": "Une force de 10 N déplace un objet de 3 m dans la direction de la force. Quel travail est effectué ?",
+      "explanation_fr": "Pour une force parallèle, travaillez W = F × d = 10 × 3 = 30 J.",
+      "options_fr": [
+        "3 J",
+        "13 J",
+        "30 J",
+        "300 J"
+      ]
+    },
+    {
+      "id": 40013,
+      "subject": "Physics",
+      "grade": "12th grade",
+      "difficulty": 2,
+      "prompt": "A car travels 120 km in 2 hours. What is its average speed?",
+      "options": [
+        "40 km/h",
+        "60 km/h",
+        "120 km/h",
+        "240 km/h"
+      ],
+      "answer": 1,
+      "explanation": "Average speed is distance divided by time: 120/2 = 60 km/h.",
+      "prompt_ar": "قطعت سيارة مسافة 120 كيلومترًا في ساعتين. ما هي سرعته المتوسطة؟",
+      "explanation_ar": "متوسط ​​السرعة هو المسافة مقسومة على الوقت: 120/2 = 60 كم/ساعة.",
+      "options_ar": [
+        "40 كم / ساعة",
+        "60 كم / ساعة",
+        "120 كم / ساعة",
+        "240 كم / ساعة"
+      ],
+      "prompt_fr": "Une voiture parcourt 120 km en 2 heures. Quelle est sa vitesse moyenne ?",
+      "explanation_fr": "La vitesse moyenne est la distance divisée par le temps : 120/2 = 60 km/h.",
+      "options_fr": [
+        "40 km/h",
+        "60 km/h",
+        "120 km/h",
+        "240 km/h"
+      ]
+    },
+    {
+      "id": 40014,
+      "subject": "Physics",
+      "grade": "12th grade",
+      "difficulty": 3,
+      "prompt": "Two 6 Ω resistors are connected in series. What is their total resistance?",
+      "options": [
+        "3 Ω",
+        "6 Ω",
+        "12 Ω",
+        "36 Ω"
+      ],
+      "answer": 2,
+      "explanation": "In series, resistances add: 6 + 6 = 12 Ω.",
+      "prompt_ar": "تم توصيل مقاومتين بقيمة 6 Ω على التوالي. ما هي مقاومتهم الإجمالية؟",
+      "explanation_ar": "على التوالي، تضيف المقاومات: 6 + 6 = 12 Ω.",
+      "options_ar": [
+        "3 أوم",
+        "6 أوم",
+        "12 أوم",
+        "36 أوم"
+      ],
+      "prompt_fr": "Deux résistances de 6 Ω sont connectées en série. Quelle est leur résistance totale ?",
+      "explanation_fr": "En série, les résistances s'additionnent : 6 + 6 = 12 Ω.",
+      "options_fr": [
+        "3 Ω",
+        "6 Ω",
+        "12 Ω",
+        "36 Ω"
+      ]
+    },
+    {
+      "id": 50001,
+      "subject": "SVT",
+      "grade": "12th grade",
+      "difficulty": 1,
+      "prompt": "Which molecule carries hereditary information in most living organisms?",
+      "options": [
+        "ATP",
+        "DNA",
+        "Glucose",
+        "Hemoglobin"
+      ],
+      "answer": 1,
+      "explanation": "DNA stores genetic information in the sequence of its bases.",
+      "prompt_ar": "ما الجزيء الذي يحمل المعلومات الوراثية في معظم الكائنات الحية؟ يقوم",
+      "explanation_ar": "DNA بتخزين المعلومات الوراثية في تسلسل قواعده.",
+      "options_ar": [
+        "ATP",
+        "DNA",
+        "الجلوكوز",
+        "الهيموجلوبين"
+      ],
+      "prompt_fr": "Quelle molécule est porteuse d’informations héréditaires chez la plupart des organismes vivants ? L'ADN",
+      "explanation_fr": "stocke les informations génétiques dans la séquence de ses bases.",
+      "options_fr": [
+        "ATP",
+        "ADN",
+        "Glucose",
+        "Hémoglobine"
+      ]
+    },
+    {
+      "id": 50002,
+      "subject": "SVT",
+      "grade": "12th grade",
+      "difficulty": 2,
+      "prompt": "Which blood vessel carries blood away from the heart?",
+      "options": [
+        "Artery",
+        "Vein",
+        "Capillary",
+        "Lymph vessel"
+      ],
+      "answer": 0,
+      "explanation": "Arteries carry blood away from the heart; veins return it.",
+      "prompt_ar": "ما الأوعية الدموية التي تحمل الدم بعيدا عن القلب؟",
+      "explanation_ar": "تحمل الشرايين الدم بعيدًا عن القلب؛ عروق تعيده.",
+      "options_ar": [
+        "الشريان",
+        "الوريد",
+        "شعري",
+        "الأوعية الليمفاوية"
+      ],
+      "prompt_fr": "Quel vaisseau sanguin transporte le sang du cœur ?",
+      "explanation_fr": "Les artères transportent le sang hors du cœur ; les veines le renvoient.",
+      "options_fr": [
+        "Artère",
+        "Veine",
+        "Capillaire",
+        "Vaisseau lymphatique"
+      ]
+    },
+    {
+      "id": 50003,
+      "subject": "SVT",
+      "grade": "12th grade",
+      "difficulty": 2,
+      "prompt": "What is the main role of ribosomes?",
+      "options": [
+        "Store genetic information",
+        "Make proteins",
+        "Produce bile",
+        "Break down oxygen"
+      ],
+      "answer": 1,
+      "explanation": "Ribosomes translate messenger RNA to assemble proteins.",
+      "prompt_ar": "ما هو الدور الرئيسي للريبوسومات؟ تقوم الريبوسومات",
+      "explanation_ar": "بترجمة الحمض النووي الريبي المرسال لتجميع البروتينات.",
+      "options_ar": [
+        "تخزين المعلومات الوراثية",
+        "صنع البروتينات",
+        "إنتاج الصفراء",
+        "تكسير الأكسجين"
+      ],
+      "prompt_fr": "Quel est le rôle principal des ribosomes ?",
+      "explanation_fr": "Les ribosomes traduisent l'ARN messager pour assembler les protéines.",
+      "options_fr": [
+        "Stocker les informations génétiques",
+        "Fabriquer des protéines",
+        "Produire de la bile",
+        "Dégrader l'oxygène"
+      ]
+    },
+    {
+      "id": 50004,
+      "subject": "SVT",
+      "grade": "12th grade",
+      "difficulty": 3,
+      "prompt": "In a simple food chain, what is the main source of energy for producers?",
+      "options": [
+        "Sunlight",
+        "Soil minerals",
+        "Decomposers",
+        "Carnivores"
+      ],
+      "answer": 0,
+      "explanation": "Plants and other producers capture light energy during photosynthesis.",
+      "prompt_ar": "في سلسلة غذائية بسيطة، ما هو مصدر الطاقة الرئيسي للمنتجين؟",
+      "explanation_ar": "تلتقط النباتات والمنتجون الآخرون الطاقة الضوئية أثناء عملية التمثيل الضوئي.",
+      "options_ar": [
+        "ضوء الشمس",
+        "معادن التربة",
+        "المحللات",
+        "الحيوانات آكلة اللحوم"
+      ],
+      "prompt_fr": "Dans une chaîne alimentaire simple, quelle est la principale source d’énergie pour les producteurs ?",
+      "explanation_fr": "Les plantes et autres producteurs captent l'énergie lumineuse pendant la photosynthèse.",
+      "options_fr": [
+        "Lumière du soleil",
+        "Minéraux du sol",
+        "Décomposeurs",
+        "Carnivores"
+      ]
+    },
+    {
+      "id": 50005,
+      "subject": "SVT",
+      "grade": "12th grade",
+      "difficulty": 3,
+      "prompt": "Which hormone lowers blood glucose by helping cells take it up?",
+      "options": [
+        "Insulin",
+        "Adrenaline",
+        "Thyroxine",
+        "Glucagon"
+      ],
+      "answer": 0,
+      "explanation": "Insulin promotes glucose uptake and storage, lowering blood glucose.",
+      "prompt_ar": "ما هو الهرمون الذي يخفض نسبة الجلوكوز في الدم عن طريق مساعدة الخلايا على امتصاصه؟ يعزز الأنسولين",
+      "explanation_ar": "امتصاص الجلوكوز وتخزينه، مما يخفض نسبة الجلوكوز في الدم.",
+      "options_ar": [
+        "الأنسولين",
+        "الأدرينالين",
+        "هرمون الغدة الدرقية",
+        "الجلوكاجون"
+      ],
+      "prompt_fr": "Quelle hormone abaisse la glycémie en aidant les cellules à l’absorber ? L'insuline",
+      "explanation_fr": "favorise l'absorption et le stockage du glucose, abaissant ainsi la glycémie.",
+      "options_fr": [
+        "Insuline",
+        "Adrénaline",
+        "Thyroxine",
+        "Glucagon"
+      ]
+    },
+    {
+      "id": 50006,
+      "subject": "SVT",
+      "grade": "12th grade",
+      "difficulty": 4,
+      "prompt": "A DNA molecule has 20% adenine. Approximately what percentage is guanine?",
+      "options": [
+        "20%",
+        "30%",
+        "40%",
+        "60%"
+      ],
+      "answer": 1,
+      "explanation": "A pairs with T, so T is 20%; the remaining 60% is split equally between G and C.",
+      "prompt_ar": "يحتوي جزيء الحمض النووي على 20% من الأدينين. ما هي النسبة المئوية تقريبا للجوانين؟",
+      "explanation_ar": "A يقترن بـ T، لذا فإن T يساوي 20%؛ يتم تقسيم الـ 60% المتبقية بالتساوي بين G وC.",
+      "options_ar": [
+        "20%",
+        "30%",
+        "40%",
+        "60%"
+      ],
+      "prompt_fr": "Une molécule d'ADN contient 20 % d'adénine. Quel est le pourcentage approximatif de guanine ?",
+      "explanation_fr": "A s'associe à T, donc T vaut 20 % ; les 60 % restants sont répartis à parts égales entre G et C.",
+      "options_fr": [
+        "20 %",
+        "30 %",
+        "40 %",
+        "60 %"
+      ]
+    },
+    {
+      "id": 50007,
+      "subject": "SVT",
+      "grade": "12th grade",
+      "difficulty": 4,
+      "prompt": "Which cells directly produce antibodies after activation?",
+      "options": [
+        "Plasma cells",
+        "Red blood cells",
+        "Neurons",
+        "Platelets"
+      ],
+      "answer": 0,
+      "explanation": "Activated B lymphocytes differentiate into plasma cells that secrete antibodies.",
+      "prompt_ar": "ما هي الخلايا التي تنتج الأجسام المضادة مباشرة بعد التنشيط؟ تتمايز الخلايا الليمفاوية البائية المنشطة",
+      "explanation_ar": "إلى خلايا بلازما تفرز الأجسام المضادة.",
+      "options_ar": [
+        "خلايا البلازما",
+        "خلايا الدم الحمراء",
+        "الخلايا العصبية",
+        "الصفائح الدموية"
+      ],
+      "prompt_fr": "Quelles cellules produisent directement des anticorps après activation ?",
+      "explanation_fr": "Les lymphocytes B activés se différencient en plasmocytes qui sécrètent des anticorps.",
+      "options_fr": [
+        "Cellules plasmatiques",
+        "Globules rouges",
+        "Neurones",
+        "Plaquettes"
+      ]
+    },
+    {
+      "id": 50008,
+      "subject": "SVT",
+      "grade": "12th grade",
+      "difficulty": 5,
+      "prompt": "A population has allele frequencies p = 0.7 and q = 0.3. Under Hardy–Weinberg equilibrium, what is the expected heterozygote frequency?",
+      "options": [
+        "0.09",
+        "0.21",
+        "0.42",
+        "0.49"
+      ],
+      "answer": 2,
+      "explanation": "Heterozygotes occur at 2pq = 2 × 0.7 × 0.3 = 0.42.",
+      "prompt_ar": "السكان لديهم ترددات أليلية p = 0.7 و q = 0.3. في ظل توازن هاردي-واينبرج، ما هو التردد المتوقع للزيجوت المتغاير؟ تحدث الزيجوت المتغايرة",
+      "explanation_ar": "عند 2pq = 2 × 0.7 × 0.3 = 0.42.",
+      "options_ar": [
+        "0.09",
+        "0.21",
+        "0.42",
+        "0.49"
+      ],
+      "prompt_fr": "Une population a des fréquences alléliques p = 0,7 et q = 0,3. Sous l’équilibre de Hardy – Weinberg, quelle est la fréquence attendue des hétérozygotes ? Les hétérozygotes",
+      "explanation_fr": "se produisent à 2pq = 2 × 0,7 × 0,3 = 0,42.",
+      "options_fr": [
+        "0,09",
+        "0,21",
+        "0,42",
+        "0,49"
+      ]
+    },
+    {
+      "id": 50009,
+      "subject": "SVT",
+      "grade": "12th grade",
+      "difficulty": 3,
+      "prompt": "During which stage of meiosis do homologous chromosomes separate?",
+      "options": [
+        "Anaphase I",
+        "Metaphase II",
+        "Prophase II",
+        "Telophase II"
+      ],
+      "answer": 0,
+      "explanation": "Homologous chromosome pairs separate during anaphase I.",
+      "prompt_ar": "في أي مرحلة من الانقسام الاختزالي تنفصل الكروموسومات المتماثلة؟",
+      "explanation_ar": "تنفصل أزواج الكروموسومات المتماثلة أثناء الطور الانفصالي الأول.",
+      "options_ar": [
+        "الطور الانفصالي الأول",
+        "الطورية الثانية",
+        "المرحلة الثانية",
+        "الطور النهائي الثاني"
+      ],
+      "prompt_fr": "À quelle étape de la méiose les chromosomes homologues se séparent-ils ?",
+      "explanation_fr": "Les paires de chromosomes homologues se séparent pendant l'anaphase I.",
+      "options_fr": [
+        "Anaphase I",
+        "Métaphase II",
+        "Prophase II",
+        "Télophase II"
+      ]
+    },
+    {
+      "id": 50010,
+      "subject": "SVT",
+      "grade": "12th grade",
+      "difficulty": 5,
+      "prompt": "A mutation changes one amino acid in a protein. Which DNA change most likely caused it?",
+      "options": [
+        "A base substitution in a codon",
+        "An extra chromosome in every cell",
+        "Loss of the cell membrane",
+        "A change in blood pressure"
+      ],
+      "answer": 0,
+      "explanation": "A base substitution can alter an mRNA codon and change the amino acid added to the protein.",
+      "prompt_ar": "تؤدي الطفرة إلى تغيير حمض أميني واحد في البروتين. ما هو تغيير الحمض النووي الذي تسبب على الأرجح في ذلك؟",
+      "explanation_ar": "يمكن لاستبدال القاعدة أن يغير كودون mRNA ويغير الحمض الأميني المضاف إلى البروتين.",
+      "options_ar": [
+        "استبدال أساسي في الكودون",
+        "كروموسوم إضافي في كل خلية",
+        "فقدان غشاء الخلية",
+        "تغير في ضغط الدم"
+      ],
+      "prompt_fr": "Une mutation modifie un acide aminé dans une protéine. Quel changement dans l’ADN en est probablement la cause ?",
+      "explanation_fr": "Une substitution de base peut modifier un codon d'ARNm et changer l'acide aminé ajouté à la protéine.",
+      "options_fr": [
+        "Une substitution de base dans un codon",
+        "Un chromosome supplémentaire dans chaque cellule",
+        "Perte de la membrane cellulaire",
+        "Un changement de la pression artérielle"
+      ]
+    },
+    {
+      "id": 50011,
+      "subject": "SVT",
+      "grade": "12th grade",
+      "difficulty": 1,
+      "prompt": "Which organ pumps blood around the human body?",
+      "options": [
+        "Lung",
+        "Heart",
+        "Kidney",
+        "Liver"
+      ],
+      "answer": 1,
+      "explanation": "The heart contracts to circulate blood through the body.",
+      "prompt_ar": "ما هو العضو الذي يضخ الدم في جميع أنحاء جسم الإنسان؟",
+      "explanation_ar": "ينقبض القلب لتوزيع الدم عبر الجسم.",
+      "options_ar": [
+        "الرئة",
+        "القلب",
+        "الكلى",
+        "الكبد"
+      ],
+      "prompt_fr": "Quel organe pompe le sang dans le corps humain ?",
+      "explanation_fr": "Le cœur se contracte pour faire circuler le sang dans tout le corps.",
+      "options_fr": [
+        "Poumon",
+        "Cœur",
+        "Rein",
+        "Foie"
+      ]
+    },
+    {
+      "id": 50012,
+      "subject": "SVT",
+      "grade": "12th grade",
+      "difficulty": 2,
+      "prompt": "Which cell structure contains most of a cell’s DNA?",
+      "options": [
+        "Nucleus",
+        "Cell wall",
+        "Ribosome",
+        "Vacuole"
+      ],
+      "answer": 0,
+      "explanation": "In eukaryotic cells, most DNA is stored in the nucleus.",
+      "prompt_ar": "ما هي بنية الخلية التي تحتوي على معظم الحمض النووي للخلية؟",
+      "explanation_ar": "في الخلايا حقيقية النواة، يتم تخزين معظم الحمض النووي في النواة.",
+      "options_ar": [
+        "نواة",
+        "جدار الخلية",
+        "الريبوسوم",
+        "فجوة"
+      ],
+      "prompt_fr": "Quelle structure cellulaire contient la majeure partie de l’ADN d’une cellule ?",
+      "explanation_fr": "Dans les cellules eucaryotes, la majeure partie de l’ADN est stockée dans le noyau.",
+      "options_fr": [
+        "Noyau",
+        "Paroi cellulaire",
+        "Ribosome",
+        "Vacuole"
+      ]
+    },
+    {
+      "id": 50013,
+      "subject": "SVT",
+      "grade": "12th grade",
+      "difficulty": 2,
+      "prompt": "What gas do plants take in for photosynthesis?",
+      "options": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Nitrogen",
+        "Hydrogen"
+      ],
+      "answer": 1,
+      "explanation": "Plants use carbon dioxide and water to make sugars during photosynthesis.",
+      "prompt_ar": "ما الغاز الذي تأخذه النباتات لعملية التمثيل الضوئي؟",
+      "explanation_ar": "تستخدم النباتات ثاني أكسيد الكربون والماء لصنع السكريات أثناء عملية التمثيل الضوئي.",
+      "options_ar": [
+        "الأكسجين",
+        "ثاني أكسيد الكربون",
+        "النيتروجين",
+        "الهيدروجين"
+      ],
+      "prompt_fr": "Quels gaz les plantes absorbent-elles pour la photosynthèse ?",
+      "explanation_fr": "Les plantes utilisent du dioxyde de carbone et de l'eau pour fabriquer des sucres pendant la photosynthèse.",
+      "options_fr": [
+        "Oxygène",
+        "Dioxyde de carbone",
+        "Azote",
+        "Hydrogène"
+      ]
+    },
+    {
+      "id": 50014,
+      "subject": "SVT",
+      "grade": "12th grade",
+      "difficulty": 3,
+      "prompt": "Which part of a neuron usually receives signals from other cells?",
+      "options": [
+        "Dendrites",
+        "Axon terminal",
+        "Myelin sheath",
+        "Nucleus only"
+      ],
+      "answer": 0,
+      "explanation": "Dendrites receive many incoming signals and carry them toward the cell body.",
+      "prompt_ar": "أي جزء من الخلية العصبية يتلقى عادة إشارات من خلايا أخرى؟ تتلقى التشعبات",
+      "explanation_ar": "العديد من الإشارات الواردة وتحملها نحو جسم الخلية.",
+      "options_ar": [
+        "التشعبات",
+        "محطة المحور العصبي",
+        "غمد المايلين",
+        "النواة فقط"
+      ],
+      "prompt_fr": "Quelle partie d’un neurone reçoit habituellement des signaux provenant d’autres cellules ?",
+      "explanation_fr": "Les dendrites reçoivent de nombreux signaux entrants et les transportent vers le corps cellulaire.",
+      "options_fr": [
+        "Dendrites",
+        "Terminal axonal",
+        "Gaine de myéline",
+        "Noyau uniquement"
+      ]
+    },
+    {
+      "id": 50015,
+      "subject": "SVT",
+      "grade": "12th grade",
+      "difficulty": 3,
+      "prompt": "Which process produces two genetically similar body cells?",
+      "options": [
+        "Meiosis",
+        "Mitosis",
+        "Fertilisation",
+        "Mutation"
+      ],
+      "answer": 1,
+      "explanation": "Mitosis produces two daughter cells with the same chromosome number and similar genetic information.",
+      "prompt_ar": "ما هي العملية التي تنتج خليتين جسديتين متشابهتين وراثيا؟",
+      "explanation_ar": "ينتج الانقسام الخيطي خليتين ابنتيتين لهما نفس عدد الكروموسومات ومعلومات وراثية مماثلة.",
+      "options_ar": [
+        "الانقسام الاختزالي",
+        "الانقسام الفتيلي",
+        "التسميد",
+        "طفرة"
+      ],
+      "prompt_fr": "Quel processus produit deux cellules corporelles génétiquement similaires ?",
+      "explanation_fr": "La mitose produit deux cellules filles avec le même numéro de chromosome et des informations génétiques similaires.",
+      "options_fr": [
+        "Méiose",
+        "Mitose",
+        "Fécondation",
+        "Mutation"
+      ]
+    }
+  ]
+}
