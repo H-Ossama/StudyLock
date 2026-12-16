@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.DeutschLock" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.StudyLock" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">#F3EEE3</item>
         <item name="android:statusBarColor">#F3EEE3</item>
         <item name="android:navigationBarColor">#F3EEE3</item>

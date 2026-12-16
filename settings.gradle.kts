@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "DeutschLock"
+rootProject.name = "StudyLock"
 include(":app")

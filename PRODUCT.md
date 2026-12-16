@@ -8,15 +8,15 @@ android
 
 ## Users
 
-People who want a healthier balance with selected apps and an easy way to practice German during intentional breaks. The current project was built for personal use on a Samsung S24 Ultra; broader audience assumptions remain open.
+People who want a healthier balance with selected apps and a way to practice chosen school subjects during intentional breaks. The current project was built for personal use on a Samsung S24 Ultra; broader audience assumptions remain open.
 
 ## Product Purpose
 
-DeutschLock helps people set daily limits on selected apps, then offers a short German quiz as a way to earn a temporary unlock. It also supports sleep hours, usage history, and a home-screen widget. The user chose balanced digital wellbeing as the product's primary direction.
+StudyLock helps people set daily limits on selected apps, then offers a short subject quiz as a way to earn a temporary unlock. It also supports sleep hours, usage history, and home-screen widgets. The user chose balanced digital wellbeing as the product's primary direction.
 
 ## Positioning
 
-The app pairs user-controlled app limits with short German practice as an optional path to extra time. Users can always turn blocking off.
+The app pairs user-controlled app limits with short practice in user-selected subjects as an optional path to extra time. Users can always turn blocking off.
 
 ## Operating Context
 
@@ -25,14 +25,14 @@ Android phones. Users select apps, set per-app daily limits and optional advance
 ## Capabilities and Constraints
 
 - Native Kotlin and Jetpack Compose Android application; minimum Android 10.
-- App selection, per-app limits and optional local warnings before a limit, usage tracking, accessibility-based blocking, German quizzes at A1/A2/mixed levels, temporary quiz unlocks, cooldowns and override, two daily five-minute Quick peeks with a two-hour cooldown, weekly stats, sleep mode, and a usage widget.
+- App selection, per-app limits and optional local warnings before a limit, usage tracking, accessibility-based blocking, selectable subject quizzes, temporary quiz unlocks, cooldowns and override, two daily five-minute Quick peeks with a two-hour cooldown, weekly stats, sleep mode, and usage/review/progress widgets.
 - No account, ads, or network-dependent product flow.
 - B1 quizzes and long-term spaced repetition scheduling are not implemented.
 - Accessibility service and usage access permissions are required for enforcement and usage measurement.
 
 ## Brand Commitments
 
-The product name is DeutschLock. Existing copy describes its tone as gentle friction, not a cage; users remain in control and can disable blocking. The user selected balanced digital wellbeing as the primary product direction.
+The product name is StudyLock. Existing copy describes its tone as gentle friction, not a cage; users remain in control and can disable blocking. The user selected balanced digital wellbeing as the primary product direction.
 
 ## Evidence on Hand
 
@@ -42,5 +42,5 @@ The repository's README and Android implementation document the current feature 
 
 - Keep users in control of their limits and blocking.
 - Make app usage and enforcement status understandable.
-- Make German practice useful and approachable.
+- Make subject practice useful and approachable.
 - Keep personal data and quiz activity on-device.
