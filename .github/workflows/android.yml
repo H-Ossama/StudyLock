@@ -32,7 +32,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: deutschlock-debug-apk
+          name: studylock-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
 
       - name: Assemble release APK
@@ -41,5 +41,5 @@ jobs:
       - name: Upload unsigned release APK
         uses: actions/upload-artifact@v4
         with:
-          name: deutschlock-release-unsigned-apk
+          name: studylock-release-unsigned-apk
           path: app/build/outputs/apk/release/app-release-unsigned.apk
