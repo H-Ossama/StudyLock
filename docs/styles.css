@@ -324,7 +324,7 @@ html[lang="ar"] body, html[lang="ar"] button, html[lang="ar"] input, html[lang="
   .inside-heading h2 { font-size: clamp(2.9rem, 10vw, 4rem); }
   .inside-heading > p { max-width: 45ch; font-size: .79rem; }
   .screen-journey { grid-template-columns: minmax(112px, .7fr) minmax(0, 1.3fr); gap: 18px; }
-  .phone-column { top: 76px; min-height: 0; }
+  .phone-column { top: max(76px, calc((100svh - 450px) / 2)); min-height: 0; }
   .phone-caption { max-width: 100%; margin-bottom: 11px; font-size: .62rem; }
   .phone-shell { width: clamp(112px, 34vw, 180px); padding: 4px; border-radius: 10px; }
   .phone-shell::before { right: -7px; width: 3px; height: 35px; box-shadow: 0 43px #777b83; }
@@ -333,8 +333,8 @@ html[lang="ar"] body, html[lang="ar"] button, html[lang="ar"] input, html[lang="
   .screen-expand { min-height: 38px; gap: 5px; padding-inline: 2px; font-size: .58rem; }
   .screen-expand svg { width: 16px; height: 16px; flex: 0 0 16px; }
   .phone-progress { margin-top: 2px; gap: 4px; font-size: .47rem; }
-  .screen-dots { flex-wrap: wrap; gap: 2px; margin-top: 8px; }
-  .screen-dot { width: 25px; height: 25px; }
+  .screen-dots { width: min(300px, 100%); flex-wrap: nowrap; justify-content: space-between; gap: 0; margin-top: 8px; }
+  .screen-dot { width: 25px; height: 25px; flex: 1 1 25px; min-width: 18px; max-width: 34px; }
   .screen-dot::after { inset: 9px; }
   .screen-dot.is-active::after { inset: 7px; box-shadow: 0 0 0 3px var(--blue-pale); }
   .screen-story { min-height: 66svh; padding: 32px 0; scroll-margin-top: 12vh; }
