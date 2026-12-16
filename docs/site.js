@@ -54,6 +54,11 @@ function updateScreenText() {
   screenName.textContent = title;
   screenImage.alt = alt;
   screenCounter.textContent = `${String(activeScreen + 1).padStart(2, '0')} / ${String(screenStories.length).padStart(2, '0')}`;
+  if (screenDialog.open) {
+    dialogImage.src = story.dataset.image;
+    dialogImage.alt = alt;
+    dialogCaption.textContent = title;
+  }
   screenDots.forEach((dot, index) => {
     const selected = index === activeScreen;
     dot.classList.toggle('is-active', selected);
@@ -135,13 +140,8 @@ document.querySelectorAll('[data-screen-select]').forEach((control) => {
 });
 
 document.querySelector('#screen-expand').addEventListener('click', () => {
-  const arabic = document.documentElement.lang === 'ar';
-  dialogImage.src = 'screenshots/home.png';
-  dialogImage.alt = arabic
-    ? 'نظرة StudyLock اليومية على استخدام التطبيقات والحدود والتدريب'
-    : 'StudyLock daily overview with app usage, limits, and study progress';
-  dialogCaption.textContent = arabic ? 'اليوم، بنظرة واحدة' : 'Today, at a glance';
   screenDialog.showModal();
+  updateScreenText();
 });
 document.querySelector('#dialog-close').addEventListener('click', () => screenDialog.close());
 screenDialog.addEventListener('click', (event) => {
