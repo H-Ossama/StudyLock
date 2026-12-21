@@ -130,6 +130,7 @@ fun AppControlSheet(
     }
     var allowance by remember(packageName) { mutableIntStateOf(initialAllowance) }
     var splitCount by remember(packageName) { mutableIntStateOf(initialSplitCount) }
+    var phaseCounterEnabled by remember(packageName) { mutableStateOf(store.phaseCounterEnabled(packageName)) }
     val recommendedSplits = SplitScheduleLogic.recommendedSplits(packageName, allowance)
     val windowAllowance = SplitPhaseManager.phaseAllowanceMinutes(allowance, splitCount, 1)
     var alertMinutes by remember(packageName) { mutableIntStateOf(store.limitAlertMinutes(packageName)) }
@@ -251,6 +252,7 @@ fun AppControlSheet(
                     val alerts = if (alertEnabled && !notificationsUnavailable) alertMinutes.coerceIn(0, BlockedAppsStore.MAX_LIMIT_ALERT_MINUTES) else 0
                     store.setDailyLimitMinutes(packageName, allowance)
                     store.setDailyLimitSplits(packageName, splitCount.coerceAtMost(allowance))
+                    store.setPhaseCounterEnabled(packageName, phaseCounterEnabled)
                     store.setLimitAlertMinutes(packageName, alerts)
                     store.blockedPackages = if (blockingEnabled) {
                         store.blockedPackages + packageName
@@ -375,6 +377,13 @@ fun AppControlSheet(
                     color = EditorSecondary,
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp),
                 )
+            EditorDivider()
+            EditorSwitchRow(
+                title = "Phase counter",
+                subtitle = if (phaseCounterEnabled) "Briefly show the phase number when it changes" else "Do not show the phase counter for this app",
+                checked = phaseCounterEnabled,
+                onCheckedChange = { phaseCounterEnabled = it },
+            )
             }
 
             EditorGroupCard {
@@ -440,7 +449,7 @@ fun AppControlSheet(
 
             if ((alertMinutes > 0 || alertSettingsRequested) && (alertPermissionDenied || notificationsUnavailable)) {
                 Text(
-                    "Allow DeutschLock notifications in Android settings to receive this warning.",
+                    "Allow StudyLock notifications in Android settings to receive this warning.",
                     style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.SansSerif),
                     color = EditorSecondary,
                     modifier = Modifier.padding(start = 8.dp, top = 8.dp),

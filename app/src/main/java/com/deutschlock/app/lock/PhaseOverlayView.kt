@@ -18,7 +18,7 @@ class PhaseOverlayView(
 ) : View(context) {
     private val density = resources.displayMetrics.density
     private val ringUnderlay = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xE6000000.toInt()
+        color = 0x99000000.toInt()
         style = Paint.Style.STROKE
         strokeWidth = 9f * density
         strokeCap = Paint.Cap.ROUND
@@ -30,11 +30,11 @@ class PhaseOverlayView(
         strokeCap = Paint.Cap.ROUND
     }
     private val numberBacking = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xE6000000.toInt()
+        color = 0x00000000
         style = Paint.Style.FILL
     }
     private val numberOutline = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xE6000000.toInt()
+        color = 0x99000000.toInt()
         textAlign = Paint.Align.CENTER
         textSize = 42f * density
         typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)

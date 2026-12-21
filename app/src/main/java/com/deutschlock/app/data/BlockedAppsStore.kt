@@ -40,6 +40,14 @@ class BlockedAppsStore(private val context: Context) {
             value.coerceIn(MIN_SPLIT_BREAK_MINUTES, MAX_SPLIT_BREAK_MINUTES),
         ).apply()
 
+    /** Show a brief phase marker when a split phase begins for this app. */
+    fun phaseCounterEnabled(packageName: String): Boolean =
+        prefs.getBoolean(KEY_PHASE_COUNTER_PREFIX + packageName, true)
+
+    fun setPhaseCounterEnabled(packageName: String, enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_PHASE_COUNTER_PREFIX + packageName, enabled).apply()
+    }
+
     /** Minutes remaining when the per-app limit warning should be sent; zero disables it. */
     fun limitAlertMinutes(packageName: String): Int =
         prefs.getInt(KEY_LIMIT_ALERT_PREFIX + packageName, DEFAULT_LIMIT_ALERT_MINUTES)
@@ -166,6 +174,7 @@ class BlockedAppsStore(private val context: Context) {
         private const val KEY_LIMIT_PREFIX = "limit_"
         private const val KEY_SPLITS_PREFIX = "limit_splits_"
         private const val KEY_SPLIT_BREAK_MINUTES = "split_break_minutes"
+        private const val KEY_PHASE_COUNTER_PREFIX = "phase_counter_"
         private const val KEY_LIMIT_ALERT_PREFIX = "limit_alert_"
         private const val KEY_LIMIT_ALERT_SENT_PREFIX = "limit_alert_sent_"
         private const val KEY_QUIZ_LEVEL = "quiz_level"

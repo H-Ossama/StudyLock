@@ -26,7 +26,7 @@ Android phones. Users select apps, set per-app daily limits and optional advance
 
 - Native Kotlin and Jetpack Compose Android application; minimum Android 10.
 - App selection, per-app limits and optional local warnings before a limit, usage tracking, accessibility-based blocking, selectable subject quizzes, temporary quiz unlocks, cooldowns and override, two daily five-minute Quick peeks with a two-hour cooldown, weekly stats, sleep mode, and usage/review/progress widgets.
-- No account, ads, or network-dependent product flow.
+- No account or ads. The app checks public GitHub Releases for updates; personal usage and quiz data remain on-device.
 - B1 quizzes and long-term spaced repetition scheduling are not implemented.
 - Accessibility service and usage access permissions are required for enforcement and usage measurement.
 

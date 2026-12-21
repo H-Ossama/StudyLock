@@ -42,6 +42,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import com.deutschlock.app.data.Question
 import com.deutschlock.app.data.QuestionBank
@@ -176,7 +178,7 @@ private fun QuestionCard(prompt: String) {
                 } else Modifier
             ),
     ) {
-        Text(
+        QuizContentText(
             text = prompt,
             style = MaterialTheme.typography.headlineSmall,
             color = OnSurfaceLight,
@@ -229,7 +231,7 @@ private fun ChoiceQuestion(q: Question, arabic: Boolean, onDone: (Boolean) -> Un
                         contentAlignment = Alignment.CenterStart,
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
+                            QuizContentText(
                                 text = option,
                                 style = MaterialTheme.typography.titleMedium,
                                 color = OnSurfaceLight,
@@ -269,7 +271,7 @@ private fun ChoiceQuestion(q: Question, arabic: Boolean, onDone: (Boolean) -> Un
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 14.dp),
                 colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(containerColor = bg, contentColor = OnSurfaceLight),
             ) {
-                Text(text = option, style = MaterialTheme.typography.titleMedium, color = OnSurfaceLight, modifier = Modifier.fillMaxWidth())
+                QuizContentText(text = option, style = MaterialTheme.typography.titleMedium, color = OnSurfaceLight, modifier = Modifier.fillMaxWidth())
             }
             Spacer(Modifier.height(if (LocalLiquidGlass.current) 20.dp else 12.dp))
         }
@@ -419,16 +421,16 @@ private fun AnswerFeedback(correct: Boolean, correctAnswer: String, explanation:
         )
         if (!correct) {
             Spacer(Modifier.height(6.dp))
-            Text(
+                QuizContentText(
                 text = if (arabic) "الإجابة الصحيحة: $correctAnswer" else "Correct answer: $correctAnswer",
                 style = MaterialTheme.typography.titleMedium,
                 color = OnSurfaceLight,
                 textAlign = TextAlign.Center,
             )
         }
-        if (explanation.isNotBlank()) {
+        if (!correct && explanation.isNotBlank()) {
             Spacer(Modifier.height(6.dp))
-            Text(explanation, style = MaterialTheme.typography.bodyMedium, color = OnSurfaceDim, textAlign = TextAlign.Center)
+            QuizContentText(explanation, style = MaterialTheme.typography.bodyMedium, color = OnSurfaceDim, textAlign = TextAlign.Center)
         }
     }
 }
@@ -444,7 +446,25 @@ private fun WordChip(
         selected = filled,
         onClick = onClick,
         enabled = enabled,
-        label = { Text(text, style = MaterialTheme.typography.titleMedium) },
+        label = { QuizContentText(text, style = MaterialTheme.typography.titleMedium) },
+    )
+}
+
+/** Choose paragraph direction from the text itself, independent of the app UI locale. */
+@Composable
+private fun QuizContentText(
+    text: String,
+    modifier: Modifier = Modifier,
+    color: Color = Color.Unspecified,
+    style: TextStyle = MaterialTheme.typography.bodyLarge,
+    textAlign: TextAlign? = null,
+) {
+    androidx.compose.material3.Text(
+        text = text,
+        modifier = modifier,
+        color = color,
+        style = style.copy(textDirection = TextDirection.Content),
+        textAlign = textAlign,
     )
 }
 

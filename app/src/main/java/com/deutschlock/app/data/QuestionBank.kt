@@ -24,7 +24,16 @@ data class Question(
     val answerWordsFrench: List<String> = emptyList(),
 ) {
     fun localized(language: String): Question = when (language) {
-        "ar" -> copy(prompt = promptArabic.ifBlank { prompt }, options = optionsArabic.takeIf { it.size == options.size } ?: options, explanation = explanationArabic.ifBlank { explanation }, answerWords = answerWordsArabic.takeIf { it.size == answerWords.size } ?: answerWords)
+        // Arabic can localize instructions, but a German fill-in exercise must
+        // keep the sentence and its candidate words in German. Translating both
+        // sides removes the language being practiced and makes the answer key
+        // meaningless for learners studying German through Arabic.
+        "ar" -> copy(
+            prompt = if (subject == "German" && type == TYPE_BLANK) prompt else promptArabic.ifBlank { prompt },
+            options = if (subject == "German" && type == TYPE_BLANK) options else optionsArabic.takeIf { it.size == options.size } ?: options,
+            explanation = explanationArabic.ifBlank { explanation },
+            answerWords = answerWordsArabic.takeIf { it.size == answerWords.size } ?: answerWords,
+        )
         "fr" -> copy(prompt = promptFrench.ifBlank { prompt }, options = optionsFrench.takeIf { it.size == options.size } ?: options, explanation = explanationFrench.ifBlank { explanation }, answerWords = answerWordsFrench.takeIf { it.size == answerWords.size } ?: answerWords)
         else -> this
     }
@@ -62,11 +71,12 @@ class QuestionBank(private val context: Context) {
                     answerIndex = q.optInt("answer", -1),
                     answerWords = words?.let { w -> List(w.length()) { w.getString(it) } } ?: emptyList(),
                     subject = q.optString("subject", "German"),
-                    explanation = q.optString("explanation", ""),
+                    explanation = q.optString("explanation", "").ifBlank { GermanExplanationBank.get(q.getInt("id"), "en").orEmpty() },
                     promptArabic = q.optString("prompt_ar", ""), promptFrench = q.optString("prompt_fr", ""),
                     optionsArabic = q.optJSONArray("options_ar")?.let { a -> List(a.length()) { a.getString(it) } } ?: emptyList(),
                     optionsFrench = q.optJSONArray("options_fr")?.let { a -> List(a.length()) { a.getString(it) } } ?: emptyList(),
-                    explanationArabic = q.optString("explanation_ar", ""), explanationFrench = q.optString("explanation_fr", ""),
+                    explanationArabic = q.optString("explanation_ar", "").ifBlank { GermanExplanationBank.get(q.getInt("id"), "ar").orEmpty() },
+                    explanationFrench = q.optString("explanation_fr", "").ifBlank { GermanExplanationBank.get(q.getInt("id"), "fr").orEmpty() },
                     answerWordsArabic = q.optJSONArray("words_ar")?.let { a -> List(a.length()) { a.getString(it) } } ?: emptyList(),
                     answerWordsFrench = q.optJSONArray("words_fr")?.let { a -> List(a.length()) { a.getString(it) } } ?: emptyList(),
                 ),

@@ -14,6 +14,17 @@ object UsageTracker {
 
     data class UsageWindow(val todayMinutes: Int, val intervalMinutes: Int)
 
+    private const val STATUS_PREFS = "usage_status"
+    private const val LAST_USAGE_CHECK = "last_usage_check_at"
+
+    fun markUsageChecked(context: Context, atMillis: Long = System.currentTimeMillis()) {
+        context.getSharedPreferences(STATUS_PREFS, Context.MODE_PRIVATE)
+            .edit().putLong(LAST_USAGE_CHECK, atMillis).apply()
+    }
+
+    fun lastUsageCheckMillis(context: Context): Long =
+        context.getSharedPreferences(STATUS_PREFS, Context.MODE_PRIVATE).getLong(LAST_USAGE_CHECK, 0L)
+
     fun hasUsageAccess(context: Context): Boolean {
         val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
         val mode = appOps.unsafeCheckOpNoThrow(

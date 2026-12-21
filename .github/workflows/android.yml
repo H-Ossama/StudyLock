@@ -2,7 +2,14 @@ name: Android CI
 
 on:
   push:
+    branches:
+      - '**'
+    tags:
+      - 'v*'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -34,6 +41,17 @@ jobs:
         with:
           name: studylock-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Prepare signed APK for GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: cp app/build/outputs/apk/debug/app-debug.apk StudyLock.apk
+
+      - name: Publish signed APK to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: StudyLock.apk
+          generate_release_notes: true
 
       - name: Assemble release APK
         run: ./gradlew assembleRelease

@@ -63,9 +63,9 @@ fun PermissionsSetupScreen(onContinue: () -> Unit) {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 32.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text("Allow DeutschLock to work", style = MaterialTheme.typography.headlineMedium, color = OnSurfaceLight)
+        Text("Allow StudyLock to work", style = MaterialTheme.typography.headlineMedium, color = OnSurfaceLight)
         Text(
-            "These Android permissions let DeutschLock track app time, show its lock screen, and notify you before a limit.",
+            "These Android permissions let StudyLock track app time, show its lock screen, and notify you before a limit.",
             style = MaterialTheme.typography.bodyLarge,
             color = OnSurfaceDim,
         )
@@ -78,14 +78,14 @@ fun PermissionsSetupScreen(onContinue: () -> Unit) {
         )
         PermissionCard(
             title = "App blocking",
-            detail = "Accessibility access lets DeutschLock show a lock screen when an app reaches its limit.",
+            detail = "Accessibility access lets StudyLock show a lock screen when an app reaches its limit.",
             granted = blockingGranted,
             action = "Open accessibility settings",
             onClick = { context.startActivity(AccessibilityGate.settingsIntent()) },
         )
         PermissionCard(
             title = "Notifications",
-            detail = "Allows limit reminders and alerts. You can still continue without them.",
+            detail = "Allows limit reminders and daily update alerts. You can still continue without them.",
             granted = notificationsGranted,
             action = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                 ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED

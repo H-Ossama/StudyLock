@@ -2,7 +2,7 @@
 
 **Build healthier screen-time habits and use focused practice to earn a little more time.** StudyLock is an on-device Android app for setting limits on selected apps and practicing a subject before unlocking them.
 
-> Your limits stay in your control. StudyLock works on-device and has no account, ads, or network-dependent features.
+> Your limits stay in your control. StudyLock has no account or ads. Daily release checks use GitHub; app usage and quiz data stay on-device.
 
 **[Visit the StudyLock landing page](https://h-ossama.github.io/StudyLock/)**
 
@@ -15,6 +15,7 @@
 - **Set optional guardrails.** Quiet hours pause selected apps overnight. Quick peek offers five minutes of access, up to twice per local day, with a two-hour cooldown. Per-app reminders can warn before a limit.
 - **Stay in control.** Passing a quiz grants 15 minutes. Missed questions can return in later rounds, and a clearly labeled override remains available.
 - **Check in at a glance.** Home-screen widgets show usage, review prompts, and progress.
+- **Keep StudyLock current.** The app checks GitHub Releases daily and alerts you when an update is ready. Tap the alert to download it with a German flashcard, then confirm installation in Android.
 
 ## Screenshots
 
@@ -61,7 +62,7 @@ The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Android
 
 ## Sideloading and release notes
 
-The debug APK uses the repository's stable development signing key so successive debug builds can install as updates. It is for development and testing, not a production release. A release APK is unsigned unless a production signing key is configured.
+The debug APK uses the repository's stable development signing key so successive debug builds can install as updates. Tagged `v*` releases attach this signed APK for the in-app updater. Android requires the user to approve installation, and may ask once to allow StudyLock to install updates. The unsigned release APK remains for manual production signing.
 
 The app uses Android's accessibility service for app blocking and broad package visibility to populate the app picker. Review the applicable Google Play requirements before preparing a public store release.
 

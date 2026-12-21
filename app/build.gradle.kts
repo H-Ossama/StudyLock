@@ -12,8 +12,8 @@ android {
         applicationId = "com.deutschlock.app"
         minSdk = 29
         targetSdk = 35
-        versionCode = 186
-        versionName = "1.8.6 Beta"
+        versionCode = 187
+        versionName = "1.8.7 Beta"
     }
 
     signingConfigs {
@@ -64,6 +64,7 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.9.3")
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
+    implementation("androidx.work:work-runtime-ktx:2.10.5")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
 }

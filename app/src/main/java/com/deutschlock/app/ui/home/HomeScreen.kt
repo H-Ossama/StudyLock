@@ -125,7 +125,6 @@ fun HomeScreen(
     onPickApps: () -> Unit,
     onEditApp: (String) -> Unit,
     onOpenStats: () -> Unit,
-    onTestLock: () -> Unit,
     bottomOverlayPadding: Dp = 0.dp,
     appControlsRevision: Int = 0,
 ) {
@@ -154,7 +153,7 @@ fun HomeScreen(
         value = withContext(Dispatchers.IO) {
             val pm = context.packageManager
             val unlocks = UnlockManager(context)
-            packages.map { packageName ->
+            val appRows = packages.map { packageName ->
                 val label = try {
                     pm.getApplicationLabel(pm.getApplicationInfo(packageName, 0)).toString()
                 } catch (_: PackageManager.NameNotFoundException) {
@@ -171,9 +170,12 @@ fun HomeScreen(
                     dailyMinutes = UsageTracker.dailyMinutes(context, packageName, 7),
                 )
             }.sortedBy { it.label.lowercase() }
+            if (UsageTracker.hasUsageAccess(context)) UsageTracker.markUsageChecked(context)
+            appRows
         }
     }
     val rows = rowsState.orEmpty()
+    val lastUsageCheck = remember(rowsState, refreshTick) { UsageTracker.lastUsageCheckMillis(context) }
     val totalLimit = rows.sumOf { it.dailyLimitMinutes }
     val totalUsed = rows.sumOf { it.minutesUsed }
     val totalFraction = if (totalLimit > 0) (totalUsed.toFloat() / totalLimit).coerceIn(0f, 1f) else 0f
@@ -196,7 +198,7 @@ fun HomeScreen(
                 }
                 StreakCard(streak, rows.isNotEmpty(), hasUsageAccess)
                 Spacer(Modifier.height(14.dp))
-                UsageCard(totalUsed, totalLimit, totalFraction, isOver, reachedLimit, rows.size, rowsState == null, hasAccessibility && hasUsageAccess) {
+                UsageCard(totalUsed, totalLimit, totalFraction, isOver, reachedLimit, rows.size, rowsState == null, hasUsageAccess, hasAccessibility, lastUsageCheck) {
                     if (!hasUsageAccess) context.startActivity(UsageTracker.usageAccessSettingsIntent()) else context.startActivity(AccessibilityGate.settingsIntent())
                 }
                 AnimatedVisibility(visible = !hasUsageAccess || !hasAccessibility, enter = fadeIn(tween(MOTION_MS)) + expandVertically(tween(MOTION_MS)), exit = fadeOut(tween(MOTION_MS / 2)) + shrinkVertically(tween(MOTION_MS / 2))) {
@@ -229,7 +231,6 @@ fun HomeScreen(
                     val target = remember(refreshTick, store.activeSubject) { AdaptivePracticeStore(context).target(store.activeSubject) }
                     Text("${store.activeSubject} · challenge ${target}/5", style = MaterialTheme.typography.titleSmall, color = OnSurfaceLight, modifier = Modifier.padding(top = 8.dp))
                     Text("Questions adjust gradually as you answer. Missed ideas return in later rounds.", style = MaterialTheme.typography.bodySmall, color = OnSurfaceDim, modifier = Modifier.padding(top = 4.dp))
-                    Button(onClick = onTestLock, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) { Text("Preview ${store.activeSubject} challenge") }
                 }
                 SectionHeader("Your routine", "Make room for focused time")
                 Column(Modifier.fillMaxWidth().liquidGlassMaterial(MaterialTheme.shapes.large).padding(horizontal = 16.dp, vertical = 8.dp)) {
@@ -276,14 +277,15 @@ private fun StreakCard(streak: Int, hasApps: Boolean, hasUsageAccess: Boolean) {
 }
 
 @Composable
-private fun UsageCard(used: Int, limit: Int, fraction: Float, over: Boolean, atLimit: Boolean, appCount: Int, loading: Boolean, ready: Boolean, onSetup: () -> Unit) {
+private fun UsageCard(used: Int, limit: Int, fraction: Float, over: Boolean, atLimit: Boolean, appCount: Int, loading: Boolean, hasUsageAccess: Boolean, hasAccessibility: Boolean, lastUsageCheck: Long, onSetup: () -> Unit) {
+    val checkedLabel = if (lastUsageCheck == 0L) "Not checked yet" else SimpleDateFormat("h:mm a", Locale.getDefault()).format(Date(lastUsageCheck))
     Column(Modifier.fillMaxWidth().liquidGlassMaterial(MaterialTheme.shapes.extraLarge).padding(18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(38.dp).clip(MaterialTheme.shapes.medium).background(BrandViolet.copy(alpha = .12f)), contentAlignment = Alignment.Center) {
                 Icon(Icons.Rounded.Timer, contentDescription = null, tint = BrandViolet, modifier = Modifier.size(21.dp))
             }
             Text("Screen time", style = MaterialTheme.typography.titleMedium, color = OnSurfaceLight, modifier = Modifier.weight(1f).padding(start = 10.dp))
-            Text(if (ready) "● Active" else "Setup", style = MaterialTheme.typography.labelMedium, color = if (ready) TimerGreen else TimerAmber)
+            Text(if (hasUsageAccess && hasAccessibility) "● Active" else "Setup needed", style = MaterialTheme.typography.labelMedium, color = if (hasUsageAccess && hasAccessibility) TimerGreen else TimerAmber)
         }
         Row(Modifier.padding(top = 16.dp), verticalAlignment = Alignment.Bottom) {
             Text(UsageDisplay.formatDuration(used), style = MaterialTheme.typography.displaySmall, color = when { over -> TimerRed; atLimit -> TimerAmber; else -> OnSurfaceLight }, fontWeight = FontWeight.Bold)
@@ -296,8 +298,18 @@ private fun UsageCard(used: Int, limit: Int, fraction: Float, over: Boolean, atL
         UsageMeasure(fraction, over, atLimit)
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(if (loading) "Updating activity…" else "$appCount ${if (appCount == 1) "app" else "apps"} tracked", style = MaterialTheme.typography.bodySmall, color = OnSurfaceDim, modifier = Modifier.weight(1f))
-            if (!ready) TextButton(onClick = onSetup) { Text("Set up", color = BrandViolet) }
+            if (!hasUsageAccess || !hasAccessibility) TextButton(onClick = onSetup) { Text("Set up", color = BrandViolet) }
         }
+        Spacer(Modifier.height(10.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("Usage access", style = MaterialTheme.typography.labelSmall, color = OnSurfaceDim)
+            Text(if (hasUsageAccess) "Connected" else "Off", style = MaterialTheme.typography.labelSmall, color = if (hasUsageAccess) TimerGreen else TimerAmber)
+        }
+        Row(Modifier.fillMaxWidth().padding(top = 3.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("App blocking", style = MaterialTheme.typography.labelSmall, color = OnSurfaceDim)
+            Text(if (hasAccessibility) "Connected" else "Off", style = MaterialTheme.typography.labelSmall, color = if (hasAccessibility) TimerGreen else TimerAmber)
+        }
+        Text("Last usage check: $checkedLabel", style = MaterialTheme.typography.labelSmall, color = OnSurfaceDim, modifier = Modifier.padding(top = 4.dp))
     }
 }
 

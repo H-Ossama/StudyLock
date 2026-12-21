@@ -83,6 +83,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.lifecycleScope
 import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
@@ -93,15 +94,11 @@ import com.kyant.backdrop.effects.vibrancy
 import com.kyant.backdrop.highlight.Highlight
 import com.deutschlock.app.data.BlockedAppsStore
 import com.deutschlock.app.data.ProfileSession
-import com.deutschlock.app.data.SchoolQuestionBank
 import com.deutschlock.app.widget.DeutschLockWidgetProvider
-import com.deutschlock.app.data.QuestionBank
 import com.deutschlock.app.ui.apps.AppPickerScreen
 import com.deutschlock.app.ui.home.HomeScreen
 import com.deutschlock.app.ui.limits.LimitsScreen
 import com.deutschlock.app.ui.limits.AppControlSheet
-import com.deutschlock.app.ui.lock.LockScreen
-import com.deutschlock.app.ui.quiz.QuizScreen
 import com.deutschlock.app.ui.settings.SettingsScreen
 import com.deutschlock.app.ui.onboarding.WelcomeScreen
 import com.deutschlock.app.ui.onboarding.SchoolSetupScreen
@@ -118,11 +115,16 @@ import com.deutschlock.app.ui.theme.LocalLiquidGlassBackdrop
 import com.deutschlock.app.ui.theme.LocalLiquidGlassAmoled
 import com.deutschlock.app.ui.theme.LocalLiquidGlassFrost
 import com.deutschlock.app.ui.theme.LocalLiquidGlassDistortion
+import com.deutschlock.app.update.UpdateManager
+import com.deutschlock.app.update.UpdateActivity
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import com.deutschlock.app.ui.theme.OnSurfaceDim
 import com.deutschlock.app.ui.theme.SurfaceDark
 
 private enum class Screen(val label: String) {
-    SchoolSetup("Study setup"), PermissionSetup("Permissions"), Welcome("Welcome"), Home("Today"), PickApps("Apps"), Limits("Limits"), Stats("Stats"), Settings("Settings"), LockPreview("Lock preview"), QuizPreview("Quiz preview"),
+    SchoolSetup("Study setup"), PermissionSetup("Permissions"), Welcome("Welcome"), Home("Today"), PickApps("Apps"), Limits("Limits"), Stats("Stats"), Settings("Settings"),
 }
 
 class MainActivity : ComponentActivity() {
@@ -135,6 +137,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        UpdateManager.schedule(this)
         enableEdgeToEdge()
         val store = BlockedAppsStore(this)
         AppLanguage.update(store.appLanguage)
@@ -169,7 +172,6 @@ class MainActivity : ComponentActivity() {
                         when {
                             !store.subjectsConfigured -> Screen.SchoolSetup
                             !store.permissionsSetupComplete -> Screen.PermissionSetup
-                            intent.getStringExtra(EXTRA_WIDGET_SCREEN) == "Quiz" -> Screen.QuizPreview
                             intent.getStringExtra(EXTRA_WIDGET_SCREEN) == "Stats" -> Screen.Stats
                             store.onboardingComplete -> Screen.Home
                             else -> Screen.Welcome
@@ -212,7 +214,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     containerColor = if (glassEnabled) Color.Transparent else BackgroundDark,
                     bottomBar = {
-                        if (!glassEnabled && !expanded && screen !in setOf(Screen.SchoolSetup, Screen.PermissionSetup, Screen.Welcome, Screen.LockPreview, Screen.QuizPreview)) {
+                        if (!glassEnabled && !expanded && screen !in setOf(Screen.SchoolSetup, Screen.PermissionSetup, Screen.Welcome)) {
                             Column {
                                 Hairline()
                                 NavigationBar(
@@ -256,14 +258,14 @@ class MainActivity : ComponentActivity() {
                     },
                 ) { innerPadding ->
                     val glassContentPadding = if (
-                        glassEnabled && !expanded && screen !in setOf(Screen.SchoolSetup, Screen.PermissionSetup, Screen.Welcome, Screen.LockPreview, Screen.QuizPreview)
+                        glassEnabled && !expanded && screen !in setOf(Screen.SchoolSetup, Screen.PermissionSetup, Screen.Welcome)
                     ) {
                         96.dp
                     } else {
                         0.dp
                     }
                     Row(Modifier.fillMaxSize().padding(innerPadding)) {
-                        if (expanded && screen !in setOf(Screen.SchoolSetup, Screen.PermissionSetup, Screen.Welcome, Screen.LockPreview, Screen.QuizPreview)) {
+                        if (expanded && screen !in setOf(Screen.SchoolSetup, Screen.PermissionSetup, Screen.Welcome)) {
                             NavigationRail(containerColor = if (glassEnabled) Color.Transparent else SurfaceDark, contentColor = OnSurfaceDim) {
                                 destinations.forEach { (destination, icon) ->
                                     val selected = screen == destination
@@ -330,7 +332,6 @@ class MainActivity : ComponentActivity() {
                                     onEditApp = { editingAppPackage = it },
                                     appControlsRevision = appControlsRevision,
                                     onOpenStats = { screen = Screen.Stats },
-                                    onTestLock = { screen = Screen.LockPreview },
                                     bottomOverlayPadding = glassContentPadding,
                                 )
                                 Screen.PickApps -> AppPickerScreen(
@@ -355,58 +356,19 @@ class MainActivity : ComponentActivity() {
                                     onLiquidGlassAmoledChanged = { glassAmoled = it },
                                     onLiquidGlassBackgroundEnabledChanged = { glassBackgroundEnabled = it },
                                     onLiquidGlassBackgroundIdChanged = { glassBackgroundId = it },
-                                    onTestPhaseRing = { targetPackage ->
-                                        val launchIntent = packageManager.getLaunchIntentForPackage(targetPackage)
-                                        if (launchIntent == null) {
-                                            Toast.makeText(this@MainActivity, "This app can't be launched for the test.", Toast.LENGTH_SHORT).show()
-                                        } else {
-                                            sendBroadcast(
-                                                Intent(com.deutschlock.app.lock.LockScreenAccessibilityService.ACTION_TEST_PHASE_RING)
-                                                    .setPackage(packageName)
-                                                    .putExtra(com.deutschlock.app.lock.LockScreenAccessibilityService.EXTRA_PHASE_TEST_PACKAGE, targetPackage),
-                                            )
-                                            window.decorView.postDelayed({ startActivity(launchIntent) }, 250L)
-                                        }
-                                    },
+                                    onCheckForUpdates = { checkForUpdates() },
                                     onLiquidGlassFrostChanged = { glassFrostPreference = it },
                                     onLiquidGlassDistortionChanged = { glassDistortionPreference = it },
                                     onLanguageChanged = { selected -> appLanguage = selected; store.appLanguage = selected; AppLanguage.update(selected) },
                                     onQuizDirectionChanged = { selected -> quizDirection = selected; store.quizDirection = selected },
                                 )
-                                Screen.LockPreview -> LockScreen(
-                                    lockedPackage = store.blockedPackages.sorted().firstOrNull() ?: "com.android.settings",
-                                    cooldownSeconds = 0,
-                                    triesLeft = 3,
-                                    previewMode = true,
-                                    subjects = store.enabledSubjects.toList().sorted(),
-                                    initialSubject = store.activeSubject,
-                                    onTakeQuiz = { selected -> store.activeSubject = selected; screen = Screen.QuizPreview },
-                                    onGoHome = { screen = Screen.Home },
-                                )
-                                Screen.QuizPreview -> {
-                                    val selectedSubject = store.activeSubject
-                                    val german = selectedSubject == "German"
-                                    QuizScreen(
-                                        questions = remember(quizDirection, selectedSubject, store.quizLevel) {
-                                            if (german) QuestionBank(this@MainActivity).draw(count = 10, level = store.quizLevel.takeIf { it != BlockedAppsStore.LEVEL_MIX }, direction = quizDirection.takeIf { store.quizLanguage == BlockedAppsStore.LANGUAGE_ENGLISH })
-                                            else SchoolQuestionBank(this@MainActivity).draw(selectedSubject, 2, count = 10)
-                                        },
-                                        direction = quizDirection,
-                                        subject = selectedSubject,
-                                        arabic = store.quizLanguage == BlockedAppsStore.LANGUAGE_ARABIC,
-                                        french = store.quizLanguage == BlockedAppsStore.LANGUAGE_FRENCH,
-                                        language = store.quizLanguage,
-                                        onPassed = { screen = Screen.Home },
-                                        onFailed = { screen = Screen.Home },
-                                    )
-                                }
                             }
                             }
                         }
                     }
                 }
                     }
-                    if (glassEnabled && !expanded && screen !in setOf(Screen.SchoolSetup, Screen.PermissionSetup, Screen.Welcome, Screen.LockPreview, Screen.QuizPreview)) {
+                    if (glassEnabled && !expanded && screen !in setOf(Screen.SchoolSetup, Screen.PermissionSetup, Screen.Welcome)) {
                         GlassBottomNavigationBar(
                             backdrop = backdrop,
                             items = listOf(
@@ -436,6 +398,25 @@ class MainActivity : ComponentActivity() {
                 }
                 }
             }
+            }
+        }
+    }
+
+    private fun checkForUpdates() {
+        lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) { runCatching { UpdateManager.latestRelease() } }
+            result.onSuccess { release ->
+                if (release == null) {
+                    Toast.makeText(this@MainActivity, "StudyLock is up to date.", Toast.LENGTH_SHORT).show()
+                } else {
+                    startActivity(
+                        Intent(this@MainActivity, UpdateActivity::class.java)
+                            .putExtra(UpdateManager.EXTRA_VERSION, release.version)
+                            .putExtra(UpdateManager.EXTRA_APK_URL, release.url),
+                    )
+                }
+            }.onFailure {
+                Toast.makeText(this@MainActivity, "Couldn't check GitHub Releases. Try again later.", Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -647,4 +628,5 @@ private fun GlassBottomNavigationBar(
             }
         }
     }
+
 }

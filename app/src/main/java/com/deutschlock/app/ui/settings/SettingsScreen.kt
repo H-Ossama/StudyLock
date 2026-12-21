@@ -60,7 +60,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
 import com.deutschlock.app.data.BlockedAppsStore
-import com.deutschlock.app.BuildConfig
 import com.deutschlock.app.data.ProfileSession
 import com.deutschlock.app.sleep.SleepLogic
 import com.deutschlock.app.ui.theme.BrandViolet
@@ -76,6 +75,7 @@ import com.deutschlock.app.ui.theme.VerticalRail
 import com.deutschlock.app.ui.theme.LiquidGlassBackgrounds
 import com.deutschlock.app.usage.UsageTracker
 import com.deutschlock.app.util.AccessibilityGate
+import androidx.core.app.NotificationManagerCompat
 
 @Composable
 fun SettingsScreen(
@@ -86,7 +86,7 @@ fun SettingsScreen(
     onLiquidGlassAmoledChanged: (Boolean) -> Unit = {},
     onLiquidGlassBackgroundEnabledChanged: (Boolean) -> Unit = {},
     onLiquidGlassBackgroundIdChanged: (String) -> Unit = {},
-    onTestPhaseRing: (String) -> Unit = {},
+    onCheckForUpdates: () -> Unit = {},
     onLiquidGlassFrostChanged: (Int) -> Unit = {},
     onLiquidGlassDistortionChanged: (Int) -> Unit = {},
     onLanguageChanged: (String) -> Unit = {},
@@ -108,15 +108,6 @@ fun SettingsScreen(
     val glassAmoled = remember(refresh) { store.liquidGlassAmoled }
     var glassBackgroundEnabled by remember(refresh) { mutableStateOf(store.liquidGlassBackgroundEnabled) }
     var glassBackgroundId by remember(refresh) { mutableStateOf(store.liquidGlassBackgroundId) }
-    val testAppPackages = remember(refresh) { store.blockedPackages.sorted() }
-    var selectedTestPackage by remember(refresh) { mutableStateOf(testAppPackages.firstOrNull()) }
-    val testAppLabels = remember(testAppPackages) {
-        testAppPackages.associateWith { packageName ->
-            runCatching {
-                context.packageManager.getApplicationLabel(context.packageManager.getApplicationInfo(packageName, 0)).toString()
-            }.getOrDefault(packageName.substringAfterLast('.'))
-        }
-    }
     var glassFrost by remember { mutableFloatStateOf(store.liquidGlassFrost / 100f) }
     var glassDistortion by remember { mutableFloatStateOf(store.liquidGlassDistortion / 100f) }
     val primaryText = MaterialTheme.colorScheme.onBackground
@@ -133,7 +124,7 @@ fun SettingsScreen(
             ) {
             Spacer(Modifier.height(20.dp))
             Text("Settings", style = MaterialTheme.typography.headlineMedium, color = primaryText)
-            Text("Make DeutschLock work for your day.", style = MaterialTheme.typography.bodyMedium, color = secondaryText, modifier = Modifier.padding(top = 2.dp, bottom = 16.dp))
+            Text("Make StudyLock work for your day.", style = MaterialTheme.typography.bodyMedium, color = secondaryText, modifier = Modifier.padding(top = 2.dp, bottom = 16.dp))
 
             SettingsSection("Quiz subjects", "00") {
                 Text("Choose what you want to be tested on. Keep at least one subject selected.", style = MaterialTheme.typography.bodySmall, color = secondaryText)
@@ -179,7 +170,7 @@ fun SettingsScreen(
 
             SettingsSection("Appearance", "02") {
                 Text("Theme", style = MaterialTheme.typography.titleSmall, color = primaryText)
-                Text("Choose how DeutschLock looks.", style = MaterialTheme.typography.bodySmall, color = secondaryText, modifier = Modifier.padding(top = 2.dp, bottom = 10.dp))
+                Text("Choose how StudyLock looks.", style = MaterialTheme.typography.bodySmall, color = secondaryText, modifier = Modifier.padding(top = 2.dp, bottom = 10.dp))
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                     val options = listOf("Dark", "Light", "Glass")
                     options.forEachIndexed { index, label ->
@@ -392,41 +383,20 @@ fun SettingsScreen(
                 AccessRow("App blocking", if (blockingAccess) "Service is on" else "Needed to show the lock screen", blockingAccess) {
                     context.startActivity(AccessibilityGate.settingsIntent())
                 }
+                Hairline()
+                val notificationsEnabled = NotificationManagerCompat.from(context).areNotificationsEnabled()
+                AccessRow("Notifications", if (notificationsEnabled) "Daily update alerts are enabled" else "Allow alerts for new releases", notificationsEnabled) {
+                    context.startActivity(
+                        Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                            .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName),
+                    )
+                }
             }
 
             SettingsSection("About", "06") {
                 AboutCard()
-            }
-            if (BuildConfig.DEBUG) SettingsSection("Developer tools", "07") {
-                Text("Test phase ring", style = MaterialTheme.typography.titleSmall, color = primaryText)
-                Text(
-                    "Open a selected app and briefly show the phase 3 of 5 ring. Normal blocking resumes after the preview.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = secondaryText,
-                    modifier = Modifier.padding(top = 3.dp, bottom = 10.dp),
-                )
-                if (testAppPackages.isEmpty()) {
-                    Text("Select an app first to test the overlay.", style = MaterialTheme.typography.bodySmall, color = secondaryText)
-                } else {
-                    Row(
-                        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        testAppPackages.forEach { packageName ->
-                            FilterChip(
-                                selected = selectedTestPackage == packageName,
-                                onClick = { selectedTestPackage = packageName },
-                                label = { Text(testAppLabels[packageName] ?: packageName, maxLines = 1) },
-                            )
-                        }
-                    }
-                    OutlinedButton(
-                        onClick = { selectedTestPackage?.let(onTestPhaseRing) },
-                        enabled = selectedTestPackage != null && blockingAccess,
-                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                    ) {
-                        Text(if (blockingAccess) "Open app and show ring" else "Enable app blocking to test")
-                    }
+                OutlinedButton(onClick = onCheckForUpdates, modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) {
+                    Text("Check for updates")
                 }
             }
             Spacer(Modifier.height(24.dp + bottomOverlayPadding))
@@ -494,7 +464,7 @@ private fun AboutCard() {
                 Icon(Icons.Rounded.School, contentDescription = null, tint = BrandViolet, modifier = Modifier.size(28.dp))
             }
             Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                Text("DeutschLock", style = MaterialTheme.typography.titleLarge, color = OnSurfaceLight)
+                Text("StudyLock", style = MaterialTheme.typography.titleLarge, color = OnSurfaceLight)
                 Text("Focus well. Learn a little German.", style = MaterialTheme.typography.bodySmall, color = OnSurfaceDim)
             }
         }

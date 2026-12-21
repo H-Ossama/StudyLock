@@ -84,13 +84,13 @@ fun WelcomeScreen(
     val accent = MaterialTheme.colorScheme.primary
     val page = when (step) {
         0 -> WelcomePage(
-            "Welcome to DeutschLock",
+            "Welcome to StudyLock",
             "Build a calmer screen-time routine, one small choice at a time.",
             Icons.Rounded.AutoAwesome,
         )
         1 -> WelcomePage(
             "Pick a look that feels comfortable.",
-            "Choose how DeutschLock looks. You can change this any time in Settings.",
+            "Choose how StudyLock looks. You can change this any time in Settings.",
             Icons.Rounded.Palette,
         )
         else -> WelcomePage(
@@ -123,13 +123,13 @@ fun WelcomeScreen(
                 ) { targetStep ->
                     val contentPage = when (targetStep) {
                         0 -> page.copy(
-                            title = "Welcome to DeutschLock",
+                            title = "Welcome to StudyLock",
                             body = "Build a calmer screen-time routine, one small choice at a time.",
                             icon = Icons.Rounded.AutoAwesome,
                         )
                         1 -> WelcomePage(
                             "Pick a look that feels comfortable.",
-                            "Choose how DeutschLock looks. You can change this any time in Settings.",
+                            "Choose how StudyLock looks. You can change this any time in Settings.",
                             Icons.Rounded.Palette,
                         )
                         else -> WelcomePage(
