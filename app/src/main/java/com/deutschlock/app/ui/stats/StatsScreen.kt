@@ -40,6 +40,7 @@ import androidx.compose.material3.Scaffold
 import com.deutschlock.app.ui.locale.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,12 +51,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
 import com.deutschlock.app.data.BlockedAppsStore
@@ -80,6 +84,7 @@ import com.deutschlock.app.ui.theme.TimerGreen
 import com.deutschlock.app.ui.theme.TimerRed
 import com.deutschlock.app.ui.theme.VerticalRail
 import com.deutschlock.app.usage.UsageTracker
+import com.deutschlock.app.ui.quiz.isRtlContent
 import com.deutschlock.app.util.rememberAppIcon
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -472,13 +477,31 @@ private fun AnswerWeekChart(
 
 @Composable
 private fun AnswerHistoryRow(date: String, correct: Boolean, prompt: String, answer: String) {
+    val promptDirection = if (isRtlContent(prompt)) LayoutDirection.Rtl else LayoutDirection.Ltr
+    val answerDirection = if (isRtlContent(answer)) LayoutDirection.Rtl else LayoutDirection.Ltr
     Column(Modifier.fillMaxWidth().padding(vertical = 9.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(if (correct) "Correct" else "Review", style = MaterialTheme.typography.labelMedium, color = if (correct) TimerGreen else TimerRed, modifier = Modifier.weight(1f))
             Text(dateLabel(date, "MMM d"), style = MaterialTheme.typography.labelSmall, color = OnSurfaceDim)
         }
-        Text(prompt, style = MaterialTheme.typography.titleSmall, color = OnSurfaceLight, modifier = Modifier.padding(top = 3.dp))
-        if (answer.isNotBlank()) Text("Answer: $answer", style = MaterialTheme.typography.bodyMedium, color = OnSurfaceDim, modifier = Modifier.padding(top = 2.dp))
+        CompositionLocalProvider(LocalLayoutDirection provides promptDirection) {
+            Text(
+                prompt,
+                style = MaterialTheme.typography.titleSmall.copy(textDirection = TextDirection.Content),
+                color = OnSurfaceLight,
+                modifier = Modifier.padding(top = 3.dp),
+            )
+        }
+        if (answer.isNotBlank()) {
+            CompositionLocalProvider(LocalLayoutDirection provides answerDirection) {
+                Text(
+                    "Answer: $answer",
+                    style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content),
+                    color = OnSurfaceDim,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
+        }
         Spacer(Modifier.height(8.dp))
         Hairline()
     }

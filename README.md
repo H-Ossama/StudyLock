@@ -6,6 +6,16 @@
 
 **[Visit the StudyLock landing page](https://h-ossama.github.io/StudyLock/)**
 
+## What's new in 1.9.1 Beta
+
+- Language practice quizzes for German, English, and French now keep their questions and answer options in the language being practiced; only explanations follow the selected guidance language.
+- Quiz questions and multiple-choice answers no longer display right-to-left when Arabic guidance is enabled.
+- Word-order exercises now display sentence chips left-to-right for language practice in Arabic mode.
+- Recent-answer history in Stats now renders stored questions and answers with the correct text direction.
+- Added regression tests for question localization and quiz text direction across all subjects.
+
+See [CHANGELOG.md](CHANGELOG.md) for the full version history.
+
 ## What you can do
 
 - **Choose apps and set limits.** Search installed apps, filter by installed, system, or selected, and set a separate daily allowance for each app.

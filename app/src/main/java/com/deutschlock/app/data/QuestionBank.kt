@@ -23,21 +23,36 @@ data class Question(
     val answerWordsArabic: List<String> = emptyList(),
     val answerWordsFrench: List<String> = emptyList(),
 ) {
-    fun localized(language: String): Question = when (language) {
-        // Arabic can localize instructions, but a German fill-in exercise must
-        // keep the sentence and its candidate words in German. Translating both
-        // sides removes the language being practiced and makes the answer key
-        // meaningless for learners studying German through Arabic.
-        "ar" -> copy(
-            prompt = if (subject == "German" && type == TYPE_BLANK) prompt else promptArabic.ifBlank { prompt },
-            options = if (subject == "German" && type == TYPE_BLANK) options else optionsArabic.takeIf { it.size == options.size } ?: options,
-            explanation = explanationArabic.ifBlank { explanation },
-            answerWords = answerWordsArabic.takeIf { it.size == answerWords.size } ?: answerWords,
-        )
-        "fr" -> copy(prompt = promptFrench.ifBlank { prompt }, options = optionsFrench.takeIf { it.size == options.size } ?: options, explanation = explanationFrench.ifBlank { explanation }, answerWords = answerWordsFrench.takeIf { it.size == answerWords.size } ?: answerWords)
-        else -> this
+    fun localized(language: String): Question {
+        if (language != "ar" && language != "fr") return this
+        val translatedExplanation = if (language == "ar") explanationArabic else explanationFrench
+        // Language practice must always keep its questions, answer options, and
+        // sentence chips in the language being practiced. Only the study note
+        // (explanation) follows the chosen guidance language. Translating the
+        // exercise itself into Arabic/French turns it into a translation task
+        // with a meaningless answer key, and previously broke every question
+        // not explicitly tagged as a fill-in blank. This applies to English and
+        // French practice too; only non-language school subjects are localized.
+        if (subject.lowercase() in LANGUAGE_SUBJECTS) {
+            return copy(explanation = translatedExplanation.ifBlank { explanation })
+        }
+        return when (language) {
+            "ar" -> copy(
+                prompt = promptArabic.ifBlank { prompt },
+                options = optionsArabic.takeIf { it.size == options.size } ?: options,
+                explanation = translatedExplanation.ifBlank { explanation },
+                answerWords = answerWordsArabic.takeIf { it.size == answerWords.size } ?: answerWords,
+            )
+            else -> copy(
+                prompt = promptFrench.ifBlank { prompt },
+                options = optionsFrench.takeIf { it.size == options.size } ?: options,
+                explanation = translatedExplanation.ifBlank { explanation },
+                answerWords = answerWordsFrench.takeIf { it.size == answerWords.size } ?: answerWords,
+            )
+        }
     }
     companion object {
+        private val LANGUAGE_SUBJECTS = setOf("german", "english", "french")
         const val TYPE_CHOICE = "choice"
         const val TYPE_BLANK = "blank"
         const val TYPE_ORDER = "order"

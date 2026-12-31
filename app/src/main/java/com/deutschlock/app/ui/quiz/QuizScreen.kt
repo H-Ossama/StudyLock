@@ -29,6 +29,7 @@ import androidx.compose.material3.OutlinedButton
 import com.deutschlock.app.ui.locale.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -40,10 +41,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.deutschlock.app.data.Question
 import com.deutschlock.app.data.QuestionBank
@@ -168,24 +171,27 @@ fun QuizScreen(
 
 @Composable
 private fun QuestionCard(prompt: String) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 8.dp)
-            .then(
-                if (LocalLiquidGlass.current) {
-                    Modifier.liquidGlassMaterial(MaterialTheme.shapes.large).padding(20.dp)
-                } else Modifier
-            ),
-    ) {
-        QuizContentText(
-            text = prompt,
-            style = MaterialTheme.typography.headlineSmall,
-            color = OnSurfaceLight,
-        )
-        if (!LocalLiquidGlass.current) {
-            Spacer(Modifier.height(14.dp))
-            Hairline()
+    val contentDirection = if (isRtlContent(prompt)) LayoutDirection.Rtl else LayoutDirection.Ltr
+    CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp)
+                .then(
+                    if (LocalLiquidGlass.current) {
+                        Modifier.liquidGlassMaterial(MaterialTheme.shapes.large).padding(20.dp)
+                    } else Modifier
+                ),
+        ) {
+            QuizContentText(
+                text = prompt,
+                style = MaterialTheme.typography.headlineSmall,
+                color = OnSurfaceLight,
+            )
+            if (!LocalLiquidGlass.current) {
+                Spacer(Modifier.height(14.dp))
+                Hairline()
+            }
         }
     }
 }
@@ -195,9 +201,15 @@ private fun ChoiceQuestion(q: Question, arabic: Boolean, onDone: (Boolean) -> Un
     var selected by remember { mutableIntStateOf(-1) }
     val answered = selected >= 0
 
+    val optionDirection = if (isRtlContent(q.options.joinToString(" ") + " " + q.prompt)) {
+        LayoutDirection.Rtl
+    } else {
+        LayoutDirection.Ltr
+    }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         QuestionCard(prompt = q.prompt)
         Spacer(Modifier.height(if (LocalLiquidGlass.current) 30.dp else 24.dp))
+        CompositionLocalProvider(LocalLayoutDirection provides optionDirection) {
         if (LocalLiquidGlass.current) {
             Column(
                 modifier = Modifier
@@ -275,6 +287,7 @@ private fun ChoiceQuestion(q: Question, arabic: Boolean, onDone: (Boolean) -> Un
             }
             Spacer(Modifier.height(if (LocalLiquidGlass.current) 20.dp else 12.dp))
         }
+        }
         if (answered) {
             AnswerFeedback(
                 correct = selected == q.answerIndex,
@@ -294,11 +307,13 @@ private fun OrderQuestion(q: Question, arabic: Boolean, onDone: (Boolean) -> Uni
     var submitted by remember { mutableStateOf(false) }
     val correctSentence = chosen.map { q.options[it] } == q.answerWords
     val remaining = q.options.indices.filter { it !in chosen }
+    val wordDirection = if (isRtlContent(q.options.joinToString(" "))) LayoutDirection.Rtl else LayoutDirection.Ltr
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         QuestionCard(prompt = q.prompt)
         Spacer(Modifier.height(if (LocalLiquidGlass.current) 28.dp else 20.dp))
 
+        CompositionLocalProvider(LocalLayoutDirection provides wordDirection) {
         // The sentence being built.
         FlowRow(
             modifier = Modifier
@@ -353,6 +368,7 @@ private fun OrderQuestion(q: Question, arabic: Boolean, onDone: (Boolean) -> Uni
             }
         }
         Spacer(Modifier.height(if (LocalLiquidGlass.current) 28.dp else 20.dp))
+        }
 
         if (submitted) {
             AnswerFeedback(
