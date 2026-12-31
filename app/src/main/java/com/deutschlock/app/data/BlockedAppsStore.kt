@@ -141,6 +141,11 @@ class BlockedAppsStore(private val context: Context) {
         get() = prefs.getBoolean(KEY_PERMISSIONS_SETUP_COMPLETE, false)
         set(value) = prefs.edit().putBoolean(KEY_PERMISSIONS_SETUP_COMPLETE, value).apply()
 
+    /** Last app version whose release notes the user has seen. */
+    var lastSeenVersionCode: Int
+        get() = prefs.getInt(KEY_LAST_SEEN_VERSION_CODE, 0)
+        set(value) = prefs.edit().putInt(KEY_LAST_SEEN_VERSION_CODE, value).apply()
+
     var darkTheme: Boolean
         get() = prefs.getBoolean(KEY_DARK_THEME, true)
         set(value) = prefs.edit().putBoolean(KEY_DARK_THEME, value).apply()
@@ -186,6 +191,7 @@ class BlockedAppsStore(private val context: Context) {
         private const val KEY_ONBOARDING_COMPLETE = "onboarding_complete"
         private const val KEY_SUBJECTS_CONFIGURED = "subjects_configured"
         private const val KEY_PERMISSIONS_SETUP_COMPLETE = "permissions_setup_complete"
+        private const val KEY_LAST_SEEN_VERSION_CODE = "last_seen_version_code"
         private const val KEY_DARK_THEME = "dark_theme"
         private const val KEY_LIQUID_GLASS_THEME = "liquid_glass_theme"
         private const val KEY_LIQUID_GLASS_AMOLED = "liquid_glass_amoled"

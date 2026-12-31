@@ -4,18 +4,19 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.background
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.core.view.WindowCompat
+import com.deutschlock.app.ui.theme.ApplySystemBarAppearance
 import com.deutschlock.app.data.FrictionManager
 import com.deutschlock.app.data.QuickPeekManager
 import com.deutschlock.app.data.QuickPeekLogic
@@ -56,6 +57,7 @@ class LockActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         friction = FrictionManager(this)
         quickPeeks = QuickPeekManager(this)
         val initialStore = com.deutschlock.app.data.BlockedAppsStore(this)
@@ -73,13 +75,8 @@ class LockActivity : ComponentActivity() {
                 glassFrost = store.liquidGlassFrost,
                 glassDistortion = store.liquidGlassDistortion,
             ) {
-                SideEffect {
-                    val isDarkCanvas = if (store.liquidGlassTheme) store.liquidGlassAmoled else store.darkTheme
-                    WindowCompat.getInsetsController(window, window.decorView).apply {
-                        isAppearanceLightStatusBars = !isDarkCanvas
-                        isAppearanceLightNavigationBars = !isDarkCanvas
-                    }
-                }
+                val isDarkCanvas = if (store.liquidGlassTheme) store.liquidGlassAmoled else store.darkTheme
+                ApplySystemBarAppearance(window, isDarkCanvas)
                 val backdrop = rememberLayerBackdrop()
                 CompositionLocalProvider(LocalLiquidGlassBackdrop provides backdrop) {
                     Box(Modifier.fillMaxSize().layerBackdrop(backdrop)) {
@@ -92,6 +89,7 @@ class LockActivity : ComponentActivity() {
                         } else {
                             Box(Modifier.fillMaxSize().background(BackgroundDark))
                         }
+                        Box(Modifier.fillMaxSize().systemBarsPadding()) {
                         LockScreen(
                     lockedPackage = lockedPackage.value,
                     cooldownSeconds = cooldownSeconds.longValue,
@@ -134,6 +132,7 @@ class LockActivity : ComponentActivity() {
                         finish()
                     },
                         )
+                        }
                     }
                 }
             }

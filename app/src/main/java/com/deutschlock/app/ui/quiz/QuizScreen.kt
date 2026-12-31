@@ -239,7 +239,7 @@ private fun ChoiceQuestion(q: Question, arabic: Boolean, onDone: (Boolean) -> Un
                                 onDone(isCorrect)
                             }
                             .heightIn(min = 56.dp)
-                            .padding(horizontal = 18.dp, vertical = 14.dp),
+                            .padding(horizontal = 20.dp, vertical = 14.dp),
                         contentAlignment = Alignment.CenterStart,
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -254,7 +254,7 @@ private fun ChoiceQuestion(q: Question, arabic: Boolean, onDone: (Boolean) -> Un
                             }
                         }
                     }
-                    if (i < q.options.lastIndex) Hairline(Modifier.padding(start = 18.dp))
+                    if (i < q.options.lastIndex) Hairline(Modifier.padding(start = 20.dp))
                 }
             }
         } else q.options.forEachIndexed { i, option ->
@@ -280,7 +280,7 @@ private fun ChoiceQuestion(q: Question, arabic: Boolean, onDone: (Boolean) -> Un
                 modifier = Modifier.fillMaxWidth(),
                 border = BorderStroke(1.dp, borderColor),
                 shape = MaterialTheme.shapes.small,
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 18.dp, vertical = 14.dp),
                 colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(containerColor = bg, contentColor = OnSurfaceLight),
             ) {
                 QuizContentText(text = option, style = MaterialTheme.typography.titleMedium, color = OnSurfaceLight, modifier = Modifier.fillMaxWidth())
@@ -425,7 +425,7 @@ private fun AnswerFeedback(correct: Boolean, correctAnswer: String, explanation:
             .clip(if (LocalLiquidGlass.current) MaterialTheme.shapes.medium else RoundedCornerShape(12.dp))
             .background(accent.copy(alpha = if (LocalLiquidGlass.current) 0.10f else 0.14f), if (LocalLiquidGlass.current) MaterialTheme.shapes.medium else RoundedCornerShape(12.dp))
             .border(if (LocalLiquidGlass.current) 1.dp else 2.dp, accent.copy(alpha = if (LocalLiquidGlass.current) 0.7f else 1f), if (LocalLiquidGlass.current) MaterialTheme.shapes.medium else RoundedCornerShape(12.dp))
-            .padding(horizontal = 18.dp, vertical = 16.dp),
+            .padding(horizontal = 20.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(

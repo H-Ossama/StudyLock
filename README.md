@@ -8,10 +8,26 @@
 
 ## What's new in 1.9.1 Beta
 
+### New
+
+- App search on the Apps screen now uses a compact bottom bar that expands when focused.
+- Leaving the Apps screen with unconfirmed selections now asks you to confirm or discard them.
+- After an update, StudyLock shows a themed "What's new" card with a shortcut to star the project on GitHub and a feedback button.
+- Added an in-app feedback screen that prepares a message for your email app or a pre-filled GitHub Issue.
+
+### Improved
+
+- Added more breathing room inside cards and option rows throughout the app.
+- Selected app cards on the Today dashboard now have clear gaps between them instead of touching.
+- Confirmation dialogs now share a consistent standard and Liquid Glass design, with Arabic translations for the new screens.
+
+### Fixed
+
 - Language practice quizzes for German, English, and French now keep their questions and answer options in the language being practiced; only explanations follow the selected guidance language.
-- Quiz questions and multiple-choice answers no longer display right-to-left when Arabic guidance is enabled.
-- Word-order exercises now display sentence chips left-to-right for language practice in Arabic mode.
+- Quiz questions, multiple-choice answers, and word-order chips no longer flip direction when Arabic guidance is enabled.
 - Recent-answer history in Stats now renders stored questions and answers with the correct text direction.
+- The Apps list no longer shifts when the keyboard opens, and Enter or Search closes the keyboard.
+- Status bar icons stay visible in Liquid Glass AMOLED when the phone is in dark mode, and Lock and Update screens respect system bar insets.
 - Added regression tests for question localization and quiz text direction across all subjects.
 
 See [CHANGELOG.md](CHANGELOG.md) for the full version history.

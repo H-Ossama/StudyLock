@@ -2,6 +2,7 @@ package com.deutschlock.app.ui.apps
 
 import android.content.Intent
 import android.content.pm.ApplicationInfo
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -11,9 +12,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.size
@@ -23,11 +27,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -48,6 +53,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
 import com.deutschlock.app.data.BlockedAppsStore
+import com.deutschlock.app.ui.theme.AppConfirmDialog
 import com.deutschlock.app.ui.theme.BrandViolet
 import com.deutschlock.app.ui.theme.BrandVioletSoft
 import com.deutschlock.app.ui.theme.OnSurfaceDim
@@ -78,7 +84,14 @@ private enum class AppFilter(val label: String) {
 }
 
 @Composable
-fun AppPickerScreen(store: BlockedAppsStore, onDone: () -> Unit, bottomOverlayPadding: Dp = 0.dp) {
+fun AppPickerScreen(
+    store: BlockedAppsStore,
+    query: String,
+    onQueryChange: (String) -> Unit,
+    onDone: () -> Unit,
+    bottomOverlayPadding: Dp = 0.dp,
+    inlineSearch: Boolean = false,
+) {
     val context = LocalContext.current
     val appsState by produceState<List<InstalledApp>?>(null, context) {
         value = withContext(Dispatchers.IO) {
@@ -103,18 +116,28 @@ fun AppPickerScreen(store: BlockedAppsStore, onDone: () -> Unit, bottomOverlayPa
         }
     }
     val apps = appsState.orEmpty()
-    var blocked by remember { mutableStateOf(store.blockedPackages) }
-    var query by remember { mutableStateOf("") }
+    val initialBlocked = remember { store.blockedPackages }
+    var blocked by remember { mutableStateOf(initialBlocked) }
     var filter by remember { mutableStateOf(AppFilter.ALL) }
     var systemAppToConfirm by remember { mutableStateOf<InstalledApp?>(null) }
+    var showUnconfirmedDialog by remember { mutableStateOf(false) }
+    val hasUnconfirmedChanges = blocked != initialBlocked
+
+    fun confirmAndDone() {
+        if (hasUnconfirmedChanges) store.blockedPackages = blocked
+        onDone()
+    }
 
     fun toggle(packageName: String) {
         blocked = if (packageName in blocked) blocked - packageName else blocked + packageName
-        store.blockedPackages = blocked
     }
 
     fun requestToggle(app: InstalledApp) {
         if (app.isSystem && app.packageName !in blocked) systemAppToConfirm = app else toggle(app.packageName)
+    }
+
+    BackHandler {
+        if (hasUnconfirmedChanges) showUnconfirmedDialog = true else onDone()
     }
 
     val blockedSystemApps = apps.filter { it.packageName in blocked && it.isSystem }
@@ -129,6 +152,7 @@ fun AppPickerScreen(store: BlockedAppsStore, onDone: () -> Unit, bottomOverlayPa
             }
         }
 
+    val imeBottom = WindowInsets.ime.asPaddingValues().calculateBottomPadding()
     Scaffold(containerColor = if (LocalLiquidGlass.current) androidx.compose.ui.graphics.Color.Transparent else com.deutschlock.app.ui.theme.BackgroundDark) { innerPadding ->
         Column(Modifier.fillMaxSize().padding(innerPadding).padding(horizontal = 22.dp)) {
             Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -136,23 +160,25 @@ fun AppPickerScreen(store: BlockedAppsStore, onDone: () -> Unit, bottomOverlayPa
                     Text("Apps", style = MaterialTheme.typography.headlineSmall, color = OnSurfaceLight)
                     Text("Choose what you want to limit", style = MaterialTheme.typography.bodyMedium, color = OnSurfaceDim)
                 }
-                DoneIconButton(onClick = onDone)
+                DoneIconButton(onClick = { confirmAndDone() })
             }
             Hairline()
             Spacer(Modifier.height(14.dp))
             RulingLabel("01", "App library")
             Spacer(Modifier.height(8.dp))
             Text("${blocked.size} selected", style = MaterialTheme.typography.titleMedium, color = BrandViolet)
-            Spacer(Modifier.height(8.dp))
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("Search installed apps") },
-                singleLine = true,
-                shape = MaterialTheme.shapes.small,
-                colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = BrandViolet, unfocusedBorderColor = SurfaceBorder, focusedTextColor = OnSurfaceLight, unfocusedTextColor = OnSurfaceLight, cursorColor = BrandViolet),
-            )
+            if (inlineSearch) {
+                Spacer(Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = onQueryChange,
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = { Text("Search installed apps") },
+                    singleLine = true,
+                    shape = MaterialTheme.shapes.small,
+                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = BrandViolet, unfocusedBorderColor = SurfaceBorder, focusedTextColor = OnSurfaceLight, unfocusedTextColor = OnSurfaceLight, cursorColor = BrandViolet),
+                )
+            }
             Spacer(Modifier.height(8.dp))
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 AppFilter.entries.forEach { f -> FilterChip(selected = filter == f, onClick = { filter = f }, label = { Text(f.label) }) }
@@ -177,10 +203,10 @@ fun AppPickerScreen(store: BlockedAppsStore, onDone: () -> Unit, bottomOverlayPa
             LazyColumn(
                 Modifier.weight(1f).then(
                     if (LocalLiquidGlass.current && visible.isNotEmpty()) {
-                        Modifier.liquidGlassMaterial(MaterialTheme.shapes.large).padding(horizontal = 12.dp)
+                        Modifier.liquidGlassMaterial(MaterialTheme.shapes.large).padding(horizontal = 16.dp)
                     } else Modifier
                 ),
-                contentPadding = PaddingValues(bottom = bottomOverlayPadding + if (LocalLiquidGlass.current) 8.dp else 0.dp),
+                contentPadding = PaddingValues(bottom = bottomOverlayPadding + imeBottom + if (LocalLiquidGlass.current) 8.dp else 0.dp),
                 verticalArrangement = Arrangement.spacedBy(0.dp),
             ) {
                 items(visible, key = { it.packageName }) { app ->
@@ -203,16 +229,27 @@ fun AppPickerScreen(store: BlockedAppsStore, onDone: () -> Unit, bottomOverlayPa
     }
 
     systemAppToConfirm?.let { app ->
-        AlertDialog(
-            onDismissRequest = { systemAppToConfirm = null },
-            title = { Text("Limit ${app.label}?") },
-            text = { Text("This app came with your phone. Limiting a system app may affect core features. You can remove it later from Apps → Selected.") },
-            confirmButton = {
-                TextButton(onClick = { toggle(app.packageName); systemAppToConfirm = null }) { Text("Add app") }
-            },
-            dismissButton = {
-                TextButton(onClick = { systemAppToConfirm = null }) { Text("Cancel") }
-            },
+        AppConfirmDialog(
+            title = "Limit ${app.label}?",
+            message = "This app came with your phone. Limiting a system app may affect core features. You can remove it later from Apps → Selected.",
+            confirmLabel = "Add app",
+            dismissLabel = "Cancel",
+            icon = Icons.Rounded.WarningAmber,
+            onConfirm = { toggle(app.packageName); systemAppToConfirm = null },
+            onDismiss = { systemAppToConfirm = null },
+        )
+    }
+
+    if (showUnconfirmedDialog) {
+        AppConfirmDialog(
+            title = "Unconfirmed changes",
+            message = "You didn't confirm your app changes. Do you want to discard them or confirm them?",
+            confirmLabel = "Confirm",
+            dismissLabel = "Discard",
+            icon = Icons.Rounded.Edit,
+            onConfirm = { showUnconfirmedDialog = false; confirmAndDone() },
+            onDismiss = { showUnconfirmedDialog = false; onDone() },
+            onDismissRequest = { showUnconfirmedDialog = false },
         )
     }
 }

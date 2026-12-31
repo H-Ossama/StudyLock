@@ -336,7 +336,7 @@ private fun DirectionChoices(direction: String, accent: Color, glass: Boolean, d
                 accent = accent,
                 onClick = { onSelect(BlockedAppsStore.DIRECTION_ARA_TO_ENG) },
             )
-            Box(Modifier.fillMaxWidth().padding(start = 58.dp).height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
+            Box(Modifier.fillMaxWidth().padding(start = 52.dp).height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
             DirectionChoice(
                 label = "Practice German with English",
                 detail = "Practice German words from English prompts.",
@@ -345,7 +345,7 @@ private fun DirectionChoices(direction: String, accent: Color, glass: Boolean, d
                 accent = accent,
                 onClick = { onSelect(BlockedAppsStore.DIRECTION_ENG_TO_DEU) },
             )
-            Box(Modifier.fillMaxWidth().padding(start = 58.dp).height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
+            Box(Modifier.fillMaxWidth().padding(start = 52.dp).height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
             DirectionChoice(
                 label = "Practice German with Arabic",
                 detail = "Practice German words from Arabic prompts.",
@@ -362,7 +362,7 @@ private fun DirectionChoices(direction: String, accent: Color, glass: Boolean, d
 private fun DirectionChoice(label: String, detail: String, icon: ImageVector, selected: Boolean, accent: Color, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().heightIn(min = 76.dp).selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(horizontal = 15.dp, vertical = 12.dp),
+            .padding(horizontal = 18.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, contentDescription = null, tint = if (selected) accent else MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(21.dp))

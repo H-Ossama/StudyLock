@@ -10,11 +10,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.background
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.core.view.WindowCompat
 import com.deutschlock.app.data.BlockedAppsStore
 import com.deutschlock.app.data.FrictionManager
 import com.deutschlock.app.data.QuestionBank
@@ -27,6 +25,7 @@ import com.deutschlock.app.data.AdaptivePracticeStore
 import com.deutschlock.app.data.SchoolQuestionBank
 import com.deutschlock.app.widget.DeutschLockWidgetProvider
 import com.deutschlock.app.ui.quiz.QuizScreen
+import com.deutschlock.app.ui.theme.ApplySystemBarAppearance
 import com.deutschlock.app.ui.theme.DeutschLockTheme
 import com.deutschlock.app.ui.theme.BackgroundDark
 import com.deutschlock.app.ui.theme.LiquidGlassBackdrop
@@ -108,13 +107,8 @@ class QuizActivity : ComponentActivity() {
                 glassFrost = store.liquidGlassFrost,
                 glassDistortion = store.liquidGlassDistortion,
             ) {
-                SideEffect {
-                    val isDarkCanvas = if (store.liquidGlassTheme) store.liquidGlassAmoled else store.darkTheme
-                    WindowCompat.getInsetsController(window, window.decorView).apply {
-                        isAppearanceLightStatusBars = !isDarkCanvas
-                        isAppearanceLightNavigationBars = !isDarkCanvas
-                    }
-                }
+                val isDarkCanvas = if (store.liquidGlassTheme) store.liquidGlassAmoled else store.darkTheme
+                ApplySystemBarAppearance(window, isDarkCanvas)
                 val backdrop = rememberLayerBackdrop()
                 CompositionLocalProvider(LocalLiquidGlassBackdrop provides backdrop) {
                     Box(

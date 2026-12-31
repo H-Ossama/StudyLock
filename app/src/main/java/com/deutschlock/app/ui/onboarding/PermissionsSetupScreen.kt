@@ -109,7 +109,7 @@ fun PermissionsSetupScreen(onContinue: () -> Unit) {
 @Composable
 private fun PermissionCard(title: String, detail: String, granted: Boolean, action: String, onClick: () -> Unit) {
     Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceVariant) {
-        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+        Column(Modifier.fillMaxWidth().padding(20.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(title, style = MaterialTheme.typography.titleMedium, color = OnSurfaceLight)
                 Text(if (granted) "Granted" else "Not granted", style = MaterialTheme.typography.labelMedium, color = if (granted) MaterialTheme.colorScheme.primary else OnSurfaceDim)

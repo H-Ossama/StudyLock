@@ -1,6 +1,8 @@
 package com.deutschlock.app
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -59,7 +61,6 @@ import androidx.compose.material3.Scaffold
 import com.deutschlock.app.ui.locale.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableFloatStateOf
@@ -82,7 +83,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.kyant.backdrop.backdrops.layerBackdrop
@@ -96,6 +96,8 @@ import com.deutschlock.app.data.BlockedAppsStore
 import com.deutschlock.app.data.ProfileSession
 import com.deutschlock.app.widget.DeutschLockWidgetProvider
 import com.deutschlock.app.ui.apps.AppPickerScreen
+import com.deutschlock.app.ui.apps.GlassBottomSearchBar
+import com.deutschlock.app.ui.apps.ThemedBottomSearchBar
 import com.deutschlock.app.ui.home.HomeScreen
 import com.deutschlock.app.ui.limits.LimitsScreen
 import com.deutschlock.app.ui.limits.AppControlSheet
@@ -104,7 +106,11 @@ import com.deutschlock.app.ui.onboarding.WelcomeScreen
 import com.deutschlock.app.ui.onboarding.SchoolSetupScreen
 import com.deutschlock.app.ui.onboarding.PermissionsSetupScreen
 import com.deutschlock.app.ui.locale.AppLanguage
+import com.deutschlock.app.ui.locale.localized
+import com.deutschlock.app.ui.feedback.FeedbackScreen
 import com.deutschlock.app.ui.stats.StatsScreen
+import com.deutschlock.app.ui.updates.WhatsNewDialog
+import com.deutschlock.app.ui.theme.ApplySystemBarAppearance
 import com.deutschlock.app.ui.theme.BackgroundDark
 import com.deutschlock.app.ui.theme.BrandViolet
 import com.deutschlock.app.ui.theme.DeutschLockTheme
@@ -152,13 +158,21 @@ class MainActivity : ComponentActivity() {
             var appLanguage by remember { mutableStateOf(store.appLanguage) }
             var quizDirection by remember { mutableStateOf(store.quizDirection) }
             var onboardingStep by remember { mutableIntStateOf(0) }
-            SideEffect {
-                WindowCompat.getInsetsController(window, window.decorView).apply {
-                    val useDarkSystemBars = if (liquidGlass) glassAmoled else darkTheme
-                    isAppearanceLightStatusBars = !useDarkSystemBars
-                    isAppearanceLightNavigationBars = !useDarkSystemBars
-                }
+            var showFeedback by remember { mutableStateOf(false) }
+            var showWhatsNew by remember {
+                mutableStateOf(
+                    store.lastSeenVersionCode != BuildConfig.VERSION_CODE &&
+                        store.subjectsConfigured &&
+                        store.permissionsSetupComplete &&
+                        store.onboardingComplete,
+                )
             }
+            val dismissWhatsNew = {
+                store.lastSeenVersionCode = BuildConfig.VERSION_CODE
+                showWhatsNew = false
+            }
+            val darkCanvas = if (liquidGlass) glassAmoled else darkTheme
+            ApplySystemBarAppearance(window, darkCanvas)
             CompositionLocalProvider(LocalLayoutDirection provides if (AppLanguage.isArabic) LayoutDirection.Rtl else LayoutDirection.Ltr) {
             DeutschLockTheme(
                 dark = darkTheme,
@@ -180,6 +194,7 @@ class MainActivity : ComponentActivity() {
                 }
                 var editingAppPackage by remember { mutableStateOf<String?>(null) }
                 var appControlsRevision by remember { mutableIntStateOf(0) }
+                var appSearchQuery by remember { mutableStateOf("") }
                 BackHandler(enabled = screen !in setOf(Screen.Home, Screen.Welcome, Screen.SchoolSetup, Screen.PermissionSetup) && editingAppPackage == null) { screen = Screen.Home }
                 val expanded = LocalConfiguration.current.screenWidthDp >= 600
                 val glassEnabled = LocalLiquidGlass.current
@@ -210,11 +225,14 @@ class MainActivity : ComponentActivity() {
                         backgroundEnabled = glassBackgroundEnabled,
                         backgroundId = glassBackgroundId,
                     )
+                    if (showFeedback) {
+                        FeedbackScreen(onBack = { showFeedback = false })
+                    } else {
                     Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     containerColor = if (glassEnabled) Color.Transparent else BackgroundDark,
                     bottomBar = {
-                        if (!glassEnabled && !expanded && screen !in setOf(Screen.SchoolSetup, Screen.PermissionSetup, Screen.Welcome)) {
+                        if (!glassEnabled && !expanded && screen != Screen.PickApps && screen !in setOf(Screen.SchoolSetup, Screen.PermissionSetup, Screen.Welcome)) {
                             Column {
                                 Hairline()
                                 NavigationBar(
@@ -322,13 +340,21 @@ class MainActivity : ComponentActivity() {
                                     onBack = { onboardingStep = (onboardingStep - 1).coerceAtLeast(0) },
                                     onContinue = {
                                         if (onboardingStep < 1) onboardingStep++
-                                        else { store.onboardingComplete = true; screen = Screen.Home }
+                                        else {
+                                            store.onboardingComplete = true
+                                            store.lastSeenVersionCode = BuildConfig.VERSION_CODE
+                                            screen = Screen.Home
+                                        }
                                     },
-                                    onSkip = { store.onboardingComplete = true; screen = Screen.Home },
+                                    onSkip = {
+                                        store.onboardingComplete = true
+                                        store.lastSeenVersionCode = BuildConfig.VERSION_CODE
+                                        screen = Screen.Home
+                                    },
                                 )
                                 Screen.Home -> HomeScreen(
                                     store = store,
-                                    onPickApps = { screen = Screen.PickApps },
+                                    onPickApps = { appSearchQuery = ""; screen = Screen.PickApps },
                                     onEditApp = { editingAppPackage = it },
                                     appControlsRevision = appControlsRevision,
                                     onOpenStats = { screen = Screen.Stats },
@@ -336,13 +362,16 @@ class MainActivity : ComponentActivity() {
                                 )
                                 Screen.PickApps -> AppPickerScreen(
                                     store = store,
-                                    onDone = { screen = Screen.Home },
-                                    bottomOverlayPadding = glassContentPadding,
+                                    query = appSearchQuery,
+                                    onQueryChange = { appSearchQuery = it },
+                                    onDone = { appSearchQuery = ""; screen = Screen.Home },
+                                    bottomOverlayPadding = if (expanded) 0.dp else 96.dp,
+                                    inlineSearch = expanded,
                                 )
                                 Screen.Limits -> LimitsScreen(
                                     store = store,
                                     onDone = { screen = Screen.Home },
-                                    onPickApps = { screen = Screen.PickApps },
+                                    onPickApps = { appSearchQuery = ""; screen = Screen.PickApps },
                                     onEditApp = { editingAppPackage = it },
                                     appControlsRevision = appControlsRevision,
                                     bottomOverlayPadding = glassContentPadding,
@@ -368,23 +397,38 @@ class MainActivity : ComponentActivity() {
                     }
                 }
                     }
-                    if (glassEnabled && !expanded && screen !in setOf(Screen.SchoolSetup, Screen.PermissionSetup, Screen.Welcome)) {
-                        GlassBottomNavigationBar(
-                            backdrop = backdrop,
-                            items = listOf(
-                                Screen.Home to Icons.Rounded.Home,
-                                Screen.Limits to Icons.Rounded.Tune,
-                                Screen.Stats to Icons.Rounded.BarChart,
-                                Screen.Settings to Icons.Rounded.Settings,
-                            ),
-                            selected = screen,
-                            dark = amoledEnabled,
-                            frost = glassFrost,
-                            distortion = glassDistortion,
-                            onSelect = { screen = it },
-                        )
                     }
-                    editingAppPackage?.let { packageName ->
+                    if (!showFeedback && !expanded && screen !in setOf(Screen.SchoolSetup, Screen.PermissionSetup, Screen.Welcome)) {
+                        when {
+                            screen == Screen.PickApps && glassEnabled -> GlassBottomSearchBar(
+                                backdrop = backdrop,
+                                query = appSearchQuery,
+                                onQueryChange = { appSearchQuery = it },
+                                dark = amoledEnabled,
+                                frost = glassFrost,
+                                distortion = glassDistortion,
+                            )
+                            screen == Screen.PickApps -> ThemedBottomSearchBar(
+                                query = appSearchQuery,
+                                onQueryChange = { appSearchQuery = it },
+                            )
+                            else -> if (glassEnabled) GlassBottomNavigationBar(
+                                backdrop = backdrop,
+                                items = listOf(
+                                    Screen.Home to Icons.Rounded.Home,
+                                    Screen.Limits to Icons.Rounded.Tune,
+                                    Screen.Stats to Icons.Rounded.BarChart,
+                                    Screen.Settings to Icons.Rounded.Settings,
+                                ),
+                                selected = screen,
+                                dark = amoledEnabled,
+                                frost = glassFrost,
+                                distortion = glassDistortion,
+                                onSelect = { screen = it },
+                            )
+                        }
+                    }
+                    if (!showFeedback) editingAppPackage?.let { packageName ->
                         AppControlSheet(
                             packageName = packageName,
                             store = store,
@@ -395,10 +439,34 @@ class MainActivity : ComponentActivity() {
                             },
                         )
                     }
+                    if (showWhatsNew) {
+                        WhatsNewDialog(
+                            onDone = dismissWhatsNew,
+                            onStar = {
+                                openExternal(
+                                    AppLinks.GITHUB_REPO,
+                                    localized("No browser found to open GitHub."),
+                                )
+                            },
+                            onFeedback = {
+                                dismissWhatsNew()
+                                showFeedback = true
+                            },
+                            onDismissRequest = dismissWhatsNew,
+                        )
+                    }
                 }
                 }
             }
             }
+        }
+    }
+
+    private fun openExternal(url: String, fallbackMessage: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, fallbackMessage, Toast.LENGTH_LONG).show()
         }
     }
 

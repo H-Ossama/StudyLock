@@ -150,7 +150,7 @@ fun LiquidGlassGroup(
                 if (glass) {
                     Modifier
                         .liquidGlassMaterial(MaterialTheme.shapes.large)
-                        .padding(horizontal = 16.dp)
+                        .padding(horizontal = 20.dp, vertical = 12.dp)
                 } else {
                     Modifier
                 },

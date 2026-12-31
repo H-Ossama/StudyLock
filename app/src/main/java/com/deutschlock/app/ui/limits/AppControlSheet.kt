@@ -340,7 +340,7 @@ fun AppControlSheet(
                 modifier = Modifier.padding(top = 3.dp),
             )
             EditorGroupCard {
-                Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp, top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f).padding(end = 4.dp)) {
                         Text(if (splitCount == 1) "All at once" else "$splitCount daily splits", style = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.SansSerif), color = EditorText)
                         Text(
@@ -355,7 +355,7 @@ fun AppControlSheet(
                     }
                 }
                 Row(
-                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp),
+                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 10.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     (1..SplitScheduleLogic.MAX_SPLITS).filter { it <= allowance }.forEach { splits ->
@@ -375,7 +375,7 @@ fun AppControlSheet(
                     "Each phase counts actual app use. The daily cap stays ${formatAllowance(allowance)}.",
                     style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.SansSerif),
                     color = EditorSecondary,
-                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp),
+                    modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 16.dp),
                 )
             EditorDivider()
             EditorSwitchRow(
@@ -411,7 +411,7 @@ fun AppControlSheet(
                 if (alertEnabled) {
                     EditorDivider()
                     Row(
-                        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                        Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text("Notify me", style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.SansSerif), color = EditorText, modifier = Modifier.weight(1f))
@@ -584,7 +584,7 @@ private fun EditorSwitchRow(
     onCheckedChange: (Boolean) -> Unit,
 ) {
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 68.dp).padding(start = 16.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
+        Modifier.fillMaxWidth().heightIn(min = 68.dp).padding(start = 20.dp, end = 16.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f).padding(end = 10.dp)) {
@@ -607,7 +607,7 @@ private fun EditorSwitchRow(
 
 @Composable
 private fun EditorDivider() {
-    Hairline(Modifier.padding(start = 16.dp, end = 16.dp), color = EditorRule)
+    Hairline(Modifier.padding(start = 20.dp, end = 20.dp), color = EditorRule)
 }
 
 private fun notificationsAllowed(context: android.content.Context): Boolean =

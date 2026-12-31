@@ -254,7 +254,7 @@ fun SettingsScreen(
                                             store.liquidGlassBackgroundId = option.id
                                             onLiquidGlassBackgroundIdChanged(option.id)
                                         }
-                                        .padding(6.dp),
+                                        .padding(8.dp),
                                 ) {
                                     Image(
                                         painter = painterResource(option.thumbnailId),

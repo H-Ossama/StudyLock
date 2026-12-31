@@ -114,7 +114,7 @@ fun LimitsScreen(
             LazyColumn(
                 Modifier.weight(1f).then(
                     if (LocalLiquidGlass.current && blocked.isNotEmpty()) {
-                        Modifier.liquidGlassMaterial(MaterialTheme.shapes.large).padding(horizontal = 12.dp)
+                        Modifier.liquidGlassMaterial(MaterialTheme.shapes.large).padding(horizontal = 16.dp)
                     } else Modifier
                 ),
                 contentPadding = PaddingValues(bottom = bottomOverlayPadding + if (LocalLiquidGlass.current) 8.dp else 0.dp),

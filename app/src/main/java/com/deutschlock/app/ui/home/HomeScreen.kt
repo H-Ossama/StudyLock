@@ -233,7 +233,7 @@ fun HomeScreen(
                     Text("Questions adjust gradually as you answer. Missed ideas return in later rounds.", style = MaterialTheme.typography.bodySmall, color = OnSurfaceDim, modifier = Modifier.padding(top = 4.dp))
                 }
                 SectionHeader("Your routine", "Make room for focused time")
-                Column(Modifier.fillMaxWidth().liquidGlassMaterial(MaterialTheme.shapes.large).padding(horizontal = 16.dp, vertical = 8.dp)) {
+                Column(Modifier.fillMaxWidth().liquidGlassMaterial(MaterialTheme.shapes.large).padding(horizontal = 20.dp, vertical = 10.dp)) {
                     SleepModeSection(store, refreshTick) { refreshTick++ }
                 }
                 Spacer(Modifier.height(16.dp))
@@ -315,7 +315,7 @@ private fun UsageCard(used: Int, limit: Int, fraction: Float, over: Boolean, atL
 
 @Composable
 private fun PracticeCard(practiced: Int, total: Int, correct: Int, answers: Int) {
-    Column(Modifier.fillMaxWidth().liquidGlassMaterial(MaterialTheme.shapes.large).padding(16.dp)) {
+    Column(Modifier.fillMaxWidth().liquidGlassMaterial(MaterialTheme.shapes.large).padding(18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(38.dp).clip(MaterialTheme.shapes.medium).background(TimerGreen.copy(alpha = .14f)), contentAlignment = Alignment.Center) {
                 Icon(Icons.Rounded.School, contentDescription = null, tint = TimerGreen, modifier = Modifier.size(21.dp))
@@ -407,11 +407,15 @@ private fun HomeAppRow(app: BlockedAppRow, onClick: () -> Unit) {
         else -> OnSurfaceDim
     }
 
+    val glass = LocalLiquidGlass.current
     Column(
         Modifier.fillMaxWidth()
-            .then(if (LocalLiquidGlass.current) Modifier.liquidGlassMaterial(MaterialTheme.shapes.large).padding(horizontal = 12.dp) else Modifier)
+            .then(if (glass) Modifier.padding(bottom = 10.dp).liquidGlassMaterial(MaterialTheme.shapes.large) else Modifier)
             .clickable(role = Role.Button, onClickLabel = "Edit ${app.label} controls", onClick = onClick)
-            .padding(vertical = 8.dp),
+            .padding(
+                horizontal = if (glass) 16.dp else 0.dp,
+                vertical = if (glass) 12.dp else 8.dp,
+            ),
     ) {
         Row(Modifier.heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
             val icon = rememberAppIcon(app.packageName)
@@ -442,7 +446,7 @@ private fun HomeAppRow(app: BlockedAppRow, onClick: () -> Unit) {
             }
         }
     }
-    Hairline()
+    if (!glass) Hairline()
 }
 
 @Composable

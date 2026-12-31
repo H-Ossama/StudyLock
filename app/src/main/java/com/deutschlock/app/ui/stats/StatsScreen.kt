@@ -167,7 +167,7 @@ fun StatsScreen(store: BlockedAppsStore, bottomOverlayPadding: Dp = 0.dp) {
                 Hairline()
                 Spacer(Modifier.height(18.dp))
                 LiquidGlassGroup {
-                    Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         OverviewMetric(if (apps.isEmpty()) "—" else "$cleanDays / $HISTORY_DAYS", if (apps.isEmpty()) "select apps" else "days within limits", Modifier.weight(1f))
                         VerticalRail(Modifier.height(42.dp))
                         OverviewMetric(if (apps.isEmpty()) "—" else "$streak ${if (streak == 1) "day" else "days"}", if (apps.isEmpty()) "add apps to track" else "current streak", Modifier.weight(1f))
@@ -202,7 +202,7 @@ fun StatsScreen(store: BlockedAppsStore, bottomOverlayPadding: Dp = 0.dp) {
                         reached > 0 -> TimerAmber
                         else -> TimerGreen
                     }
-                    Column(Modifier.fillMaxWidth().liquidGlassMaterial(MaterialTheme.shapes.medium).padding(14.dp)) {
+                    Column(Modifier.fillMaxWidth().liquidGlassMaterial(MaterialTheme.shapes.medium).padding(16.dp)) {
                         Text(selectedDate, style = MaterialTheme.typography.titleMedium, color = OnSurfaceLight)
                         Spacer(Modifier.height(3.dp))
                         Text(
@@ -261,7 +261,7 @@ fun StatsScreen(store: BlockedAppsStore, bottomOverlayPadding: Dp = 0.dp) {
                 Column(
                     Modifier.fillMaxWidth()
                         .liquidGlassMaterial(MaterialTheme.shapes.large)
-                        .padding(16.dp),
+                        .padding(20.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("Last 7 days", style = MaterialTheme.typography.titleMedium, color = OnSurfaceLight, modifier = Modifier.weight(1f))
